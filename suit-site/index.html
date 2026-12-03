@@ -56,7 +56,7 @@
         <source src="video/hero-desk.mp4" type="video/mp4">
       </video>
       <button type="button" id="filmToggle" class="ghost filmToggle" aria-pressed="false">עצירה</button>
-      <button type="button" id="soundToggle" class="ghost filmToggle soundToggle" aria-pressed="false">הפעלת קול</button>
+      <button type="button" id="filmPlay" class="filmPlay" aria-label="צפייה בסרט המלא עם קול"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
     </figure>
     <div class="wrap heroGrid">
       <div class="heroText">
@@ -68,6 +68,13 @@
       </div>
     </div>
   </section>
+  <dialog id="filmBox" class="filmBox" aria-label="הסרט המלא">
+    <button type="button" id="filmClose" class="ghost filmClose">סגירה ✕</button>
+    <video id="filmFull" controls loop playsinline preload="none" poster="assets/hero-desk-poster.jpg">
+      <source src="video/hero-desk.webm" type="video/webm">
+      <source src="video/hero-desk.mp4" type="video/mp4">
+    </video>
+  </dialog>
 
   <!-- 2. How it works: one client sentence, from the meeting to the case file -->
   <section id="how" class="band">

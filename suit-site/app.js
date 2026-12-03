@@ -16,30 +16,35 @@ function selectors(name, change) {
 const film = byId("heroFilm"), filmToggle = byId("filmToggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let filmStopped = reducedMotion, filmVisible = true;
+var boxOpen = false;
 function syncFilm() {
   filmToggle.setAttribute("aria-pressed", String(filmStopped));
   filmToggle.textContent = filmStopped ? "הפעלה" : "עצירה";
-  if (filmStopped || !filmVisible) film.pause(); else film.play().catch(() => {});
+  if (filmStopped || !filmVisible || boxOpen) film.pause(); else film.play().catch(() => {});
 }
 filmToggle.addEventListener("click", () => { filmStopped = !filmStopped; syncFilm(); });
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { filmVisible = e.isIntersecting; syncFilm(); }, {threshold: 0.2}).observe(film);
 }
 syncFilm();
-/* Sound is off until the visitor asks for it; browsers only allow autoplay while muted. */
-const soundToggle = byId("soundToggle");
-soundToggle.addEventListener("click", () => {
-  film.muted = !film.muted;
-  soundToggle.setAttribute("aria-pressed", String(!film.muted));
-  soundToggle.textContent = film.muted ? "הפעלת קול" : "השתקה";
-  if (!film.muted && filmStopped) { filmStopped = false; syncFilm(); }
+/* The background film is always muted. The play button opens the full film, large and with sound. */
+const filmBox = byId("filmBox"), filmFull = byId("filmFull");
+byId("filmPlay").addEventListener("click", () => {
+  if (!filmBox.showModal) { film.muted = false; film.controls = true; return; }
+  boxOpen = true; film.pause();
+  filmBox.showModal();
+  filmFull.currentTime = 0; filmFull.muted = false;
+  filmFull.play().catch(() => {});
 });
-/* While the film shows the dashboard, the hero text and the dark sides step aside so the screen can be read. */
-const heroEl = film.closest(".hero"), SCREEN_FROM = 17.4, SCREEN_TO = 25.2;
-(function watchFilm() {
-  heroEl.classList.toggle("screen", film.currentTime > SCREEN_FROM && film.currentTime < SCREEN_TO);
-  requestAnimationFrame(watchFilm);
-})();
+byId("filmClose").addEventListener("click", () => filmBox.close());
+filmBox.addEventListener("click", e => { if (e.target === filmBox) filmBox.close(); });
+filmBox.addEventListener("close", () => { filmFull.pause(); boxOpen = false; syncFilm(); });
+/* The header is transparent while it sits over the film. */
+const heroEl = film.closest(".hero");
+function syncHeader() { document.documentElement.classList.toggle("overFilm", window.scrollY < heroEl.offsetHeight - 90); }
+window.addEventListener("scroll", syncHeader, {passive: true});
+window.addEventListener("resize", syncHeader);
+syncHeader();
 
 /* How it works: the brass line fills as the reader moves through the four stages. */
 const journey = byId("journey");
