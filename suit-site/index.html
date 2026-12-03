@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SUIT MEMO | להיות במיטבך</title>
+<meta name="description" content="SUIT Dot נצמד במגנט לגב הטלפון ולוכד את הפגישה. SUIT MEMO הופכת אותה לטיוטה שאתה בודק ומאשר לתיק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Shared drawings: the SUIT Dot card and the back of a phone. Proportions follow the supplier photos; exact dimensions still to be measured on the real unit. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1c1d"/><stop offset="1" stop-color="#0b0c0c"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c2d"/><stop offset=".45" stop-color="#0d0e0f"/><stop offset="1" stop-color="#060707"/></linearGradient>
+    <linearGradient id="phoneBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset="1" stop-color="#1f2124"/></linearGradient>
+    <symbol id="dot" viewBox="0 0 100 158">
+      <rect x=".75" y=".75" width="98.5" height="156.5" rx="9" fill="url(#mat)" stroke="#3a3c3c" stroke-width="1.5"/>
+      <rect x="5" y="5" width="90" height="29" rx="6" fill="url(#gloss)" stroke="#45474a" stroke-width=".8"/>
+      <image href="assets/suit-mark.png" x="42.5" y="8.5" width="15" height="19.5"/>
+      <rect x="80" y="11" width="8" height="17" rx="3" fill="#08090a" stroke="#5a5c5e" stroke-width=".8"/>
+      <text x="50" y="98" text-anchor="middle" font-family="Frank Ruhl Libre, Georgia, serif" font-size="15" letter-spacing="3" fill="#d5b77c">SUIT</text>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 120 247">
+      <rect x="1" y="1" width="118" height="245" rx="19" fill="url(#phoneBack)" stroke="#4a4d51" stroke-width="1.5"/>
+      <rect x="9" y="9" width="52" height="52" rx="13" fill="#26282b" stroke="#45484c" stroke-width="1"/>
+      <circle cx="23" cy="23" r="9" fill="#0d0e10" stroke="#55585c"/><circle cx="23" cy="47" r="9" fill="#0d0e10" stroke="#55585c"/><circle cx="47" cy="35" r="9" fill="#0d0e10" stroke="#55585c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#how">דילוג לתוכן</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="SUIT MEMO, לראש העמוד"><img src="assets/suit-mark.png" alt="" width="30" height="39"><span dir="ltr">SUIT <b>MEMO</b></span></a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#how">איך זה עובד</a><a href="#device">המכשיר</a><a href="#privacy">פרטיות</a><a href="#tools">כלי העבודה</a><a href="#pricing">תמחור</a>
+    </nav>
+    <a class="btn sm" href="#demo">בקשת הדגמה</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div class="heroText">
+        <div class="label">נבנתה על ידי עורכי דין. בשביל עורכי דין.</div>
+        <h1>להיות במיטבך.</h1>
+        <p class="heroSub">SUIT Dot נצמד במגנט לגב הטלפון ולוכד את הפגישה. SUIT MEMO הופכת אותה לטיוטה שאתה בודק ומאשר לתיק.</p>
+        <div class="ctaRow"><a class="btn" href="#demo">בקשת הדגמה</a><a class="under" href="#how">איך זה עובד</a></div>
+        <p class="tag" lang="en" dir="ltr">Be Your Best Lawyer</p>
+      </div>
+      <figure class="heroVisual" aria-label="המחשה: כרטיס SUIT Dot נצמד במגנט לגב הטלפון">
+        <!-- Placeholder for the hero loop (shot 1 of the film). Replace with <video muted loop playsinline poster> once filmed. -->
+        <div class="mount" id="heroMount">
+          <svg class="phoneSvg" viewBox="0 0 120 247" aria-hidden="true"><use href="#phone"/></svg>
+          <span class="ring" aria-hidden="true"></span>
+          <svg class="cardSvg" viewBox="0 0 100 158" aria-hidden="true"><use href="#dot"/></svg>
+        </div>
+        <figcaption><span>המחשה · נצמד במגנט</span><button type="button" id="replay" class="ghost">הצגה חוזרת</button></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. How it works: one client sentence, from the meeting to the case file -->
+  <section id="how" class="band">
+    <div class="wrap">
+      <div class="label">איך זה עובד</div>
+      <h2>משפט אחד, מהפגישה לתיק.</h2>
+      <p class="intro">נעקוב אחרי משפט אחד שהלקוח אומר בפגישה. ארבעה שלבים, ובכל אחד מהם ברור איפה המידע ומי מחליט עליו.</p>
+      <ol class="journey" id="journey">
+        <li class="stage">
+          <div class="stageText"><span class="num">1</span><h3>נצמד</h3><p>מצמידים את SUIT Dot במגנט לגב הטלפון. הוא דק כמו כרטיס, ונכנס איתו לכיס הז'קט.</p></div>
+          <div class="stageVisual small">
+            <div class="mount still"><svg class="phoneSvg" viewBox="0 0 120 247" aria-hidden="true"><use href="#phone"/></svg><svg class="cardSvg" viewBox="0 0 100 158" aria-hidden="true"><use href="#dot"/></svg></div>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="stageText"><span class="num">2</span><h3>לוכד</h3><p>לוחצים על הכפתור בפס העליון, והכרטיס מקליט את הפגישה. עותק נשמר גם בזיכרון של המכשיר.</p><small class="flag">טיוטה · הפעלה בכפתור לאימות ביחידה של SUIT</small></div>
+          <div class="stageVisual capture">
+            <blockquote class="spoken" id="spoken">״הם טוענים לקיזוז, אבל לא הציגו שום אסמכתא.״</blockquote>
+            <div class="thread" aria-hidden="true"></div>
+            <svg class="cardFront" viewBox="0 0 100 158" role="img" aria-label="SUIT Dot, הכפתור בפס העליון"><use href="#dot"/><rect class="press" x="78" y="9" width="12" height="21" rx="4" fill="none" stroke="#d5b77c" stroke-width="1.4"/></svg>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="stageText"><span class="num">3</span><h3>טיוטה</h3><p>אחרי הפגישה ההקלטה עוברת לאפליקציה. SUIT MEMO מכינה סיכום עם הנחיות הלקוח, ההסכמות והמשימות להמשך.</p></div>
+          <div class="stageVisual">
+            <article class="memo" aria-label="טיוטת סיכום לדוגמה">
+              <header><b>יונתן לוי | לוי נ׳ קבוצת ארבל</b><span>יתרת התמורה וטענת הקיזוז · 38 דקות</span></header>
+              <p>הלקוח מסר כי יתרת התמורה טרם שולמה. <mark>קבוצת ארבל העלתה טענת קיזוז, אך לא הציגה אסמכתאות.</mark> הוסכם לבחון את המסמכים לפני משלוח דרישה.</p>
+              <ul><li>משימה: בדיקת אסמכתאות לקיזוז</li><li>טיוטה: מכתב דרישה לתשלום</li></ul>
+              <footer>טיוטה לבדיקת עורך הדין · תיק בדיוני</footer>
+            </article>
+          </div>
+        </li>
+        <li class="stage">
+          <div class="stageText"><span class="num">4</span><h3>אתה מאשר</h3><p>אתה בודק, עורך ומאשר לתיק. שיתוף עם הלקוח הוא החלטה נפרדת: מה לשלוח, למי ובאיזה ערוץ.</p></div>
+          <div class="stageVisual">
+            <div class="approveCard">
+              <p class="status" id="approval" role="status">טיוטה · ממתינה לאישורך</p>
+              <div class="actions"><button type="button" class="btn" id="approve">אישור לתיק</button><button type="button" class="ghost" disabled>שיתוף ללקוח · פעולה נפרדת</button></div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. The device -->
+  <section id="device">
+    <div class="wrap duo">
+      <div class="deviceShow">
+        <svg class="cardFront big" viewBox="0 0 100 158" role="img" aria-label="המחשת SUIT Dot מלפנים"><use href="#dot"/></svg>
+        <small class="caption">המחשה לפי תמונות הספק. יוחלף בצילום של יחידה ממותגת.</small>
+      </div>
+      <div>
+        <div class="label">המכשיר</div>
+        <h2 dir="ltr" class="ltrHead">SUIT Dot</h2>
+        <p>כרטיס דק ללכידת שמע, שנצמד במגנט לגב הטלפון. לפגישות פנים אל פנים ולהכתבה.</p>
+        <dl class="specs">
+          <div><dt>הצמדה</dt><dd>מגנט לגב הטלפון</dd></div>
+          <div><dt>הפעלה</dt><dd>כפתור בפס העליון. התחלה, עצירה, השהיה וחידוש נבדקו ביחידה פיזית.</dd></div>
+          <div><dt>חיבור</dt><dd>Bluetooth Low Energy</dd></div>
+          <div><dt>אחסון</dt><dd>עותק נשמר בזיכרון המכשיר (כ־59,634MB לפי דיווח היחידה)</dd></div>
+          <div><dt>רכישה</dt><dd>חד־פעמית, בנפרד מהמנוי</dd></div>
+        </dl>
+        <small class="flag">טיוטה · מידות, סוללה, טעינה, תכולת האריזה ושיחות טלפון בבדיקה</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Privacy -->
+  <section id="privacy" class="band">
+    <div class="wrap">
+      <div class="label">פרטיות השיחה</div>
+      <h2>תקשורת משפטית דורשת שליטה במידע.</h2>
+      <div class="pills" data-switch="privacy" role="group" aria-label="בחירת נושא"><button type="button">המשפט הבא</button><button type="button">מי מעבד את המידע?</button><button type="button">שליטה בשיתוף</button></div>
+      <article class="quote" id="privacyOut" aria-live="polite"></article>
+      <small class="flag">גרסת ביניים עד להשלמת בדיקת סביבת העיבוד</small>
+    </div>
+  </section>
+
+  <!-- 5. Tools: the same case, screen by screen -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="label">כלי העבודה</div>
+      <h2>מהשיחה לעבודה בתיק.</h2>
+      <p class="intro">במקום להתחיל מדף ריק, כל שיחה מאושרת הופכת לתוצרים: סיכום, טיוטות מסמכים, משימות ומועדים. הכול במסך שליטה אחד, ורק מה שאישרת נכנס לתיק.</p>
+      <div class="scroller">
+        <div class="steps" id="steps"></div>
+        <div class="sticky">
+          <div class="frame">
+            <div class="chrome"><span dir="ltr">SUIT MEMO</span><span id="screenTitle"></span></div>
+            <img id="screen" src="assets/control.jpg" alt="הדמיית מסך השליטה" width="1536" height="1024" loading="lazy">
+            <div class="dots" id="dots" role="group" aria-label="בחירת תצוגה"></div>
+          </div>
+        </div>
+      </div>
+      <small class="flag">הדמיית מוצר · נתוני דוגמה · יוחלף בצילומי הגרסה שנבדקה</small>
+    </div>
+  </section>
+
+  <!-- 6. Firms -->
+  <section id="firm" class="band">
+    <div class="wrap duo">
+      <div>
+        <div class="label">לבעלי משרדים ולשותפים</div>
+        <h2>התיק במרכז, הצוות בתמונה.</h2>
+        <p>המערכת מאורגנת סביב התיק של הלקוח. כל עורך דין מצרף לתיק את תוצרי השיחה שתיעד ואישר, וכך נוצר תיק חי שמרכז את עבודת הצוות.</p>
+        <p>ב״עדכוני המשרד״ רואים איזו שיחה נוספה, לאיזה תיק ומי שוחח עם הלקוח. בפורטל הלקוח נשמרים רק העדכונים שאישרת לשיתוף.</p>
+      </div>
+      <div>
+        <div class="pills" data-switch="office" role="group" aria-label="בחירת תצוגה"><button type="button">עדכוני המשרד</button><button type="button">פורטל הלקוח</button></div>
+        <div class="frame"><img id="officeImg" src="assets/office.jpg" alt="הדמיית עדכוני המשרד" width="1536" height="1024" loading="lazy"></div>
+        <p id="officeCaption" class="caption"></p>
+        <small class="flag">הדמיית מוצר · ערוצי השליחה וההרשאות באימות</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Documentation (the 70% figure stays out until it has a source) -->
+  <section id="protection">
+    <div class="wrap narrow">
+      <div class="label">תיעוד להגנת עורך הדין</div>
+      <h2>מבהירים היום. מצמצמים מחלוקות מחר.</h2>
+      <p>כל שיחה עם לקוח נושאת משקל: אתה מפרט סיכונים, מקבל הנחיות ומסכם מה ייעשה ומה לא. כשיש סיכום מאושר בתיק, פחות דברים נשארים "מילה מול מילה".</p>
+      <p>אחרי שאישרת את המזכר, אפשר לשתף את הלקוח בסיכום ולבקש את אישורו או תיקוניו, סמוך לשיחה.</p>
+    </div>
+  </section>
+
+  <!-- 8. Time -->
+  <section id="value" class="band">
+    <div class="wrap duo">
+      <div>
+        <div class="label">זמן ועלות</div>
+        <h2>מה היית עושה עם עוד שעתיים ביום?</h2>
+        <p>אחרי שיחת לקוח נשארים המזכר שצריך לכתוב, העדכון שהבטחת לשלוח והמשימות שצריך לרשום. SUIT מכינה אותם לבדיקתך.</p>
+      </div>
+      <div class="stat">
+        <b>40</b><h3>שעות בחודש</h3>
+        <p>בתרחיש של שעתיים שמתפנות ביום × 20 ימי עבודה.</p>
+        <small>תרחיש להמחשה, לא חיסכון מדוד.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="label">תמחור</div>
+      <h2>מסלולי SUIT MEMO</h2>
+      <p>מחיר חודשי לפני מע״מ. SUIT Dot נרכש בנפרד.</p>
+      <small class="flag">טיוטת תמחור · כל הפרמטרים לעדכון ולאימות</small>
+      <div class="plans" id="plans"></div>
+      <details class="compare"><summary>השוואת כל היכולות בין המסלולים</summary><div class="tableScroll" tabindex="0" aria-label="טבלת השוואה נגללת"><table id="table"></table></div></details>
+      <div class="deviceRow">
+        <svg class="cardFront tiny" viewBox="0 0 100 158" aria-hidden="true"><use href="#dot"/></svg>
+        <div><div class="label">מכשיר לכידת השמע</div><h3 dir="ltr" class="ltrHead">SUIT Dot</h3><p>רכישה חד־פעמית בנפרד מהמנוי</p></div>
+        <div class="price"><strong>כ־600 ₪</strong><small>מחיר עבודה בלבד</small></div>
+      </div>
+      <details class="compare"><summary>מפרט המכשיר לטיוטה</summary><dl id="spec" class="specList"></dl></details>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section id="faq" class="band">
+    <div class="wrap narrow">
+      <div class="label">שאלות ותשובות</div>
+      <h2>לפני שמתחילים</h2>
+      <div id="questions"></div>
+      <small class="flag">שאלות לדוגמה · לניסוח ולאימות לפני פרסום</small>
+    </div>
+  </section>
+
+  <!-- 11. Demo + film -->
+  <section id="demo">
+    <div class="wrap duo">
+      <div>
+        <div class="label">הדגמת SUIT MEMO</div>
+        <h2>בוא לראות איך זה עובד בתיק לדוגמה.</h2>
+        <p>נבדוק מזכר, נעבור על ההנחיות ונבחר מה לאשר להמשך טיפול.</p>
+        <form id="request" novalidate>
+          <label for="name">שם מלא<input id="name" name="name" autocomplete="name" required></label>
+          <label for="email">דוא״ל<input id="email" name="email" type="email" autocomplete="email" required></label>
+          <button class="btn" type="submit">בקשת הדגמה</button>
+          <p id="formNote" role="status" class="caption">טופס המחשה מקומי · אין לשלוח פרטי לקוחות</p>
+        </form>
+      </div>
+      <div class="film">
+        <!-- The 28s film goes here, click to play with captions. Never autoplay with sound. -->
+        <div class="filmFrame"><div class="mount still"><svg class="phoneSvg" viewBox="0 0 120 247" aria-hidden="true"><use href="#phone"/></svg><svg class="cardSvg" viewBox="0 0 100 158" aria-hidden="true"><use href="#dot"/></svg></div></div>
+        <button type="button" class="ghost" disabled>צפייה בסרט (28 שנ׳) · בהפקה</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/suit-wordmark.png" alt="SUIT Legal·Tech" width="130" height="57">
+  <span lang="en" dir="ltr">Be Your Best Lawyer</span>
+  <span>טיוטת פיתוח פנימית · דצמבר 2026</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
