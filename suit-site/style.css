@@ -59,13 +59,16 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 .bar nav a:hover{color:var(--accent)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding-block:18px 56px;background:radial-gradient(ellipse 70% 55% at 25% 62%,#d5b77c26,transparent 70%),var(--bg)}
+.hero{position:relative;overflow:hidden;padding-block:18px 56px;background:radial-gradient(ellipse 70% 60% at 30% 45%,#c4ae8626,transparent 70%),#081428;color:#f4f1ea}
+.hero h1{color:#fff}
+.hero .label,.hero .tag{color:#c4ae86}
+.hero .under{color:#fff}
 .heroGrid{display:grid;gap:34px;align-items:center}
-.heroSub{font-size:clamp(1.1rem,3.6vw,1.35rem);color:var(--text);margin:18px 0 24px}
+.heroSub{font-size:clamp(1.1rem,3.6vw,1.35rem);color:#e6e2d8;margin:18px 0 24px}
 .ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .tag{font:600 1.05rem var(--display);letter-spacing:.04em;color:var(--accent);margin-top:26px;text-align:right}
 .heroVisual{position:relative;margin:0 max(18px,env(safe-area-inset-right,0px)) 26px max(18px,env(safe-area-inset-left,0px))}
-.heroFilm{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:62vh;object-fit:cover;border-radius:16px;background:var(--band);box-shadow:0 30px 60px -34px #3c2d0f59}
+.heroFilm{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#1a2a48;box-shadow:0 30px 70px -30px #000c,0 0 0 1px #c4ae8640}
 .filmToggle{position:absolute;inset-block-end:12px;left:12px;background:#ffffffd9;backdrop-filter:blur(6px)}
 
 /* phone + card drawing. Card sits on the phone's back below the camera. */
@@ -195,12 +198,13 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .bar nav{display:flex}
   .brand img{width:32px}
   /* cover: the film fills the left of the screen and fades into the page; the text sits on the right */
-  .hero{padding:0;min-height:min(86vh,820px);display:flex;align-items:center;background:var(--bg)}
-  .heroVisual{position:absolute;inset-block:0;left:0;width:64%;margin:0}
-  .heroFilm{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}
-  .filmToggle{inset-block-end:20px;left:max(20px,env(safe-area-inset-left,0px))}
+  /* cover: dark stage; the whole 16:9 film sits on the left, uncropped, and the text on the right */
+  .hero{padding:0;min-height:min(86vh,820px);display:flex;align-items:center}
+  .heroVisual{position:absolute;top:50%;left:max(28px,env(safe-area-inset-left,0px));width:min(60%,calc((min(86vh,820px) - 96px)*16/9));margin:0;transform:translateY(-50%)}
+  .heroFilm{border-radius:20px}
+  .filmToggle{inset-block-end:16px;left:16px}
   .heroGrid{position:relative;padding-block:56px}
-  .heroText{width:min(40%,520px)}
+  .heroText{width:min(34%,480px)}
   .hero h1{font-size:clamp(3rem,5.4vw,4.9rem)}
   .mount{width:min(280px,26vw)}
   .cardFront.big{width:min(240px,22vw)}
