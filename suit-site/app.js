@@ -12,15 +12,60 @@ function selectors(name, change) {
   select(0);
 }
 
-/* Hero: the card snaps onto the phone once on load; "הצגה חוזרת" plays it again. */
-const mount = byId("heroMount");
+/* Hero loop: snap, meeting, end, cloud, transcript, draft, filed. Runs only while on screen; stops on request or with reduced motion. */
+const reel = byId("reel"), mount = byId("heroMount"), rTime = byId("rTime"), reelToggle = byId("reelToggle");
+const scenes = [[0, 600], [1, 2600], [2, 3800], [3, 1400], [4, 2200], [5, 2400], [6, 2000], [7, 3400]];
+const meetingSeconds = 38 * 60 + 12;
+let sceneIndex = 0, sceneTimer = 0, clockFrame = 0, reelVisible = true, reelStopped = false;
 function playSnap() {
   mount.classList.remove("play");
   void mount.offsetWidth;
   mount.classList.add("play");
 }
-playSnap();
-byId("replay").addEventListener("click", playSnap);
+function showTime(seconds) {
+  rTime.textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+}
+function runClock(duration) {
+  const start = performance.now();
+  cancelAnimationFrame(clockFrame);
+  (function tick(now) {
+    const t = Math.min(1, (now - start) / duration);
+    showTime(Math.round(meetingSeconds * t * t * (3 - 2 * t)));
+    if (t < 1) clockFrame = requestAnimationFrame(tick);
+  })(start);
+}
+function showScene(i) {
+  sceneIndex = i;
+  const [scene, duration] = scenes[i];
+  reel.dataset.scene = scene;
+  if (scene === 1) playSnap();
+  if (scene === 2) runClock(duration - 400);
+  if (scene === 0) showTime(0);
+  clearTimeout(sceneTimer);
+  if (!reelStopped && reelVisible) sceneTimer = setTimeout(() => showScene((i + 1) % scenes.length), duration);
+}
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reducedMotion) {
+  mount.classList.add("play");
+  reel.dataset.scene = 7;
+} else {
+  reelToggle.addEventListener("click", () => {
+    reelStopped = !reelStopped;
+    reelToggle.setAttribute("aria-pressed", String(reelStopped));
+    reelToggle.textContent = reelStopped ? "הפעלה" : "עצירה";
+    reel.classList.toggle("paused", reelStopped);
+    if (reelStopped) clearTimeout(sceneTimer); else showScene((sceneIndex + 1) % scenes.length);
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      const was = reelVisible;
+      reelVisible = e.isIntersecting;
+      if (!reelVisible) clearTimeout(sceneTimer);
+      else if (!was && !reelStopped) showScene(sceneIndex);
+    }, {threshold: 0.2}).observe(reel);
+  }
+  showScene(0);
+}
 
 /* How it works: the brass line fills as the reader moves through the four stages. */
 const journey = byId("journey");
