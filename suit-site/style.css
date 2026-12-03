@@ -218,6 +218,12 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .deviceRow .cardFront{grid-row:auto}
   .deviceRow .price{grid-column:auto;text-align:end}
 }
+/* Scroll feel (only when app.js adds .motion) */
+html.lenis,html.lenis body{height:auto;scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.motion .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.motion .rv.in{opacity:1;transform:none}
+.motion h2 .w{display:inline-block;will-change:opacity}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

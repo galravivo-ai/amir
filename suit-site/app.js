@@ -109,7 +109,7 @@ features.forEach(([name, text], index) => {
   button.textContent = name;
   button.addEventListener("click", () => {
     const b = article.getBoundingClientRect();
-    window.scrollBy({top: b.top + b.height / 2 - readingLine(), behavior: "instant"});
+    jumpBy(b.top + b.height / 2 - readingLine());
     showFeature(index);
   });
   dots.append(button);
@@ -158,3 +158,74 @@ byId("request").addEventListener("submit", e => {
   e.currentTarget.reset();
   byId("formNote").textContent = "כך ייראה אישור הקבלה. בהדמיה זו הפרטים אינם נשמרים או נשלחים.";
 });
+
+/* Scroll feel: eased wheel scrolling on desktop, sections that rise in as they arrive, and headings that fill in word by word with the scroll. All of it is off with reduced motion. */
+let lenis = null;
+function jumpBy(dy) {
+  if (lenis) lenis.scrollTo(window.scrollY + dy, {immediate: true, force: true});
+  else window.scrollBy({top: dy, behavior: "instant"});
+}
+if (!reducedMotion && "IntersectionObserver" in window) {
+  const root = document.documentElement;
+  root.classList.add("motion");
+
+  const wide = matchMedia("(min-width:820px) and (pointer:fine)");
+  const setLenis = () => {
+    if (wide.matches && window.Lenis && !lenis) lenis = new Lenis({autoRaf: true, lerp: 0.1, anchors: {offset: -76}});
+    else if (!wide.matches && lenis) { lenis.destroy(); lenis = null; }
+  };
+  setLenis();
+  wide.addEventListener("change", setLenis);
+
+  const rising = new Set();
+  document.querySelectorAll("section:not(.hero)").forEach(section => {
+    section.querySelectorAll(".label, .intro, .stage, .plan, .deviceRow").forEach(el => rising.add(el));
+    section.querySelectorAll(".wrap > *, .duo > * > *").forEach(el => {
+      if (!el.matches("h2, .journey, .scroller, .plans") && !el.querySelector("h2")) rising.add(el);
+    });
+  });
+  const rise = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.transitionDelay = (i * 90) + "ms";
+      e.target.classList.add("in");
+      rise.unobserve(e.target);
+    });
+  }, {rootMargin: "0px 0px -12% 0px", threshold: 0.08});
+  rising.forEach(el => { el.classList.add("rv"); rise.observe(el); });
+
+  const heads = [...document.querySelectorAll("section:not(.hero) h2")].map(h => {
+    h.setAttribute("aria-label", h.textContent.trim());
+    const texts = [], walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    const words = [];
+    texts.forEach(node => {
+      const piece = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part.trim()) { piece.append(part); return; }
+        const w = document.createElement("span");
+        w.className = "w"; w.setAttribute("aria-hidden", "true"); w.textContent = part;
+        words.push(w); piece.append(w);
+      });
+      node.replaceWith(piece);
+    });
+    return {h, words};
+  });
+  let headsQueued = false;
+  function fillHeads() {
+    headsQueued = false;
+    const vh = window.innerHeight;
+    heads.forEach(({h, words}) => {
+      const top = h.getBoundingClientRect().top;
+      if (top > vh * 1.2 || top < -vh) return;
+      const p = Math.max(0, Math.min(1, (vh * 0.94 - top) / (vh * 0.38)));
+      words.forEach((w, i) => {
+        const o = Math.max(0, Math.min(1, (p * (words.length + 2) - i) / 2));
+        w.style.opacity = (0.14 + 0.86 * o).toFixed(3);
+      });
+    });
+  }
+  const queueHeads = () => { if (!headsQueued) { headsQueued = true; requestAnimationFrame(fillHeads); } };
+  window.addEventListener("scroll", queueHeads, {passive: true});
+  window.addEventListener("resize", queueHeads);
+  fillHeads();
+}
