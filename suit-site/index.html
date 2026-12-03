@@ -48,14 +48,16 @@
 <main id="top">
   <!-- 1. Hero -->
   <section class="hero">
+    <figure class="heroVisual">
+      <video class="heroFilm" id="heroFilm" muted loop playsinline preload="metadata" poster="assets/hero-desk-poster.jpg" aria-label="סרטון: SUIT Dot נצמד לגב הטלפון, לחיצה על הכפתור, פגישה עם לקוח, סיום הפגישה, ההקלטה נשלחת לעיבוד, ועל מסך המחשב מופיעים התמלול והסיכום שעורך הדין מאשר לתיק">
+        <source media="(max-width:819px)" src="video/hero-mob.webm" type="video/webm">
+        <source media="(max-width:819px)" src="video/hero-mob.mp4" type="video/mp4">
+        <source src="video/hero-desk.webm" type="video/webm">
+        <source src="video/hero-desk.mp4" type="video/mp4">
+      </video>
+      <button type="button" id="filmToggle" class="ghost filmToggle" aria-pressed="false">עצירה</button>
+    </figure>
     <div class="wrap heroGrid">
-      <figure class="heroVisual">
-        <video class="heroFilm" id="heroFilm" muted loop playsinline preload="metadata" poster="assets/hero-film-poster.jpg" width="1920" height="1080" aria-label="סרטון: SUIT Dot נצמד לגב הטלפון, לחיצה על הכפתור, פגישה עם לקוח, סיום הפגישה, ההקלטה נשלחת לעיבוד, ועל מסך המחשב מופיעים התמלול והסיכום שעורך הדין מאשר לתיק">
-          <source src="video/hero-film.webm" type="video/webm">
-          <source src="video/hero-film.mp4" type="video/mp4">
-        </video>
-        <button type="button" id="filmToggle" class="ghost filmToggle" aria-pressed="false">עצירה</button>
-      </figure>
       <div class="heroText">
         <div class="label">נבנתה על ידי עורכי דין. בשביל עורכי דין.</div>
         <h1>להיות במיטבך.</h1>
