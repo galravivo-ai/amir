@@ -26,6 +26,20 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { filmVisible = e.isIntersecting; syncFilm(); }, {threshold: 0.2}).observe(film);
 }
 syncFilm();
+/* Sound is off until the visitor asks for it; browsers only allow autoplay while muted. */
+const soundToggle = byId("soundToggle");
+soundToggle.addEventListener("click", () => {
+  film.muted = !film.muted;
+  soundToggle.setAttribute("aria-pressed", String(!film.muted));
+  soundToggle.textContent = film.muted ? "הפעלת קול" : "השתקה";
+  if (!film.muted && filmStopped) { filmStopped = false; syncFilm(); }
+});
+/* While the film shows the dashboard, the hero text and the dark sides step aside so the screen can be read. */
+const heroEl = film.closest(".hero"), SCREEN_FROM = 17.4, SCREEN_TO = 25.2;
+(function watchFilm() {
+  heroEl.classList.toggle("screen", film.currentTime > SCREEN_FROM && film.currentTime < SCREEN_TO);
+  requestAnimationFrame(watchFilm);
+})();
 
 /* How it works: the brass line fills as the reader moves through the four stages. */
 const journey = byId("journey");
