@@ -45,11 +45,6 @@ function syncHeader() { document.documentElement.classList.toggle("overFilm", wi
 window.addEventListener("scroll", syncHeader, {passive: true});
 window.addEventListener("resize", syncHeader);
 syncHeader();
-/* The dashboard part of the film is bright; dim it more while it is on screen. */
-(function watchFilm() {
-  heroEl.classList.toggle("screen", film.currentTime > 17.6 && film.currentTime < 25.6);
-  requestAnimationFrame(watchFilm);
-})();
 
 /* How it works: the brass line fills as the reader moves through the four stages. */
 const journey = byId("journey");
