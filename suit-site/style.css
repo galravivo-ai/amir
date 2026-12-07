@@ -59,7 +59,7 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 .bar nav a:hover{color:var(--accent)}
 
 /* hero: the film fills the whole first screen behind the header, muted and darkened; the text sits on the darker side */
-.hero{position:relative;overflow:hidden;margin-top:calc(-62px - env(safe-area-inset-top,0px));min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:calc(96px + env(safe-area-inset-top,0px)) 76px;background:#050d1e;color:#f4f1ea}
+.hero{position:relative;overflow:hidden;margin-top:calc(-62px - env(safe-area-inset-top,0px));min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:calc(96px + env(safe-area-inset-top,0px)) 76px;background:#000000;color:#f4f1ea}
 .hero h1{color:#fff}
 .hero .label,.hero .tag{color:#d8c08f}
 .hero .under{color:#fff}
@@ -68,20 +68,20 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 .ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .tag{font:600 1.05rem var(--display);letter-spacing:.04em;color:var(--accent);margin-top:26px;text-align:right}
 .heroVisual{position:absolute;inset:0;margin:0}
-.heroVisual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#050d1efa 0%,#050d1ef5 46%,#050d1e99 66%,#050d1e80 100%)}
-.heroFilm{display:block;width:100%;height:100%;object-fit:cover;background:#0b1830}
+.heroVisual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000000fa 0%,#000000f5 46%,#00000099 66%,#00000080 100%)}
+.heroFilm{display:block;width:100%;height:100%;object-fit:cover;background:#000000}
 /* while the dashboard is on screen the dark side and the hero text step aside so the summary can be read; only a thin dark band stays behind the header */
-.heroVisual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,#050d1ed9 0%,#050d1e80 9%,transparent 17%);opacity:0;transition:opacity .7s ease}
+.heroVisual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,#000000d9 0%,#00000080 9%,transparent 17%);opacity:0;transition:opacity .7s ease}
 .heroVisual::after,.heroText{transition:opacity .7s ease}
 
 .heroGrid{position:relative;z-index:1;width:100%}
-.heroText{text-shadow:0 2px 24px #050d1eb3}
+.heroText{text-shadow:0 2px 24px #000000b3}
 .filmToggle{position:absolute;z-index:2;inset-block-end:16px;left:max(16px,env(safe-area-inset-left,0px));background:#ffffff1f;color:#fff;border-color:#ffffff59;backdrop-filter:blur(8px)}
 .filmPlay{left:calc(max(16px,env(safe-area-inset-left,0px)) + 84px);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 .filmPlay svg{width:13px;height:13px;fill:#fff;stroke:none}
 .filmToggle:hover,.filmToggle:focus-visible{background:#ffffff38}
 .filmBox{width:min(96vw,calc(92vh*16/9));max-width:none;max-height:none;padding:0;border:0;background:transparent;overflow:visible}
-.filmBox::backdrop{background:#030814f2}
+.filmBox::backdrop{background:#000000f2}
 .filmBox video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
 .filmClose{position:absolute;top:-46px;left:0;background:#ffffff1f;color:#fff;border-color:#ffffff59;cursor:pointer}
 /* header over the film */
@@ -218,7 +218,7 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .bar nav{display:flex}
   .brand img{width:32px}
   .hero{margin-top:calc(-74px - env(safe-area-inset-top,0px));align-items:center;padding-block:0}
-  .heroVisual::after{background:linear-gradient(to left,#050d1ee6 0%,#050d1ed1 24%,#050d1e66 38%,#050d1e1f 54%,#050d1e26 100%),linear-gradient(to top,#050d1ea6 0%,transparent 26%),linear-gradient(to bottom,#050d1e99 0%,transparent 18%)}
+  .heroVisual::after{background:linear-gradient(to left,#000000e6 0%,#000000d1 24%,#00000066 38%,#0000001f 54%,#00000026 100%),linear-gradient(to top,#000000a6 0%,transparent 26%),linear-gradient(to bottom,#00000099 0%,transparent 18%)}
   .filmToggle{inset-block-end:22px;left:max(22px,env(safe-area-inset-left,0px))}
   .hero.screen .heroVisual::before{opacity:1}
   .hero.screen .heroVisual::after{opacity:0}
