@@ -54,28 +54,47 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--display);letter-spacing:.06em}
 .brand img{width:26px;height:auto}
 .brand b{color:var(--accent);font:600 12px var(--body);letter-spacing:.18em}
-.bar nav{display:none;gap:24px}
-.bar nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+.bar nav{display:none;gap:38px}
+.bar nav a{position:relative;text-decoration:none;font-size:.93rem;letter-spacing:.02em;color:var(--muted);padding-block:6px;transition:color .25s ease}
+.bar nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .bar nav a:hover{color:var(--accent)}
+.bar nav a:hover::after,.bar nav a:focus-visible::after{transform:scaleX(1)}
 
 /* hero: the film fills the whole first screen behind the header, muted and darkened; the text sits on the darker side */
-.hero{position:relative;overflow:hidden;margin-top:calc(-62px - env(safe-area-inset-top,0px));min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:calc(96px + env(safe-area-inset-top,0px)) 76px;background:#000000;color:#f4f1ea}
-.hero h1{color:#fff}
+.hero{position:relative;overflow:hidden;margin-top:calc(-62px - env(safe-area-inset-top,0px));min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-block:calc(96px + env(safe-area-inset-top,0px)) 94px;background:#000000;color:#f4f1ea}
+.hero h1{color:#fff;font-weight:400;letter-spacing:-.01em;line-height:1.12}
+.hero h1 .ln{display:block}
+.hero h1 em{font-style:normal;font-weight:700;background:linear-gradient(100deg,#f0dcae 0%,#d5b77c 45%,#b8955a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .hero .label,.hero .tag{color:#d8c08f}
 .hero .under{color:#fff}
 .heroGrid{display:grid;gap:34px;align-items:center}
-.heroSub{font-size:clamp(1.1rem,3.6vw,1.35rem);color:#e6e2d8;margin:18px 0 24px}
-.ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.tag{font:600 1.05rem var(--display);letter-spacing:.04em;color:var(--accent);margin-top:26px;text-align:right}
+.heroSub{font-size:clamp(1.05rem,3.4vw,1.2rem);line-height:1.6;color:#d9d5ca;margin:20px 0 30px;text-wrap:balance}
+.ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.btn.shine{position:relative;overflow:hidden;padding:15px 34px;background:linear-gradient(100deg,#e8d09d 0%,#d5b77c 50%,#bf9d62 100%);box-shadow:0 10px 34px -12px #d5b77c99,inset 0 1px 0 #ffffff66;transition:transform .3s ease,box-shadow .3s ease}
+.btn.shine::after{content:"";position:absolute;inset-block:0;width:42%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-18deg);animation:shine 5.5s ease-in-out 2.2s infinite}
+.btn.shine:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px #d5b77ccc,inset 0 1px 0 #ffffff80}
+@keyframes shine{0%,72%{left:-60%}100%{left:130%}}
+.quiet{color:#ffffffc7;text-decoration:none;font-size:.98rem;letter-spacing:.02em;transition:color .25s ease}
+.quiet span{display:inline-block;margin-inline-start:6px;color:#d5b77c;transition:transform .3s ease}
+.quiet:hover{color:#fff}
+.quiet:hover span{transform:translateY(3px)}
+.tag{font:600 .7rem var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;text-align:right;opacity:.85}
+.hero .label{font-weight:500;letter-spacing:.03em;margin-bottom:18px}
 .heroVisual{position:absolute;inset:0;margin:0}
 .heroVisual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000000fa 0%,#000000f5 46%,#00000099 66%,#00000080 100%)}
 .heroFilm{display:block;width:100%;height:100%;object-fit:cover;object-position:32% center;background:#000000}
-/* while the dashboard is on screen the dark side and the hero text step aside so the summary can be read; only a thin dark band stays behind the header */
-.heroVisual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,#000000d9 0%,#00000080 9%,transparent 17%);opacity:0;transition:opacity .7s ease}
-.heroVisual::after,.heroText{transition:opacity .7s ease}
+/* film grain: one fine noise layer over the film ties the photographed and the 3D parts together */
+.heroVisual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 .heroGrid{position:relative;z-index:1;width:100%}
 .heroText{text-shadow:0 2px 24px #000000b3}
+/* staggered entrance */
+.heroText>*,.hero h1 .ln{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.heroText>h1{animation:none}
+.heroText>.tag{animation-delay:.15s}.heroText>.label{animation-delay:.3s}
+.hero h1 .ln:nth-child(1){animation-delay:.5s}.hero h1 .ln:nth-child(2){animation-delay:.68s}
+.heroText>.heroSub{animation-delay:.95s}.heroText>.ctaRow{animation-delay:1.15s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .filmToggle{position:absolute;z-index:2;inset-block-end:16px;left:max(16px,env(safe-area-inset-left,0px));background:#ffffff1f;color:#fff;border-color:#ffffff59;backdrop-filter:blur(8px)}
 .filmPlay{left:calc(max(16px,env(safe-area-inset-left,0px)) + 84px);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 .filmPlay svg{width:13px;height:13px;fill:#fff;stroke:none}
@@ -88,7 +107,11 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 html.overFilm header.site{background:transparent;border-color:transparent;backdrop-filter:none}
 html.overFilm .brand{color:#fff}
 html.overFilm .brand b{color:#d8c08f}
-html.overFilm .bar nav a{color:#ffffffd9}
+html.overFilm .bar nav a{color:#ffffffc7}
+html.overFilm .bar nav a:hover{color:#fff}
+html.overFilm .bar .btn.sm{background:transparent;color:#e9d3a2;box-shadow:inset 0 0 0 1px #d5b77c99}
+html.overFilm .bar .btn.sm:hover{background:#d5b77c1f}
+.bar .btn.sm{transition:background .3s ease,color .3s ease,box-shadow .3s ease}
 header.site{transition:background .3s ease,border-color .3s ease}
 
 /* phone + card drawing. Card sits on the phone's back below the camera. */
@@ -218,13 +241,13 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .bar nav{display:flex}
   .brand img{width:32px}
   .hero{margin-top:calc(-74px - env(safe-area-inset-top,0px));align-items:center;padding-block:0}
-  .heroVisual::after{background:linear-gradient(to left,#000000eb 0%,#000000d9 22%,#00000073 33%,#00000014 42%,#00000000 100%),linear-gradient(to top,#000000a6 0%,transparent 26%),linear-gradient(to bottom,#00000099 0%,transparent 18%)}
-  .heroFilm{object-position:left center}
+  .heroVisual::after{background:linear-gradient(to left,#000 0%,#000 32%,#000000d9 37%,#00000066 43%,#00000000 52%),linear-gradient(to top,#00000099 0%,transparent 22%),linear-gradient(to bottom,#00000080 0%,transparent 16%)}
+  .heroFilm{position:absolute;top:0;left:0;width:68%;object-position:left center}
   .filmToggle{inset-block-end:22px;left:max(22px,env(safe-area-inset-left,0px))}
   .filmPlay{left:calc(max(22px,env(safe-area-inset-left,0px)) + 84px)}
   .heroGrid{position:relative;padding-block:118px 84px;max-width:none;padding-left:max(24px,4vw);padding-right:max(24px,4vw)}
-  .heroText{width:min(40%,560px)}
-  .hero h1{font-size:clamp(2.3rem,3.5vw,3.5rem);text-wrap:balance}
+  .heroText{width:min(36%,540px)}
+  .hero h1{font-size:clamp(2.5rem,3.9vw,4rem)}
   .mount{width:min(280px,26vw)}
   .cardFront.big{width:min(240px,22vw)}
   .stage{grid-template-columns:1fr 1.1fr;align-items:center;gap:40px}
