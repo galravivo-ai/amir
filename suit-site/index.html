@@ -170,23 +170,40 @@
     </div>
   </section>
 
-  <!-- 5. Tools: the same case, screen by screen -->
-  <section id="tools" class="fade">
-    <div class="wrap">
-      <div class="label">כלי העבודה</div>
-      <h2>מהשיחה לעבודה בתיק.</h2>
-      <p class="intro">במקום להתחיל מדף ריק, כל שיחה מאושרת הופכת לתוצרים: סיכום, טיוטות מסמכים, משימות ומועדים. הכול במרכז שליטה אחד, ורק מה שאישרת נכנס לתיק.</p>
-      <div class="scroller">
-        <div class="steps" id="steps"></div>
-        <div class="sticky">
-          <div class="frame">
-            <div class="chrome"><span dir="ltr">SUIT MEMO</span><span id="screenTitle"></span></div>
-            <img id="screen" src="assets/control.jpg" alt="מסך: מרכז השליטה" width="1920" height="1080" loading="lazy">
-            <div class="dots" id="dots" role="group" aria-label="בחירת תצוגה"></div>
+  <!-- 5. Tools: product screens on a horizontal track -->
+  <section id="tools">
+    <div class="hpin" id="hpin">
+      <div class="hstick">
+        <div class="wrap hhead">
+          <div>
+            <div class="label">כלי העבודה</div>
+            <h2>מהשיחה לעבודה בתיק.</h2>
           </div>
+          <p class="intro">במקום להתחיל מדף ריק, כל שיחה מאושרת הופכת לתוצרים: סיכום, טיוטות מסמכים, משימות ומועדים. הכול במרכז שליטה אחד, ורק מה שאישרת נכנס לתיק.</p>
+        </div>
+        <div class="htrack" id="htrack" tabindex="0" role="group" aria-label="מסכי המוצר, גלילה אופקית">
+          <article class="hcard">
+            <div class="frame"><div class="chrome"><span dir="ltr">SUIT MEMO</span><span>מרכז השליטה</span></div><img src="assets/control.jpg" alt="מסך: מרכז השליטה" width="1920" height="1080" loading="lazy"></div>
+            <div class="hmeta"><b>01</b><div><h3>מרכז השליטה</h3><p>פותחים את יום העבודה ורואים אילו שיחות מחכות לאישור, לאיזה תיק הן שייכות ומה דורש החלטה.</p></div></div>
+          </article>
+          <article class="hcard">
+            <div class="frame"><div class="chrome"><span dir="ltr">SUIT MEMO</span><span>סיכום ותמלול</span></div><img src="assets/summary.jpg" alt="מסך: סיכום ותמלול" width="1920" height="1080" loading="lazy"></div>
+            <div class="hmeta"><b>02</b><div><h3>סיכום ותמלול</h3><p>הסיכום מחולק לפרקים, וכל פרק מפנה למקום שלו בתמלול. בודקים, עורכים ומאשרים לתיק.</p></div></div>
+          </article>
+          <article class="hcard">
+            <div class="frame"><div class="chrome"><span dir="ltr">SUIT MEMO</span><span>טיוטות משפטיות</span></div><img src="assets/document.jpg" alt="מסך: טיוטות משפטיות" width="1920" height="1080" loading="lazy"></div>
+            <div class="hmeta"><b>03</b><div><h3>טיוטות משפטיות</h3><p>מתוך השיחה המאושרת נוצרת טיוטת מכתב הדרישה. בודקים, מתקנים ושומרים בתיק.</p></div></div>
+          </article>
+          <article class="hcard">
+            <div class="frame"><div class="chrome"><span dir="ltr">SUIT MEMO</span><span>משימות ומועדים</span></div><img src="assets/tasks.jpg" alt="מסך: משימות ומועדים" width="1920" height="1080" loading="lazy"></div>
+            <div class="hmeta"><b>04</b><div><h3>משימות ומועדים</h3><p>“לקבל תדפיס בנק וטבלת התאמה” נכנסת לרשימה עם אחראי ומועד.</p></div></div>
+          </article>
+        </div>
+        <div class="wrap hfoot">
+          <small class="flag">מסכי המוצר מתוך העיצוב המאושר · נתוני דוגמה</small>
+          <div class="hprog" aria-hidden="true"><span id="hcount">01 / 04</span><i><u id="hbar"></u></i></div>
         </div>
       </div>
-      <small class="flag">מסכי המוצר מתוך העיצוב המאושר · נתוני דוגמה</small>
     </div>
   </section>
 

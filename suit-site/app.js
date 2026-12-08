@@ -198,56 +198,36 @@ selectors("office", i => {
     : "להיות בתמונה גם כשלא היית בשיחה: ציר הפעילות בתיק מראה מי אישר ומה פורסם.";
 });
 
-/* Tools: four screens of the same case, switched by scroll or by the dots. */
-const features = [
-  ["מרכז השליטה", "פותחים את יום העבודה ורואים אילו שיחות מחכות לאישור, לאיזה תיק הן שייכות ומה דורש החלטה.", "control"],
-  ["סיכום ותמלול", "הסיכום מחולק לפרקים, וכל פרק מפנה למקום שלו בתמלול. בודקים, עורכים ומאשרים לתיק.", "summary"],
-  ["טיוטות משפטיות", "מתוך השיחה המאושרת נוצרת טיוטת מכתב הדרישה. בודקים, מתקנים ושומרים בתיק.", "document"],
-  ["משימות ומועדים", "\"לקבל תדפיס בנק וטבלת התאמה\" נכנסת לרשימה עם אחראי ומועד.", "tasks"]
-];
-const steps = byId("steps"), dots = byId("dots");
-let current = -1;
-function showFeature(index) {
-  if (index === current) return;
-  current = index;
-  const [name, , file] = features[index];
-  byId("screenTitle").textContent = name;
-  byId("screen").src = "assets/" + file + ".jpg";
-  byId("screen").alt = "מסך: " + name;
-  [...steps.children].forEach((el, i) => el.classList.toggle("active", i === index));
-  [...dots.children].forEach((el, i) => el.setAttribute("aria-pressed", String(i === index)));
+/* Tools: on wide screens the section pins and the vertical scroll carries the cards sideways; on narrow ones the track is swiped. */
+{
+  const pin = byId("hpin"), track = byId("htrack"), bar = byId("hbar"), count = byId("hcount");
+  const cards = track.children.length, wideTrack = matchMedia("(min-width:980px)");
+  let travel = 0, queuedTrack = false;
+  const measure = () => {
+    track.style.transform = "";
+    if (!wideTrack.matches || stillMotion) { pin.style.height = ""; pin.classList.remove("on"); travel = 0; return; }
+    pin.classList.add("on");
+    travel = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+    pin.style.height = "calc(100vh + " + travel + "px)";
+    move();
+  };
+  const mark = k => {
+    bar.style.transform = "scaleX(" + Math.max(1 / cards, k).toFixed(3) + ")";
+    count.textContent = "0" + Math.min(cards, Math.round(k * (cards - 1)) + 1) + " / 0" + cards;
+  };
+  const move = () => {
+    queuedTrack = false;
+    if (!travel) return;
+    const k = Math.max(0, Math.min(1, -pin.getBoundingClientRect().top / travel));
+    track.style.transform = "translate3d(" + (k * travel).toFixed(1) + "px,0,0)";
+    mark(k);
+  };
+  addEventListener("scroll", () => { if (!queuedTrack) { queuedTrack = true; requestAnimationFrame(move); } }, {passive: true});
+  track.addEventListener("scroll", () => { const room = track.scrollWidth - track.clientWidth; if (room > 0) mark(Math.abs(track.scrollLeft) / room); }, {passive: true});
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  measure();
 }
-const readingLine = () => window.innerHeight * (window.innerWidth < 820 ? 0.74 : 0.53);
-features.forEach(([name, text], index) => {
-  const article = document.createElement("article");
-  article.innerHTML = "<h3>" + name + "</h3><p>" + text + "</p>";
-  steps.append(article);
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = name;
-  button.addEventListener("click", () => {
-    const b = article.getBoundingClientRect();
-    jumpBy(b.top + b.height / 2 - readingLine());
-    showFeature(index);
-  });
-  dots.append(button);
-});
-let toolsQueued = false;
-function trackTools() {
-  toolsQueued = false;
-  const target = readingLine();
-  let nearest = 0, distance = Infinity;
-  [...steps.children].forEach((el, i) => {
-    const r = el.getBoundingClientRect();
-    const d = Math.abs(r.top + r.height / 2 - target);
-    if (d < distance) { nearest = i; distance = d; }
-  });
-  showFeature(nearest);
-}
-const queueTools = () => { if (!toolsQueued) { toolsQueued = true; requestAnimationFrame(trackTools); } };
-window.addEventListener("scroll", queueTools, {passive: true});
-window.addEventListener("resize", queueTools);
-showFeature(0);
 
 /* Pricing, comparison table and device spec from data.js. */
 const [head, ...rows] = priceRows;
@@ -354,6 +334,22 @@ if (!reducedMotion && "IntersectionObserver" in window) {
   const sky = document.createElement("div");
   sky.className = "sky"; sky.setAttribute("aria-hidden", "true");
   sky.innerHTML = "<i></i><i></i><i></i>";
+  /* Stars: three depths of fine points that slide at different speeds, a few bright ones that twinkle, and a rare shooting star. */
+  const rand = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(20261);
+  [[150, 1, .55], [70, 1.5, .75], [26, 2, .95]].forEach(([n, size, alpha], depth) => {
+    const layer = document.createElement("b");
+    layer.className = "stars s" + depth;
+    const dots = [];
+    for (let k = 0; k < n; k++) dots.push((rand() * 100).toFixed(2) + "vw " + (rand() * 200).toFixed(2) + "vh 0 " + (rand() < .12 ? "#d8be83" : rand() < .2 ? "#9fb9ff" : "#fff"));
+    layer.style.cssText = "width:" + size + "px;height:" + size + "px;opacity:" + alpha + ";box-shadow:" + dots.join(",");
+    sky.append(layer);
+  });
+  for (let k = 0; k < 14; k++) {
+    const star = document.createElement("s");
+    star.style.cssText = "left:" + (rand() * 100).toFixed(1) + "%;top:" + (rand() * 100).toFixed(1) + "%;animation-delay:" + (rand() * -6).toFixed(2) + "s;animation-duration:" + (3 + rand() * 4).toFixed(2) + "s";
+    sky.append(star);
+  }
+  sky.append(Object.assign(document.createElement("em"), {className: "shoot"}));
   document.body.prepend(sky);
   let queued = false;
   const drift = () => {
