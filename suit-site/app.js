@@ -241,9 +241,6 @@ for (let i = 1; i < head.length; i++) {
     '<a class="pbtn" href="#demo">בקשת הדגמה</a><p class="fit">' + rows[1][i] + "</p><ul>" + perks + "</ul>";
   byId("plans").append(card);
 }
-byId("table").innerHTML = "<thead><tr>" + head.map(h => '<th scope="col">' + h + "</th>").join("") + "</tr></thead><tbody>" +
-  rows.map(([label, ...cells]) => '<tr><th scope="row">' + label + "</th>" + cells.map(v => "<td>" + v + "</td>").join("") + "</tr>").join("") + "</tbody>";
-byId("spec").innerHTML = deviceRows.slice(1).map(([l, v]) => "<dt>" + l + "</dt><dd>" + v + "</dd>").join("");
 
 /* FAQ (examples, to be rewritten before launch). */
 const faqs = [
