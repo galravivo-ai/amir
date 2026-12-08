@@ -687,9 +687,9 @@ footer.site{border-top:1px solid #ffffff14}
 /* Hero on desktop: the film fills the frame and shows through behind the headline; only a soft shade from the right, no solid black panel. */
 @media (min-width:820px){
   .heroFilm{width:106%;left:-6%;object-position:center}
-  .heroVisual::after{background:linear-gradient(to left,#000000e0 0%,#000000c7 26%,#00000080 44%,#00000000 62%),linear-gradient(to top,#00000099 0%,transparent 22%),linear-gradient(to bottom,#00000080 0%,transparent 16%)}
+  .heroVisual::after{background:linear-gradient(to left,#000000a6 0%,#0000008c 22%,#00000047 38%,#00000000 54%),linear-gradient(to top,#00000099 0%,transparent 22%),linear-gradient(to bottom,#00000080 0%,transparent 16%)}
   .heroText::before{display:none}
-  .heroText{text-shadow:0 2px 18px #000000e6,0 0 44px #000000b3}
+  .heroText{text-shadow:0 2px 14px #000000f2,0 0 40px #000000cc,0 0 80px #00000099}
 }
 /* Device, pinned: the section stays on screen while the scroll walks through the specs. */
 #device.pin{overflow:clip;height:calc(100vh + 330vh);padding-block:0}
