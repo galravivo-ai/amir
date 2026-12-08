@@ -116,6 +116,31 @@ if (stillMotion || !("IntersectionObserver" in window)) {
   fsteps.forEach(step => each.observe(step));
 }
 
+/* Device: each spec row plays its own 3D illustration. */
+const d3 = byId("d3"), specButtons = [...document.querySelectorAll(".spec")];
+let memFrame = 0;
+function setMode(mode) {
+  d3.dataset.mode = "idle"; void d3.offsetWidth; d3.dataset.mode = mode;
+  specButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  cancelAnimationFrame(memFrame);
+  const out = byId("memCount"), total = 59634;
+  if (mode !== "storage" || stillMotion) { out.textContent = total.toLocaleString("en-US"); return; }
+  const start = performance.now() + 700;
+  const tick = now => {
+    const k = Math.max(0, Math.min(1, (now - start) / 1500)), eased = 1 - Math.pow(1 - k, 3);
+    out.textContent = Math.round(total * eased).toLocaleString("en-US");
+    if (k < 1) memFrame = requestAnimationFrame(tick);
+  };
+  memFrame = requestAnimationFrame(tick);
+}
+specButtons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+if ("IntersectionObserver" in window) {
+  const firstLook = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { firstLook.disconnect(); if (d3.dataset.mode === "idle") setMode("attach"); }
+  }, {threshold: 0.5});
+  firstLook.observe(d3);
+}
+
 /* Privacy: interim wording (alternative B) until the processing review is done. */
 const privacy = [
   ["אי אפשר לדעת מה יהיה המשפט הבא.", "מסמך אפשר לבדוק לפני שמעלים אותו. בשיחה, אי אפשר לבדוק את המשפט הבא לפני שהלקוח אומר אותו. לכן השאלה מי מקבל את התוכן ומעבד אותו חשובה כבר בזמן השיחה.", "״מתי הדיון? ואם נדבר על פשרה, אני מוכן לשקול שמונים אלף.״", "שיחת לקוח בדיונית"],

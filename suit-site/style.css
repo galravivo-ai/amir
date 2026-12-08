@@ -142,10 +142,6 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .duo{display:grid;gap:36px;align-items:center}
 .duo > *{min-width:0}
 .deviceShow{display:grid;justify-items:center;gap:12px;text-align:center}
-.specs{margin:18px 0 0;display:grid;gap:0}
-.specs div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.specs dt{color:var(--accent);font-weight:700}
-.specs dd{margin:0;color:var(--muted)}
 
 /* privacy */
 .pills,.dots{display:flex;gap:6px;flex-wrap:wrap}
@@ -174,6 +170,127 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .stat{padding:28px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
 .stat b{display:block;font:clamp(64px,16vw,110px)/1 var(--display);color:var(--accent)}
 .stat small{color:var(--muted)}
+
+/* Device: the spec rows drive a small CSS 3D scene of the card and the phone. */
+.specs{margin:18px 0 0;display:grid}
+.spec{display:grid;grid-template-columns:84px 1fr 18px;gap:12px;align-items:start;text-align:start;width:100%;background:transparent;border:0;border-top:1px solid var(--line);border-inline-start:3px solid transparent;padding:13px 12px;color:inherit;transition:background .3s,border-color .3s}
+.spec:last-child{border-bottom:1px solid var(--line)}
+.spec b{color:var(--accent);font-weight:700}
+.spec span{color:var(--muted)}
+.spec::after{content:"";width:8px;height:8px;margin-top:8px;border-left:1.5px solid var(--brass-deep);border-bottom:1.5px solid var(--brass-deep);rotate:45deg;opacity:.45;transition:opacity .3s,translate .3s}
+.spec:hover{background:var(--band)}
+.spec:hover::after{opacity:1;translate:-3px 0}
+.spec[aria-pressed=true]{background:var(--band);border-inline-start-color:var(--brass-deep)}
+.spec[aria-pressed=true] b{color:var(--text)}
+.spec[aria-pressed=true] span{color:var(--text)}
+.spec[aria-pressed=true]::after{opacity:1;border-color:var(--ultra)}
+.deviceShow{display:grid;justify-items:center;gap:10px}
+.d3{--cw:130px;--ch:205px;--cd:8px;--pw:170px;--ph:350px;--pd:13px;position:relative;width:100%;max-width:520px;height:430px;border-radius:22px;overflow:hidden;perspective:1200px;
+  background:radial-gradient(ellipse 70% 60% at 50% 42%,#fff,#f3f1ea 75%,#ebe8df);border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff,0 20px 50px #0b214012}
+.floor{position:absolute;left:50%;bottom:34px;width:230px;height:40px;margin-left:-115px;border-radius:50%;background:radial-gradient(closest-side,#0b214038,transparent);filter:blur(6px);transition:width .8s,margin .8s,opacity .8s}
+.sway,.rig{position:absolute;inset:0;transform-style:preserve-3d}
+.sway{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateY(-6deg) translateY(-4px)}to{transform:rotateY(6deg) translateY(4px)}}
+.rig{--rx:8deg;--ry:-26deg;--sc:1;--ty:0px;transform:translateY(var(--ty)) scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.card3,.phone3{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.card3{width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2)}
+.phone3{width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);opacity:0;transform:translateZ(-160px)}
+.cf,.pf{position:absolute;inset:0;backface-visibility:hidden;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.cf svg,.pf svg{display:block;width:100%;height:100%}
+.cf{border-radius:12px}
+.cfront{transform:translateZ(calc(var(--cd)/2))}
+.cback{transform:rotateY(180deg) translateZ(calc(var(--cd)/2));background:linear-gradient(135deg,#1b1c1d,#0b0c0c);border:1.5px solid #3a3c3c}
+.cback::after{content:"";position:absolute;left:50%;top:50%;width:64%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:5px solid #26282a;box-shadow:inset 0 0 0 1px #3d4043}
+.cboard{backface-visibility:visible;opacity:0;inset:5px;border-radius:9px;background:linear-gradient(135deg,#123a35,#0c2623);border:1px solid #c4ae8680;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;align-content:start}
+.cboard i{height:16px;border-radius:3px;background:#0a0b0c;border:1px solid #c4ae8659}
+.cboard i:nth-child(3){grid-column:span 2;height:10px}
+.cboard b{grid-column:span 2;margin-top:10px;height:58px;display:grid;place-items:center;border-radius:5px;background:#08090a;border:1px solid var(--brass);color:var(--brass);font:600 11px var(--body);letter-spacing:.2em}
+.cboard u{grid-column:span 2;height:36px;margin-top:8px;border-radius:5px;background:repeating-linear-gradient(90deg,#c4ae8673 0 2px,transparent 2px 8px)}
+.ce{position:absolute;background:#17181a;transition:opacity .4s}
+.cl,.cr{top:10px;bottom:10px;width:var(--cd);left:0;transform-origin:left;transform:translateZ(calc(var(--cd)/2)) rotateY(90deg)}
+.cr{left:100%}
+.ct,.cb{left:10px;right:10px;height:var(--cd);top:0;transform-origin:top;transform:translateZ(calc(var(--cd)/2)) rotateX(-90deg)}
+.cb{top:100%}
+.btnGlow{position:absolute;left:79%;top:6.4%;width:10%;height:11.8%;border-radius:5px;opacity:0}
+.pf{border-radius:27px}
+.pback{transform:rotateY(180deg) translateZ(calc(var(--pd)/2))}
+.pfront{transform:translateZ(calc(var(--pd)/2));background:#0c0d0f;border:1.5px solid #4a4d51;padding:9px}
+.pscreen{height:100%;border-radius:19px;background:var(--band);display:grid;align-content:start;gap:8px;padding:26px 14px;color:var(--text);text-align:center}
+.pscreen b{font:700 13px var(--body);letter-spacing:.08em}
+.pscreen span{justify-self:center;font-size:11.5px;color:var(--ultra);border:1px solid var(--ultra);border-radius:20px;padding:2px 10px;background:#eef3ff}
+.pscreen i{height:7px;border-radius:4px;background:#dfe2e6;margin-top:8px}
+.pscreen i:last-child{width:62%;margin-top:0}
+.pe{position:absolute;top:26px;bottom:26px;width:var(--pd);left:0;background:#2a2c30;transform-origin:left;transform:translateZ(calc(var(--pd)/2)) rotateY(90deg)}
+.pr{left:100%}
+.mag{position:absolute;left:50%;top:60.5%;width:44%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid var(--brass);opacity:0}
+.ble{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ble i{position:absolute;left:0;top:0;border-radius:50%;border:3px solid transparent;border-left-color:var(--ultra);border-right-color:var(--ultra);opacity:0;translate:-50% -50%}
+.ble i:nth-child(1){width:44px;height:44px}
+.ble i:nth-child(2){width:80px;height:80px}
+.ble i:nth-child(3){width:116px;height:116px}
+.hud{position:absolute;opacity:0;transition:opacity .5s ease .1s;pointer-events:none}
+.tagChip,.hPower span{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 13px;font-size:.84rem;color:var(--text);box-shadow:0 6px 16px #0b214014}
+.hAttach,.hBle,.hBuy{inset-inline:0;bottom:18px;text-align:center}
+.hPower{inset-inline-start:18px;bottom:18px;display:grid;gap:6px;justify-items:start}
+.hStorage{inset-inline-start:20px;bottom:20px;display:grid;gap:2px;width:170px;text-align:start}
+.hStorage small{color:var(--muted)}
+.hStorage b{font:700 1.7rem/1.1 var(--body);color:var(--text);text-align:right}
+.memBar{height:4px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.memBar i{display:block;height:100%;background:linear-gradient(90deg,#1644D8,#246AFF);transform:scaleX(0);transform-origin:right}
+.d3hint{position:absolute;inset-inline:0;bottom:16px;text-align:center;font-size:.84rem;color:var(--muted);transition:opacity .4s}
+.d3:not([data-mode=idle]) .d3hint{opacity:0}
+
+/* attach: the card flies in and snaps onto the back of the phone */
+.d3[data-mode=attach] .rig{--rx:10deg;--ry:152deg;--sc:.98}
+.d3[data-mode=attach] .phone3{opacity:1;transform:none}
+.d3[data-mode=attach] .card3{transform:translateY(37px) translateZ(calc((var(--pd) + var(--cd))/-2)) rotateY(180deg);animation:snap3 1.7s cubic-bezier(.3,.7,.2,1) both}
+@keyframes snap3{0%{transform:translate3d(-120px,-50px,-240px) rotateY(150deg) rotateZ(-10deg);opacity:0}18%{opacity:1}68%{transform:translateY(37px) translateZ(calc((var(--pd) + var(--cd))/-2 - 14px)) rotateY(180deg)}76%{transform:translateY(37px) translateZ(calc((var(--pd) + var(--cd))/-2 + 2px)) rotateY(180deg)}100%{transform:translateY(37px) translateZ(calc((var(--pd) + var(--cd))/-2)) rotateY(180deg)}}
+.d3[data-mode=attach] .mag{animation:mag 1.5s ease-out 1.15s 2 both}
+.d3[data-mode=attach] .mag.m2{animation-delay:1.4s}
+@keyframes mag{0%{opacity:.9;scale:.5}100%{opacity:0;scale:1.9}}
+.d3[data-mode=attach] .hAttach{opacity:1;transition-delay:1.2s}
+/* power: close on the top strip, the button is pressed */
+.d3[data-mode=power] .rig{--rx:16deg;--ry:-14deg;--sc:1.4;--ty:64px}
+.d3[data-mode=power] .btnGlow{animation:press3 2s ease-in-out .9s infinite}
+@keyframes press3{0%,100%{opacity:0;box-shadow:0 0 0 0 #c4ae8600}18%{opacity:1;background:#c4ae8659;box-shadow:0 0 0 2px var(--brass),0 0 18px 6px #c4ae86b3}45%{opacity:1;background:#c4ae8626;box-shadow:0 0 0 1.5px var(--brass),0 0 10px 2px #c4ae8666}}
+.d3[data-mode=power] .card3{animation:nudge 2s ease-in-out .9s infinite}
+@keyframes nudge{0%,30%,100%{transform:none}14%{transform:translateZ(-5px) rotateY(1.5deg)}}
+.d3[data-mode=power] .hPower{opacity:1}
+.d3[data-mode=power] .hPower span{animation:lit 8s linear .9s infinite}
+.d3[data-mode=power] .hPower span:nth-child(2){animation-delay:2.9s}
+.d3[data-mode=power] .hPower span:nth-child(3){animation-delay:4.9s}
+.d3[data-mode=power] .hPower span:nth-child(4){animation-delay:6.9s}
+@keyframes lit{0%,24%{background:var(--navy);color:#fff;border-color:var(--navy)}25%,100%{background:#fff;color:var(--text);border-color:var(--line)}}
+.d3[data-mode=power] .floor{opacity:0}
+/* ble: card and phone face the viewer, the link pulses between them */
+.d3[data-mode=ble] .rig{--rx:8deg;--ry:0deg;--sc:.82}
+.d3[data-mode=ble] .card3{transform:translateX(-128px) rotateY(26deg)}
+.d3[data-mode=ble] .phone3{opacity:1;transform:translateX(104px) rotateY(-24deg)}
+.d3[data-mode=ble] .ble{transform:translateX(-22px)}
+.d3[data-mode=ble] .ble i{animation:ble 1.8s ease-out 1s infinite}
+.d3[data-mode=ble] .ble i:nth-child(2){animation-delay:1.25s}
+.d3[data-mode=ble] .ble i:nth-child(3){animation-delay:1.5s}
+@keyframes ble{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.d3[data-mode=ble] .hBle{opacity:1;transition-delay:.8s}
+.d3[data-mode=ble] .floor{width:380px;margin-left:-190px}
+/* storage: the shell opens and shows the memory inside */
+.d3[data-mode=storage] .rig{--rx:12deg;--ry:-58deg;--sc:1.05}
+.d3[data-mode=storage] .cfront{transform:translateZ(70px)}
+.d3[data-mode=storage] .cback{transform:rotateY(180deg) translateZ(62px);backface-visibility:visible}
+.d3[data-mode=storage] .cboard{opacity:1;transition-delay:.3s}
+.d3[data-mode=storage] .ce{opacity:0}
+.d3[data-mode=storage] .card3{transform:translateX(30px)}
+.d3[data-mode=storage] .cboard b{animation:chip 1.6s ease-in-out 1s infinite alternate}
+@keyframes chip{to{box-shadow:0 0 18px 2px #c4ae8699;color:#fff}}
+.d3[data-mode=storage] .hStorage{opacity:1;transition-delay:.6s}
+.d3[data-mode=storage] .memBar i{animation:fbar 1.5s cubic-bezier(.2,.7,.2,1) .7s forwards}
+/* buy: the card alone, turning */
+.d3[data-mode=buy] .rig{--rx:12deg;--ry:0deg;--sc:1.12}
+.d3[data-mode=buy] .card3{animation:turn 7s linear infinite}
+@keyframes turn{from{transform:rotateY(-30deg)}to{transform:rotateY(330deg)}}
+.d3[data-mode=buy] .hBuy{opacity:1;transition-delay:.5s}
+@media (max-width:560px){.d3{height:380px}.rig{scale:.86}}
+@media (prefers-reduced-motion:reduce){.d3 *{animation:none!important;transition:none!important}}
 
 /* How it works: one centred stage. A brass signal line carries the sentence from the product to the case file. */
 #how .label,#how h2,#how .intro{text-align:center}
@@ -357,7 +474,7 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .mount{width:min(280px,26vw)}
   .cardFront.big{width:min(240px,22vw)}
   .duo{grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px)}
-  #device .duo{grid-template-columns:.8fr 1.2fr}
+  #device .duo{grid-template-columns:1.1fr .9fr}
   .scroller{display:grid;grid-template-columns:minmax(240px,.65fr) minmax(0,1.35fr);gap:5%;align-items:start;flex-direction:row}
   .steps article{min-height:48vh}
   .sticky{top:110px}
