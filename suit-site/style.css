@@ -698,3 +698,10 @@ footer.site{border-top:1px solid #ffffff14}
 #device.pin .devHead p{margin:0 auto}
 #device.pin .devNote{display:block;text-align:center}
 #device.pin>.wrap::after{content:"";position:absolute;inset-inline-start:-18px;top:calc(50% - 60px);width:2px;height:180px;border-radius:2px;background:linear-gradient(var(--champagne),var(--champagne)) top/100% calc(var(--dk,0)*100%) no-repeat,#ffffff24}
+/* How it works: the stage uses the page's own black glass and champagne light instead of a navy panel. */
+.fviz{background:radial-gradient(ellipse 70% 80% at 50% 50%,#d8be831f,transparent 70%),#101216e6;border:1px solid #ffffff14}
+@media (min-width:980px){
+  .flow::before{border:1px solid #ffffff14;border-top:1px solid var(--champagne);background:radial-gradient(ellipse 60% 70% at 50% 0%,#d8be8324,transparent 70%),radial-gradient(ellipse 80% 60% at 50% 115%,#d8be8314,transparent 65%),#101216e6;box-shadow:0 -1px 0 var(--champagne),0 -18px 50px -30px var(--champagne),0 30px 70px #00000080}
+  .fviz{background:radial-gradient(ellipse 62% 60% at 50% 50%,#d8be8300,transparent 70%);border:0}
+  .fstep.on .fviz{background:radial-gradient(ellipse 62% 60% at 50% 50%,#d8be8333,transparent 70%)}
+}
