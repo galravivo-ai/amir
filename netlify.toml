@@ -1,0 +1,21 @@
+# Netlify serves only the static marketing site in suit-site/.
+# base keeps Netlify out of the Node app at the repo root (no npm install).
+[build]
+  base = "suit-site"
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
