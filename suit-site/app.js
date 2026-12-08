@@ -360,3 +360,43 @@ if (!reducedMotion && "IntersectionObserver" in window) {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(drift); } }, {passive: true});
   drift();
 }
+
+/* Product screens open large on click or Enter; arrows move between them, Escape or a click outside closes. */
+{
+  const box = document.createElement("dialog");
+  box.className = "zoom";
+  box.innerHTML = '<div class="zbar"><span id="zname"></span><button type="button" class="zclose" aria-label="סגירה">\u00d7</button></div>' +
+    '<button type="button" class="znav zprev" aria-label="המסך הקודם"></button><img id="zimg" alt=""><button type="button" class="znav znext" aria-label="המסך הבא"></button>' +
+    '<span class="zcount" id="zcount" dir="ltr"></span>';
+  document.body.append(box);
+  const big = box.querySelector("#zimg"), shots = () => [...document.querySelectorAll(".frame img")];
+  let at = 0;
+  const paint = () => {
+    const list = shots(), img = list[at];
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    box.querySelector("#zname").textContent = img.alt.replace(/^מסך: /, "");
+    box.querySelector("#zcount").textContent = (at + 1) + " / " + list.length;
+  };
+  const step = d => { const n = shots().length; at = (at + d + n) % n; paint(); };
+  const open = img => {
+    at = Math.max(0, shots().indexOf(img)); paint();
+    box.showModal();
+    if (lenis) lenis.stop();
+  };
+  shots().forEach(img => {
+    img.tabIndex = 0; img.setAttribute("role", "button"); img.setAttribute("aria-label", img.alt + ". הגדלה");
+    img.closest(".frame").classList.add("zoomable");
+  });
+  document.addEventListener("click", e => { const img = e.target.closest(".frame img"); if (img) open(img); });
+  document.addEventListener("keydown", e => {
+    if (!box.open && (e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".frame img")) { e.preventDefault(); open(e.target); }
+    else if (box.open && e.key === "ArrowLeft") step(1);
+    else if (box.open && e.key === "ArrowRight") step(-1);
+  });
+  box.querySelector(".znext").addEventListener("click", () => step(1));
+  box.querySelector(".zprev").addEventListener("click", () => step(-1));
+  box.querySelector(".zclose").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  box.addEventListener("close", () => { if (lenis) lenis.start(); });
+}
+
