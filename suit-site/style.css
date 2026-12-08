@@ -192,12 +192,12 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .devHead .label,.devHead h2.ltrHead{text-align:center}
 .devNote{display:block;text-align:center;margin-top:8px;color:#8d9096}
 .orbit{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}
-.orbit .d3{grid-column:1/-1;grid-row:1;justify-self:center;max-width:440px;height:520px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.orbit .d3{grid-column:1/-1;grid-row:1;justify-self:center;max-width:440px;height:520px;--sh:520px;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .side{display:grid;gap:10px;align-content:start}
 .halo{display:none}
 .spec{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:start;background:#ffffff08;border:1px solid #ffffff1c;border-radius:14px;padding:12px;color:inherit;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),background .4s,border-color .4s}
 .spec.seen{opacity:.5;transform:none}
-@media (max-width:979px){.spec{opacity:.5;transform:none}}
+@media (max-width:979px){.spec{opacity:.5;transform:none}.r{--rw:62%}}
 .spec.seen:hover,.spec[aria-pressed=true]{opacity:1}
 .spec[aria-pressed=true]{background:#d8be8314;border-color:#d8be8366}
 .spec .dot{flex:none;position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff38;background:#0b0c0e;transition:border-color .4s,box-shadow .4s}
@@ -217,7 +217,7 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .orbit.static .spec i{max-height:none;opacity:1;margin-top:4px}
 @media (min-width:980px){
   .orbit{grid-template-columns:1fr 440px 1fr;gap:0;align-items:center;min-height:610px;margin-top:0}
-  .orbit .d3{grid-column:2;height:590px}
+  .orbit .d3{grid-column:2;height:590px;--sh:590px}
   .sR{grid-column:1;grid-row:1}.sL{grid-column:3;grid-row:1}
   .side{gap:64px}
   .halo{display:block;position:absolute;left:50%;top:50%;width:568px;height:524px;translate:-50% -50%;border-radius:50%;border:1px solid #ffffff1f;pointer-events:none}
@@ -238,13 +238,13 @@ header.site{transition:background .3s ease,border-color .3s ease}
   .sL{direction:rtl;display:flex;flex-direction:column-reverse}
 }
 /* The product photograph: it floats and turns a little; each spec lights its own part of the picture. */
-.shot{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:840/1350;transform-style:preserve-3d;animation:floatShot 9s ease-in-out infinite alternate}
+.shot{position:absolute;left:50%;top:0;height:100%;aspect-ratio:840/1350;margin-left:calc(var(--sh,520px)*-.3111);transform-style:preserve-3d;animation:floatShot 9s ease-in-out infinite alternate}
 .shot img{display:block;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 70%,transparent 100%)}
-@keyframes floatShot{from{transform:rotateY(-11deg) rotateX(2deg) translateY(-6px)}to{transform:rotateY(11deg) rotateX(-1deg) translateY(6px)}}
+@keyframes floatShot{from{transform:rotateY(-16deg) rotateX(3deg) translateY(-7px)}to{transform:rotateY(16deg) rotateX(-2deg) translateY(7px)}}
 .fx{position:absolute;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .fxCard{left:33%;top:37%;width:40.5%;height:45.5%;border-radius:7% / 4%;box-shadow:0 0 0 1px #d8be83aa,0 0 34px #d8be8366}
 .fxMag{left:53.2%;top:61%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid var(--champagne)}
-.fxBtn{left:67.6%;top:42.4%;width:7%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff,#d8be83 45%,transparent)}
+.fxBtn{left:67.7%;top:42.1%;width:3.5%;height:3.7%;translate:-50% -50%;border-radius:32%;border:1.5px solid #fff3cf;background:#d8be8355;box-shadow:0 0 10px 2px #d8be83,0 0 26px 8px #d8be8366}
 .fxBle{left:53.2%;top:42%;width:0;height:0;opacity:1}
 .fxBle i{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;border:2px solid transparent;border-top-color:#7ea2ff;opacity:0}
 .fxBle i:nth-child(1){width:60px;height:60px}.fxBle i:nth-child(2){width:110px;height:110px}.fxBle i:nth-child(3){width:160px;height:160px}
@@ -255,7 +255,7 @@ header.site{transition:background .3s ease,border-color .3s ease}
 @keyframes scan{to{top:74%}}
 @keyframes sweep{to{left:130%}}
 @keyframes pulseOut{from{opacity:.9;scale:.5}to{opacity:0;scale:1.5}}
-@keyframes btnPulse{0%,100%{opacity:.25;scale:.8}50%{opacity:1;scale:1.5}}
+@keyframes btnPulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes bleOut{0%{opacity:0;scale:.6}30%{opacity:.9}100%{opacity:0;scale:1.5}}
 .d3[data-mode=attach] .fxCard,.d3[data-mode=more] .fxCard{opacity:1}
 .d3[data-mode=attach] .fxMag{animation:pulseOut 1.7s ease-out infinite}
@@ -266,6 +266,23 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .d3[data-mode=ble] .fxBle i:nth-child(3){animation-delay:.5s}
 .d3[data-mode=storage] .fxScan{opacity:1}
 .d3[data-mode=buy] .fxSheen{opacity:1}
+/* Futuristic layer: two gyroscope rings orbit the phone in depth, a beam scans it, a grid runs under it. */
+.gyro{position:absolute;inset:-10% -40%;pointer-events:none}
+.gBack{-webkit-mask:linear-gradient(#000 0 0) 49.56% 44.9%/32.2% 70.4% no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) 49.56% 44.9%/32.2% 70.4% no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
+.r{position:absolute;left:49.4%;top:50%;width:var(--rw,80%);aspect-ratio:1;translate:-50% -50%;rotate:-14deg}
+.r2{rotate:17deg;scale:1.1}
+.gFront .r{clip-path:inset(50% -10% -10% -10%)}
+.r u{position:absolute;inset:0;border-radius:50%;border:2px solid #d8be8359;box-shadow:0 0 18px #d8be8333,inset 0 0 18px #d8be8322;animation:orbit 9s linear infinite}
+.r2 u{border-color:#7ea2ff4d;box-shadow:0 0 18px #7ea2ff2e,inset 0 0 18px #7ea2ff22;animation-duration:14s;animation-direction:reverse}
+.r b{position:absolute;left:50%;top:0;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #d8be83,0 0 40px 12px #d8be8366}
+.r2 b{box-shadow:0 0 12px 4px #7ea2ff,0 0 40px 12px #7ea2ff66}
+@keyframes orbit{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+.beam{position:absolute;left:20.5%;top:6%;width:58%;height:84.5%;border-radius:15% / 9%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.beam::after{content:"";position:absolute;inset-inline:0;top:-20%;height:9%;background:linear-gradient(transparent,#9fb9ff14 55%,#cfdcff59 97%,transparent);animation:beam 6.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes beam{0%{top:-20%}55%,100%{top:104%}}
+.grid3{position:absolute;left:50%;top:84%;width:230%;height:30%;translate:-50% 0;pointer-events:none;background:repeating-linear-gradient(90deg,#d8be8333 0 1px,transparent 1px 42px),repeating-linear-gradient(0deg,#d8be8333 0 1px,transparent 1px 42px);transform:perspective(420px) rotateX(72deg);transform-origin:50% 0;-webkit-mask-image:radial-gradient(ellipse 50% 70% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 50% 70% at 50% 20%,#000,transparent 75%);animation:gridRun 3s linear infinite}
+@keyframes gridRun{to{background-position:0 0,0 42px}}
+#device{overflow:hidden}
 .halo,.side{z-index:1}
 .side{position:relative}
 @media (prefers-reduced-motion:reduce){.d3 *{animation:none!important;transition:none!important}}
