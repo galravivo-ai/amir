@@ -1,14 +1,11 @@
-/* Mamilla (FontUp, web license) is self-hosted from fonts/, which is not committed: see README. */
-@font-face{font-family:"Mamilla";src:url("fonts/Mamilla-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Mamilla";src:url("fonts/Mamilla-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-
-/* SUIT MEMO: one light look (white, ink text, brass). Mobile first; wider layouts from 820px. */
+/* SUIT MEMO: the product design system (pearl, white, navy text, matte brass, Assistant). Mobile first; wider layouts from 820px. */
 :root{
-  --bg:#ffffff; --band:#faf8f3; --card:#ffffff; --paper:#fbf9f4;
-  --text:#17191a; --muted:#55564f; --line:#e5e1d6;
-  --brass:#d5b77c; --champagne:#D8BE83; --brass-deep:#b8955a; --accent:#7f6432;
-  --display:"Mamilla","Montserrat","Assistant","Arial Hebrew",sans-serif;
-  --body:"Mamilla","Montserrat","Assistant","Arial Hebrew",Arial,sans-serif;
+  --bg:#ffffff; --band:#FAF9F6; --card:#ffffff; --paper:#FCFBF9;
+  --text:#0B2140; --muted:#4F5D72; --line:#DEDED9;
+  --brass:#C4AE86; --champagne:#D8BE83; --brass-deep:#9A8259; --accent:#7A6540;
+  --navy:#0B2140; --navy-hover:#0A2147; --action:#2458D5; --ultra:#1854FF;
+  --display:"Assistant","Arial Hebrew",Arial,sans-serif;
+  --body:"Assistant","Arial Hebrew",Arial,sans-serif;
   --w:1180px;
   color-scheme:light;
 }
@@ -19,8 +16,8 @@ img,svg{max-width:100%}
 a{color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(3rem,12vw,6.6rem);letter-spacing:-.02em}
 h2{font-size:clamp(1.9rem,6vw,3.3rem);margin-bottom:18px}
 h3{font-size:clamp(1.2rem,3.4vw,1.5rem);margin-bottom:6px}
@@ -42,7 +39,8 @@ section{padding-block:clamp(56px,9vw,110px)}
 .flag{display:inline-block;color:var(--accent);border-inline-start:2px solid var(--brass-deep);padding-inline-start:10px;margin-top:10px}
 .caption{color:var(--muted);font-size:.9rem}
 
-.btn{display:inline-block;background:var(--brass);color:#17150f;text-decoration:none;border:0;padding:12px 24px;font-weight:700;border-radius:3px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border:0;padding:12px 24px;font-weight:600;border-radius:8px;transition:background .2s ease}
+.btn:hover{background:#143463}
 .btn.sm{padding:8px 16px;font-size:.9rem}
 .ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:20px;font-size:.88rem}
 .ghost:disabled{color:var(--muted);cursor:default;opacity:.8}
@@ -175,7 +173,7 @@ header.site{transition:background .3s ease,border-color .3s ease}
 /* privacy */
 .pills,.dots{display:flex;gap:6px;flex-wrap:wrap}
 .pills button,.dots button{background:transparent;color:var(--text);border:1px solid var(--line);padding:7px 13px;border-radius:20px;font-size:.88rem}
-.pills button[aria-pressed=true],.dots button[aria-pressed=true]{background:var(--brass);color:#191a17;border-color:var(--accent)}
+.pills button[aria-pressed=true],.dots button[aria-pressed=true]{background:#fff;color:var(--ultra);border-color:var(--ultra);box-shadow:inset 0 0 0 1px var(--ultra)}
 .quote{border:1px solid var(--line);border-inline-start:3px solid var(--brass);border-radius:6px;margin-top:20px;padding:20px 22px;max-width:900px}
 .quote h3{margin-top:0}
 .quote blockquote{font:1.15rem/1.5 var(--display);color:var(--text);margin:14px 0}
@@ -184,11 +182,11 @@ header.site{transition:background .3s ease,border-color .3s ease}
 .scroller{display:flex;flex-direction:column-reverse}
 .steps{width:100%}
 .steps article{min-height:34vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:20px}
-.steps article.active{border-inline-start:2px solid var(--brass);background:linear-gradient(270deg,#d5b77c1c,transparent)}
-.steps article.active h3{color:var(--accent)}
+.steps article.active{border-inline-start:3px solid var(--brass-deep);background:linear-gradient(270deg,#9a82591a,transparent)}
+.steps article.active h3{color:var(--text)}
 .sticky{position:sticky;top:64px;z-index:2;width:100%}
-.frame{background:var(--band);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 18px 45px #4a3d201a}
-.frame img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:contain;background:#f5f3ef;max-height:36svh}
+.frame{background:var(--band);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 18px 45px #0b214014}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--band);max-height:36svh}
 .chrome{display:flex;justify-content:space-between;padding:9px 16px;font-size:.82rem;color:var(--muted)}
 .chrome span:first-child{color:var(--accent);letter-spacing:.07em}
 .dots{padding:8px;justify-content:center}

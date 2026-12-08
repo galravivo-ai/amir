@@ -93,18 +93,18 @@ selectors("privacy", i => {
 selectors("office", i => {
   const img = byId("officeImg");
   img.src = "assets/" + (i ? "portal" : "office") + ".jpg";
-  img.alt = i ? "הדמיית פורטל הלקוח" : "הדמיית עדכוני המשרד";
+  img.alt = i ? "מסך: מסירה ללקוח בפורטל" : "מסך: ציר הפעילות בתיק";
   byId("officeCaption").textContent = i
-    ? "בוחרים את העדכון המאושר, את הלקוח ואת ערוץ השליחה. רק אז מאשרים לשתף."
-    : "להיות בתמונה גם כשלא היית בשיחה: למי שייך התיק ומה נשאר לביצוע.";
+    ? "רואים בדיוק מה יישלח ולמי. רק אחרי האישור העדכון מגיע לפורטל."
+    : "להיות בתמונה גם כשלא היית בשיחה: ציר הפעילות בתיק מראה מי אישר ומה פורסם.";
 });
 
 /* Tools: four screens of the same case, switched by scroll or by the dots. */
 const features = [
-  ["מסך השליטה", "פותחים את יום העבודה ורואים אילו טיוטות מחכות לבדיקה, לאיזה תיק הן שייכות ומה דורש החלטה.", "control"],
+  ["מרכז השליטה", "פותחים את יום העבודה ורואים אילו שיחות מחכות לאישור, לאיזה תיק הן שייכות ומה דורש החלטה.", "control"],
+  ["סיכום ותמלול", "הסיכום מחולק לפרקים, וכל פרק מפנה למקום שלו בתמלול. בודקים, עורכים ומאשרים לתיק.", "summary"],
   ["טיוטות משפטיות", "מתוך השיחה המאושרת נוצרת טיוטת מכתב הדרישה. בודקים, מתקנים ושומרים בתיק.", "document"],
-  ["משימות ומועדים", "\"בדיקת אסמכתאות לקיזוז\" נכנסת לרשימה עם אחראי ומועד.", "tasks"],
-  ["חיבורים", "SUIT Dot, היומן ופורטל הלקוח במקום אחד. מה מועבר החוצה, אתה מאשר.", "channels"]
+  ["משימות ומועדים", "\"לקבל תדפיס בנק וטבלת התאמה\" נכנסת לרשימה עם אחראי ומועד.", "tasks"]
 ];
 const steps = byId("steps"), dots = byId("dots");
 let current = -1;
@@ -114,7 +114,7 @@ function showFeature(index) {
   const [name, , file] = features[index];
   byId("screenTitle").textContent = name;
   byId("screen").src = "assets/" + file + ".jpg";
-  byId("screen").alt = "הדמיית " + name;
+  byId("screen").alt = "מסך: " + name;
   [...steps.children].forEach((el, i) => el.classList.toggle("active", i === index));
   [...dots.children].forEach((el, i) => el.setAttribute("aria-pressed", String(i === index)));
 }
@@ -219,7 +219,8 @@ if (!reducedMotion && "IntersectionObserver" in window) {
     const words = [];
     texts.forEach(node => {
       const piece = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(part => {
+      /* Latin runs (SUIT MEMO) stay in one piece so RTL does not reverse their word order. */
+      (node.textContent.match(/[A-Za-z][A-Za-z ]*[A-Za-z]|\S+|\s+/g) || []).forEach(part => {
         if (!part.trim()) { piece.append(part); return; }
         const w = document.createElement("span");
         w.className = "w"; w.setAttribute("aria-hidden", "true"); w.textContent = part;
