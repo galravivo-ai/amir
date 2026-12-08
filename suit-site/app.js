@@ -162,6 +162,17 @@ specButtons.forEach(b => {
   b.addEventListener("click", () => hold(b, holding ? 0 : 12000));
 });
 const spin = byId("spin");
+/* Half-width of the phone's outline through one turn (percent of the film's width), so the far half of each ring hides behind it exactly. */
+const outline = [28.6, 28.8, 29.6, 30.6, 31.8, 33.1, 33.6, 34.6, 34.9, 34.6, 34.1, 33.4, 32.1, 31.1, 29.8, 28.6, 26.1, 24.6, 22.3, 19.6, 16.6, 13.6, 11.1, 7.6, 6.1, 7.6, 10.8, 14.3, 17.6, 19.6, 22.9, 26.3, 29.8, 32.4, 33.9, 33.9, 32.6, 30.8, 28.8, 27.3, 25.1, 22.6, 19.1, 17.1, 13.6, 10.1, 8.1, 7.8, 8.8, 11.6, 13.6, 16.1, 18.6, 20.6, 22.4, 23.6, 25.2, 25.9, 26.6, 27.4];
+const ringBack = document.querySelector(".gBack");
+function trackOutline() {
+  const at = (spin.currentTime / (spin.duration || 7.5)) * outline.length, i = Math.floor(at) % outline.length, k = at - Math.floor(at);
+  const half = outline[i] + (outline[(i + 1) % outline.length] - outline[i]) * k;
+  ringBack.style.setProperty("--a", ((40 + 47.35 - half) / 1.8).toFixed(2) + "%");
+  ringBack.style.setProperty("--b", ((40 + 47.35 + half) / 1.8).toFixed(2) + "%");
+  if (!spin.paused) requestAnimationFrame(trackOutline);
+}
+spin.addEventListener("play", () => requestAnimationFrame(trackOutline));
 if (stillMotion) { spin.removeAttribute("autoplay"); spin.pause(); }
 if (stillMotion || !("IntersectionObserver" in window)) {
   specsEl.classList.add("static");
