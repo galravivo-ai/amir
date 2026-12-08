@@ -161,6 +161,8 @@ specButtons.forEach(b => {
   b.addEventListener("blur", () => { if (!holding) hold(b, 1400); });
   b.addEventListener("click", () => hold(b, holding ? 0 : 12000));
 });
+const spin = byId("spin");
+if (stillMotion) { spin.removeAttribute("autoplay"); spin.pause(); }
 if (stillMotion || !("IntersectionObserver" in window)) {
   specsEl.classList.add("static");
   setMode("attach");
@@ -168,6 +170,8 @@ if (stillMotion || !("IntersectionObserver" in window)) {
   new IntersectionObserver(entries => entries.forEach(e => {
     tourOn = e.isIntersecting;
     clearTimeout(tourTimer);
+    /* the film only runs while it is on screen */
+    if (tourOn) spin.play().catch(() => {}); else spin.pause();
     if (!tourOn || holding) return;
     tour(Math.max(0, specButtons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
   }), {threshold: 0.35}).observe(d3);
