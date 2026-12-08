@@ -80,6 +80,7 @@ header.site{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filte
 .quiet:hover span{transform:translateY(3px)}
 .tag{font:600 .7rem var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;text-align:right;opacity:.85}
 .hero .label{font-weight:500;letter-spacing:.03em;margin-bottom:18px}
+.hero .label::before{content:none}
 .heroVisual{position:absolute;inset:0;margin:0}
 .heroVisual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000000fa 0%,#000000f5 46%,#00000099 66%,#00000080 100%)}
 .heroFilm{display:block;width:100%;height:100%;object-fit:cover;object-position:32% center;background:#000000}
