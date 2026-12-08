@@ -46,37 +46,73 @@ window.addEventListener("scroll", syncHeader, {passive: true});
 window.addEventListener("resize", syncHeader);
 syncHeader();
 
-/* How it works: the brass line fills as the reader moves through the four stages. */
-const journey = byId("journey");
-const stages = [...journey.querySelectorAll(".stage")];
-let lineQueued = false;
-function updateLine() {
-  lineQueued = false;
-  const r = journey.getBoundingClientRect();
-  const reading = window.innerHeight * 0.6;
-  const fill = Math.max(0, Math.min(1, (reading - r.top) / r.height));
-  journey.style.setProperty("--fill", (fill * 100).toFixed(1) + "%");
-}
-function queueLine() { if (!lineQueued) { lineQueued = true; requestAnimationFrame(updateLine); } }
-window.addEventListener("scroll", queueLine, {passive: true});
-window.addEventListener("resize", queueLine);
-updateLine();
-if ("IntersectionObserver" in window) {
-  const seen = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
-  }), {threshold: 0.45});
-  stages.forEach(s => seen.observe(s));
+/* How it works: four steps in one flow. Wide screens play them in turn; narrow screens start each as it scrolls in. */
+const flow = byId("flow");
+const fsteps = [...flow.children];
+const flowWide = window.matchMedia("(min-width:980px)");
+const stillMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+const stepTime = [4400, 4200, 4200, 4800];
+const wave = byId("wave");
+for (let i = 0; i < 26; i++) {
+  const bar = document.createElement("i");
+  bar.style.setProperty("--h", (0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2));
+  bar.style.animationDelay = (-(i * 137 % 1000) / 1000).toFixed(2) + "s";
+  bar.style.animationDuration = (0.7 + (i * 53 % 60) / 100).toFixed(2) + "s";
+  wave.append(bar);
 }
 
-/* Stage 4: approving for the case never shares anything. */
+/* Step 4: approving for the case never shares anything. */
 let approved = false;
-byId("approve").addEventListener("click", () => {
-  approved = !approved;
+function setApproved(value) {
+  approved = value;
   const status = byId("approval");
-  status.textContent = approved ? "אושר לתיק · לא נשלח ללקוח" : "טיוטה · ממתינה לאישורך";
+  status.textContent = approved ? "אושר ופורסם לתיק · לא נשלח ללקוח" : "ממתינה לאישור";
   status.classList.toggle("done", approved);
-  byId("approve").textContent = approved ? "חזרה לטיוטה" : "אישור לתיק";
-});
+  byId("approve").textContent = approved ? "חזרה לטיוטה" : "אשר ופרסם לתיק";
+}
+byId("approve").addEventListener("click", event => { event.stopPropagation(); clearTimeout(autoApprove); setApproved(!approved); });
+
+let flowAt = -1, flowTimer = 0, autoApprove = 0, recTick = 0, flowSeen = false;
+function startStep(index) {
+  const step = fsteps[index];
+  step.style.setProperty("--dur", stepTime[index] + "ms");
+  step.classList.remove("on"); void step.offsetWidth; step.classList.add("on");
+  if (index === 0) step.querySelector(".mount").classList.add("play");
+  if (index === 1) {
+    let seconds = 0; clearInterval(recTick);
+    byId("recTime").textContent = "00:00";
+    recTick = setInterval(() => { seconds++; byId("recTime").textContent = "00:" + String(seconds).padStart(2, "0"); if (seconds > 58) clearInterval(recTick); }, 1000);
+  }
+  if (index === 3 && !approved) {
+    const button = byId("approve");
+    clearTimeout(autoApprove);
+    autoApprove = setTimeout(() => { button.classList.add("press"); setTimeout(() => { button.classList.remove("press"); setApproved(true); }, 260); }, 1700);
+  }
+}
+function showStep(index) {
+  clearTimeout(flowTimer);
+  if (index === 0) { clearTimeout(autoApprove); setApproved(false); fsteps[0].querySelector(".mount").classList.remove("play"); }
+  flowAt = index;
+  fsteps.forEach((step, i) => { step.classList.toggle("done", i < index); if (i !== index) step.classList.remove("on"); });
+  if (index !== 1) clearInterval(recTick);
+  startStep(index);
+  if (flowSeen && flowWide.matches) flowTimer = setTimeout(() => showStep((index + 1) % fsteps.length), stepTime[index] + (index === 3 ? 1400 : 0));
+}
+fsteps.forEach((step, i) => step.addEventListener("click", () => { if (flowWide.matches && !stillMotion) showStep(i); }));
+if (stillMotion || !("IntersectionObserver" in window)) {
+  fsteps.forEach(step => step.classList.add("done"));
+} else {
+  new IntersectionObserver(entries => entries.forEach(e => {
+    flowSeen = e.isIntersecting;
+    if (!flowWide.matches) return;
+    if (flowSeen) showStep(flowAt < 0 ? 0 : flowAt); else clearTimeout(flowTimer);
+  }), {threshold: 0.3}).observe(flow);
+  const each = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting || flowWide.matches) return;
+    each.unobserve(e.target); startStep(fsteps.indexOf(e.target));
+  }), {threshold: 0.5});
+  fsteps.forEach(step => each.observe(step));
+}
 
 /* Privacy: interim wording (alternative B) until the processing review is done. */
 const privacy = [
@@ -198,9 +234,9 @@ if (!reducedMotion && "IntersectionObserver" in window) {
 
   const rising = new Set();
   document.querySelectorAll("section:not(.hero)").forEach(section => {
-    section.querySelectorAll(".label, .intro, .stage, .plan, .deviceRow").forEach(el => rising.add(el));
+    section.querySelectorAll(".label, .intro, .plan, .deviceRow").forEach(el => rising.add(el));
     section.querySelectorAll(".wrap > *, .duo > * > *").forEach(el => {
-      if (!el.matches("h2, .journey, .scroller, .plans") && !el.querySelector("h2")) rising.add(el);
+      if (!el.matches("h2, .flow, .scroller, .plans") && !el.querySelector("h2")) rising.add(el);
     });
   });
   const rise = new IntersectionObserver(entries => {
