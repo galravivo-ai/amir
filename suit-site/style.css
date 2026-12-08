@@ -242,12 +242,12 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .bar nav{display:flex}
   .brand img{width:32px}
   .hero{margin-top:calc(-74px - env(safe-area-inset-top,0px));align-items:center;padding-block:0}
-  .heroVisual::after{background:linear-gradient(to left,#000 0%,#000 32%,#000000d9 37%,#00000066 43%,#00000000 52%),linear-gradient(to top,#00000099 0%,transparent 22%),linear-gradient(to bottom,#00000080 0%,transparent 16%)}
-  .heroFilm{position:absolute;top:0;left:0;width:68%;object-position:left center}
+  .heroVisual::after{background:linear-gradient(to left,#000 0%,#000 36%,#000000d9 41%,#00000066 47%,#00000000 56%),linear-gradient(to top,#00000099 0%,transparent 22%),linear-gradient(to bottom,#00000080 0%,transparent 16%)}
+  .heroFilm{position:absolute;top:0;left:0;width:64%;object-position:left center}
   .filmToggle{inset-block-end:22px;left:max(22px,env(safe-area-inset-left,0px))}
   .filmPlay{left:calc(max(22px,env(safe-area-inset-left,0px)) + 84px)}
   .heroGrid{position:relative;padding-block:118px 84px;max-width:none;padding-left:max(24px,4vw);padding-right:max(24px,4vw)}
-  .heroText{width:min(36%,540px)}
+  .heroText{width:min(36%,540px);margin-inline-start:clamp(28px,4vw,84px)}
   .hero h1{font-size:clamp(2.5rem,3.9vw,4rem)}
   .mount{width:min(280px,26vw)}
   .cardFront.big{width:min(240px,22vw)}
