@@ -34,12 +34,12 @@ section{padding-block:clamp(56px,9vw,110px)}
 .band{background:linear-gradient(var(--bg) 0,var(--band) 110px,var(--band) calc(100% - 110px),var(--bg) 100%)}
 /* Soft joins: every section's ground eases into its neighbour's over a tall gradient instead of meeting at a line. */
 #how{background:linear-gradient(#000000 0px,#030303 21px,#111317 42px,#30333d 63px,#5c6171 84px,#8f94a4 106px,#c1c4cc 127px,#e5e5e7 148px,#f7f6f4 169px,#faf9f6 190px);padding-top:calc(clamp(56px,9vw,110px) + 120px)}
-#privacy{background:linear-gradient(var(--band) calc(100% - 110px),#fff 100%)}
 /* Three grounds: white, pearl (.band), black (.dark). .fade melts white into pearl so pictures sit in it without a box. */
 .dark{--bg:#000;--band:#0d0f12;--card:#0f1114;--paper:#0d0f12;--text:#f4f1ea;--muted:#a9acb2;--line:#ffffff26;--accent:#D8BE83;--brass-deep:#C4AE86;background:linear-gradient(#faf9f6 0px,#f7f6f4 19px,#e5e5e7 38px,#c1c4cc 57px,#8f94a4 76px,#5c6171 94px,#30333d 113px,#111317 132px,#030303 151px,#000000 170px,#000000 calc(100% - 170px),#030303 calc(100% - 151px),#111317 calc(100% - 132px),#30333d calc(100% - 113px),#5c6171 calc(100% - 94px),#8f94a4 calc(100% - 76px),#c1c4cc calc(100% - 57px),#e5e5e7 calc(100% - 38px),#f7f6f4 calc(100% - 19px),#faf9f6 calc(100% - 0px));padding-block:calc(clamp(56px,9vw,110px) + 100px);color:var(--text);color-scheme:dark}
 
 .dark .btn{background:var(--champagne);color:#17150f}
 .fade{background:linear-gradient(#fff 0,var(--band) 38%,var(--band) 68%,#fff 100%)}
+#tools{background:linear-gradient(#FAF9F6 0,var(--band) 68%,#fff 100%)}
 .narrow{max-width:820px}
 .label{color:var(--accent);font-weight:700;font-size:.88rem;letter-spacing:.04em;margin-bottom:12px}
 .intro{font-size:1.08rem;margin-bottom:30px}

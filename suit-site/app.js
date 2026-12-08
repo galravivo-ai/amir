@@ -173,17 +173,6 @@ if (stillMotion || !("IntersectionObserver" in window)) {
   }), {threshold: 0.35}).observe(d3);
 }
 
-/* Privacy: interim wording (alternative B) until the processing review is done. */
-const privacy = [
-  ["אי אפשר לדעת מה יהיה המשפט הבא.", "מסמך אפשר לבדוק לפני שמעלים אותו. בשיחה, אי אפשר לבדוק את המשפט הבא לפני שהלקוח אומר אותו. לכן השאלה מי מקבל את התוכן ומעבד אותו חשובה כבר בזמן השיחה.", "״מתי הדיון? ואם נדבר על פשרה, אני מוכן לשקול שמונים אלף.״", "שיחת לקוח בדיונית"],
-  ["המודלים שאנחנו מפעילים. התוכן שאתה מפקיד בידינו.", "SUIT נבנית לעיבוד השיחות באמצעות מודלים שאנחנו מפעילים ומנהלים, על תשתית ענן לעיבוד ולאחסון. בתכנון הזה, תוכן השיחה אינו נשלח לשירותי המודלים של OpenAI או Anthropic לצורך העיבוד.", "״השימוש בפלטפורמות AI סגורות עדיף, ככלל, על פני שימוש בפלטפורמות פתוחות.״", '<a href="https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24/16/" target="_blank" rel="noopener">גילוי דעת את/60/24, סעיף 40.1</a> · הנחיה כללית, לא אישור ל־SUIT. הגנות התשתית בבדיקה.'],
-  ["אתה בודק. אתה מאשר. אתה מחליט מה לשתף.", "אתה בודק את הטיוטה, עורך ומאשר את התוכן לתיק. בנפרד, אתה בוחר איזה תוכן להעביר להמשך עבודה בכלים ובפלטפורמות אחרות.", "אישור לתיק ושיתוף מחוץ למשרד הם שתי פעולות נפרדות.", ""]
-];
-selectors("privacy", i => {
-  const [title, body, quote, source] = privacy[i];
-  byId("privacyOut").innerHTML = "<h3>" + title + "</h3><p>" + body + "</p><blockquote>" + quote + "</blockquote>" + (source ? "<small>" + source + "</small>" : "");
-});
-
 /* Office: updates vs client portal. */
 selectors("office", i => {
   const img = byId("officeImg");
