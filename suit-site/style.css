@@ -650,3 +650,23 @@ footer.site{border-top:1px solid #ffffff14}
 @media (prefers-reduced-motion:reduce){.lbars i,.lflow i,.lrec em{animation:none}.lbars i{transform:scaleY(.7)}.live .lrow b,.live .lrow u,.live .lstamp{transition:none!important}}
 .lsum{padding-bottom:62px}
 .lstamp{bottom:18px}
+/* Demo on desktop: request card on the right, and the whole section fits one screen. */
+@media (min-width:900px){
+  #demo{padding-block:calc(74px + 2.2vh) 3vh;min-height:100vh;display:grid;align-content:center}
+  .demoHead h2{font-size:clamp(1.9rem,5.4vh,3.1rem);max-width:none;margin-bottom:8px}
+  .demoHead p{margin:0}
+  .demoGrid{margin-top:3.2vh}
+  .askCard{order:-1;padding:22px 24px 16px}
+  .askCard h3{font-size:1.4rem;padding-bottom:10px}
+  #request.askCard{gap:9px}
+  #request.askCard input{padding:10px 12px}
+  .lwave{padding:10px 18px 10px}
+  .lbars{height:42px;margin-top:4px}
+  .lflow{height:26px}
+  .lsum{padding:14px 22px 50px}
+  .lhead{padding-bottom:8px;margin-bottom:10px}
+  .lrow{gap:6px;margin-bottom:11px}
+  .lrow u{height:6px}
+  .lstamp{bottom:12px}
+  .live .caption{margin-top:6px}
+}
