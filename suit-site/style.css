@@ -691,3 +691,10 @@ footer.site{border-top:1px solid #ffffff14}
   .heroText::before{display:none}
   .heroText{text-shadow:0 2px 18px #000000e6,0 0 44px #000000b3}
 }
+/* Device, pinned: the section stays on screen while the scroll walks through the specs. */
+#device.pin{overflow:clip;height:calc(100vh + 330vh);padding-block:0}
+#device.pin>.wrap{position:sticky;top:0;height:100vh;display:grid;align-content:center;padding-top:60px}
+#device.pin .devHead h2{margin-bottom:6px}
+#device.pin .devHead p{margin:0 auto}
+#device.pin .devNote{display:block;text-align:center}
+#device.pin>.wrap::after{content:"";position:absolute;inset-inline-start:-18px;top:calc(50% - 60px);width:2px;height:180px;border-radius:2px;background:linear-gradient(var(--champagne),var(--champagne)) top/100% calc(var(--dk,0)*100%) no-repeat,#ffffff24}

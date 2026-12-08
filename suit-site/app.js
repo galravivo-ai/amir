@@ -142,8 +142,10 @@ function show(button, auto) {
   button.style.setProperty("--dur", modeTime[button.dataset.mode] + "ms");
   setMode(button.dataset.mode);
 }
+let devPinned = false;
 function tour(index) {
   clearTimeout(tourTimer);
+  if (devPinned) return;
   const button = specButtons[index % specButtons.length];
   show(button, true);
   tourTimer = setTimeout(() => tour(index + 1), modeTime[button.dataset.mode]);
@@ -187,6 +189,32 @@ if (stillMotion || !("IntersectionObserver" in window)) {
     tour(Math.max(0, specButtons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
   }), {threshold: 0.35}).observe(d3);
 }
+
+/* Device on a roomy desktop: the section holds still and each scroll step reveals the next spec; scrolling back hides it again. Elsewhere the specs keep cycling on their own. */
+const devSection = byId("device"), devWide = window.matchMedia("(min-width:980px) and (min-height:800px)");
+let devAt = -1;
+function devScroll() {
+  if (!devPinned) return;
+  const span = devSection.offsetHeight - innerHeight, k = Math.min(1, Math.max(0, -devSection.getBoundingClientRect().top / span));
+  const at = Math.min(specButtons.length - 1, Math.floor(k * specButtons.length));
+  devSection.style.setProperty("--dk", k.toFixed(3));
+  if (at === devAt) return;
+  devAt = at;
+  specButtons.forEach((b, i) => b.classList.toggle("seen", i <= at));
+  show(specButtons[at], false);
+}
+function devLayout() {
+  const on = devWide.matches && !stillMotion;
+  if (on === devPinned) return;
+  devPinned = on; devAt = -1;
+  devSection.classList.toggle("pin", on);
+  clearTimeout(tourTimer);
+  if (on) devScroll(); else if (tourOn) tour(0);
+}
+devWide.addEventListener("change", devLayout);
+addEventListener("resize", devLayout);
+addEventListener("scroll", devScroll, { passive: true });
+devLayout();
 
 /* Office: updates vs client portal. */
 selectors("office", i => {
