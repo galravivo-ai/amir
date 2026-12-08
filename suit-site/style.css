@@ -566,4 +566,34 @@ footer.site{border-top:1px solid #ffffff14}
   .znext{left:18px}.zprev{right:18px}
 }
 @media (prefers-reduced-motion:reduce){.zoom[open]{animation:none}}
+/* Pricing: centred heading, a strip for the device, three tall cards with a coloured crown, big price, pill button and a checklist. */
+.priceHead{text-align:center;display:grid;justify-items:center}
+.priceHead h2{font-size:clamp(2.2rem,6.4vw,4rem);font-weight:300;letter-spacing:-.01em;margin-bottom:12px}
+.priceHead h2 b{font-weight:700}
+.priceHead .flag{border:0;padding:0;margin-top:2px}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:34px;padding:14px 22px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff14}
+.strip b{font-weight:700;color:#fff}
+.strip span{flex:1 1 260px;color:#d5d7dc}
+.strip a{font-weight:600;text-decoration:none;color:#fff;white-space:nowrap}
+.strip a:hover{color:var(--champagne)}
+.plans{display:grid;gap:22px;margin:22px 0 28px}
+.plan{--tone:var(--champagne);position:relative;display:block;padding:30px 24px 28px;border-radius:26px;background:#101216e6;border:1px solid #ffffff14;border-top:1px solid var(--tone);box-shadow:0 -1px 0 var(--tone),0 -18px 50px -30px var(--tone)}
+.plan.p2{--tone:#4ea1ff}.plan.p3{--tone:#a56bff}
+.plan .tier{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e7e9ee;text-align:right}
+.plan h3{margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid #ffffff38;font-size:1.75rem;font-weight:400}
+.cost{display:flex;align-items:center;gap:14px;margin:30px 0 26px;direction:rtl}
+.cost b{font:700 3.6rem/1 var(--display);color:#fff;letter-spacing:-.02em;direction:ltr}
+.cost b span{font-size:.62em;font-weight:600;margin-inline-end:2px}
+.cost>span{display:grid;font-weight:600;color:#f1f2f5;line-height:1.35}
+.cost i{font-style:normal;font-weight:400;color:#a9acb2}
+.pbtn{display:block;text-align:center;text-decoration:none;font-weight:600;letter-spacing:.02em;padding:11px 20px;border-radius:40px;border:1px solid #fff;color:#fff;transition:background .25s,color .25s,border-color .25s}
+.pbtn:hover{background:#fff;color:#0b0c0f}
+.p1 .pbtn{background:var(--champagne);border-color:var(--champagne);color:#17150f}
+.p1 .pbtn:hover{background:#ecd9a8;border-color:#ecd9a8}
+.plan .fit{margin:14px 0 20px;text-align:center;color:#f1f2f5;font-weight:600;font-size:.95rem;max-width:none}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.plan li{position:relative;padding-inline-start:26px;color:#e3e5ea;font-size:.97rem;line-height:1.45}
+.plan li::before{content:"";position:absolute;inset-inline-start:2px;top:.42em;width:11px;height:6px;border-left:1.6px solid var(--tone);border-bottom:1.6px solid var(--tone);rotate:-45deg}
+.plan li small{color:var(--tone);font-weight:600;font-size:.8rem;margin-bottom:1px}
+@media (min-width:900px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 

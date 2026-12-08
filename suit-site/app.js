@@ -232,9 +232,13 @@ selectors("office", i => {
 /* Pricing, comparison table and device spec from data.js. */
 const [head, ...rows] = priceRows;
 for (let i = 1; i < head.length; i++) {
+  const [name, english] = head[i].split(" · "), [amount, unit] = rows[0][i].split(" ₪ ");
+  const perks = rows.slice(2).filter(r => r[i] !== "—").map(r => "<li><small>" + r[0] + "</small>" + r[i] + "</li>").join("");
   const card = document.createElement("article");
-  card.className = "plan";
-  card.innerHTML = "<h3>" + head[i].split(" · ")[0] + "</h3><b>" + rows[0][i].split(" ₪")[0] + " ₪</b><small>לחודש " + rows[0][i].split("₪ ")[1] + "</small><p>" + rows[1][i] + "</p>";
+  card.className = "plan p" + i;
+  card.innerHTML = '<small class="tier" dir="ltr">' + english + "</small><h3>" + name + "</h3>" +
+    '<div class="cost"><b><span>₪</span>' + amount + "</b><span>לחודש · " + unit + "<i>לפני מע״מ</i></span></div>" +
+    '<a class="pbtn" href="#demo">בקשת הדגמה</a><p class="fit">' + rows[1][i] + "</p><ul>" + perks + "</ul>";
   byId("plans").append(card);
 }
 byId("table").innerHTML = "<thead><tr>" + head.map(h => '<th scope="col">' + h + "</th>").join("") + "</tr></thead><tbody>" +
