@@ -251,6 +251,20 @@ const faqs = [
 ];
 byId("questions").innerHTML = faqs.map(([q, a]) => "<details><summary>" + q + "</summary><p>" + a + "</p></details>").join("");
 
+/* Time gain: the monthly figure counts up once, when the card arrives. */
+if (!stillMotion && "IntersectionObserver" in window) {
+  const gainNum = byId("gainNum");
+  gainNum.textContent = "0";
+  const gainSeen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    gainSeen.disconnect();
+    const t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 1300); gainNum.textContent = Math.round(40 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, { threshold: .6 });
+  gainSeen.observe(byId("gain"));
+}
+
 /* Demo panel: the summary writes itself, is stamped, clears and starts again while it is on screen. */
 const live = byId("live");
 if (stillMotion || !("IntersectionObserver" in window)) live.classList.add("run");

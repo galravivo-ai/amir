@@ -670,14 +670,17 @@ footer.site{border-top:1px solid #ffffff14}
   .lstamp{bottom:12px}
   .live .caption{margin-top:6px}
 }
-/* Time gain: one slim line above the plans instead of a section of its own. */
-.gain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;margin-top:30px;padding:14px 24px;border-radius:18px;background:radial-gradient(ellipse 60% 140% at 50% 0,#d8be831f,transparent 70%),#ffffff08;border:1px solid #ffffff14;border-top-color:#d8be8366;text-align:center}
-.gnum{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-.gnum b{font:300 3.4rem/1 var(--display);color:var(--champagne)}
-.gnum span{font-weight:700;font-size:1.15rem;color:#fff}
-.gtext{display:grid;gap:2px;text-align:start}
-.gtext strong{font-size:1.15rem;font-weight:600;color:#fff}
-.gtext span{color:#a9acb2;font-size:.9rem}
-.gain+.plans{margin-top:22px}
-@media (min-width:760px){.gtext{padding-inline-start:26px;border-inline-start:1px solid #ffffff2e}}
-@media (max-width:759px){.gtext{text-align:center}}
+/* Time gain: a compact closing card under the plans. A question, the sum that answers it, and what the time is made of. */
+.gain{display:grid;justify-items:center;gap:6px;margin-top:22px;padding:30px 24px 24px;border-radius:26px;text-align:center;background:radial-gradient(ellipse 55% 120% at 50% 0,#d8be8326,transparent 70%),#101216d9;border:1px solid #ffffff14;border-top:1px solid var(--champagne);box-shadow:0 -1px 0 var(--champagne),0 -18px 50px -30px var(--champagne)}
+.gain h3{margin:0;font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:600;color:#fff}
+.gsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;margin:14px 0 12px}
+.gcell{display:grid;justify-items:center;gap:2px;min-width:92px}
+.gcell b{font:300 clamp(2.4rem,6vw,3.2rem)/1 var(--display);color:#fff}
+.gcell span{font-size:.9rem;font-weight:600;color:#d5d7dc}
+.gsum i{font-style:normal;font-size:1.6rem;font-weight:300;color:#ffffff73}
+.gbig{padding:12px 26px 12px;border-radius:20px;background:#d8be8314;border:1px solid #d8be8366;box-shadow:0 0 44px -14px #d8be8399}
+.gbig b{font-weight:700;font-size:clamp(3.4rem,9vw,4.6rem);color:var(--champagne);font-variant-numeric:tabular-nums}
+.gbig span{color:#fff;font-size:1rem}
+.gain p{max-width:620px;margin:0;color:#e3e5ea}
+.gain small{color:#a9acb2}
+@media (max-width:520px){.gbig{flex-basis:100%;margin-top:4px}.gsum i:last-of-type{flex-basis:100%;height:0;overflow:hidden}}
