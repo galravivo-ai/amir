@@ -670,3 +670,14 @@ footer.site{border-top:1px solid #ffffff14}
   .lstamp{bottom:12px}
   .live .caption{margin-top:6px}
 }
+/* Time gain: one slim line above the plans instead of a section of its own. */
+.gain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;margin-top:30px;padding:14px 24px;border-radius:18px;background:radial-gradient(ellipse 60% 140% at 50% 0,#d8be831f,transparent 70%),#ffffff08;border:1px solid #ffffff14;border-top-color:#d8be8366;text-align:center}
+.gnum{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.gnum b{font:300 3.4rem/1 var(--display);color:var(--champagne)}
+.gnum span{font-weight:700;font-size:1.15rem;color:#fff}
+.gtext{display:grid;gap:2px;text-align:start}
+.gtext strong{font-size:1.15rem;font-weight:600;color:#fff}
+.gtext span{color:#a9acb2;font-size:.9rem}
+.gain+.plans{margin-top:22px}
+@media (min-width:760px){.gtext{padding-inline-start:26px;border-inline-start:1px solid #ffffff2e}}
+@media (max-width:759px){.gtext{text-align:center}}
