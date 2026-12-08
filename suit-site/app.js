@@ -93,6 +93,7 @@ function showStep(index) {
   clearTimeout(flowTimer);
   if (index === 0) { clearTimeout(autoApprove); setApproved(false); fsteps[0].querySelector(".mount").classList.remove("play"); }
   flowAt = index;
+  flow.style.setProperty("--at", index);
   fsteps.forEach((step, i) => { step.classList.toggle("done", i < index); if (i !== index) step.classList.remove("on"); });
   if (index !== 1) clearInterval(recTick);
   startStep(index);
@@ -101,6 +102,7 @@ function showStep(index) {
 fsteps.forEach((step, i) => step.addEventListener("click", () => { if (flowWide.matches && !stillMotion) showStep(i); }));
 if (stillMotion || !("IntersectionObserver" in window)) {
   fsteps.forEach(step => step.classList.add("done"));
+  flow.classList.add("static");
 } else {
   new IntersectionObserver(entries => entries.forEach(e => {
     flowSeen = e.isIntersecting;
