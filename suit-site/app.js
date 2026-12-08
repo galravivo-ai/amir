@@ -251,6 +251,15 @@ const faqs = [
 ];
 byId("questions").innerHTML = faqs.map(([q, a]) => "<details><summary>" + q + "</summary><p>" + a + "</p></details>").join("");
 
+/* Demo panel: the summary writes itself, is stamped, clears and starts again while it is on screen. */
+const live = byId("live");
+if (stillMotion || !("IntersectionObserver" in window)) live.classList.add("run");
+else {
+  let liveTimer = 0;
+  const liveLoop = () => { live.classList.add("run"); liveTimer = setTimeout(() => { live.classList.remove("run"); liveTimer = setTimeout(liveLoop, 900); }, 8200); };
+  new IntersectionObserver(([e]) => { clearTimeout(liveTimer); if (e.isIntersecting) liveLoop(); else live.classList.remove("run"); }, { threshold: .3 }).observe(live);
+}
+
 /* Demo form: local only, nothing is stored or sent. */
 byId("request").addEventListener("submit", e => {
   e.preventDefault();

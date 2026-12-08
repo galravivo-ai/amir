@@ -606,3 +606,47 @@ footer.site{border-top:1px solid #ffffff14}
 .strip{justify-content:center;text-align:center;margin-top:0}
 .strip span{flex:0 1 auto}
 .plans{margin-top:34px}
+/* Demo: the conversation becomes a summary while the visitor is asked for details. Wave, falling beam, summary that writes itself, approval stamp; form in a crowned glass card. */
+.demoHead{text-align:center;display:grid;justify-items:center}
+.demoHead .label{text-align:center}
+.demoHead h2{max-width:16ch;margin-inline:auto}
+.demoHead p{margin-inline:auto}
+.demoGrid{display:grid;gap:34px;margin-top:44px;align-items:center}
+.live{display:grid;justify-items:center;min-width:0}
+.lwave,.lsum{width:100%;max-width:460px;border-radius:20px;background:#101216d9;border:1px solid #ffffff1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lwave{padding:14px 18px 16px}
+.lrec{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:#d5d7dc}
+.lrec em{width:8px;height:8px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 10px #ff5a4f;animation:recBlink 1.6s ease-in-out infinite}
+.lbars{display:flex;align-items:center;justify-content:space-between;height:64px;margin-top:8px;direction:ltr}
+.lbars i{width:3px;height:calc(var(--h)*1%);border-radius:3px;background:linear-gradient(#f1e2b8,var(--champagne));transform:scaleY(.25);animation:talk 1.25s ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.17s)}
+.lflow{position:relative;width:2px;height:54px;background:linear-gradient(#d8be8300,#d8be8366,#d8be8300);overflow:hidden}
+.lflow i{position:absolute;left:0;top:-40%;width:100%;height:40%;background:linear-gradient(transparent,#fff,transparent);animation:fall 1.5s linear infinite}
+.lsum{position:relative;padding:20px 22px 24px;border-top-color:var(--champagne);box-shadow:0 -1px 0 var(--champagne),0 -18px 50px -30px var(--champagne)}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #ffffff2e}
+.lhead b{font-size:1.15rem;font-weight:600;color:#fff}
+.lhead small{color:#a9acb2}
+.lrow{display:grid;gap:7px;margin-bottom:16px}
+.lrow b{font-size:.82rem;font-weight:600;color:var(--champagne);opacity:0;transition:opacity .3s}
+.lrow u{display:block;height:7px;width:var(--w);border-radius:7px;background:#ffffff2b;transform:scaleX(0);transform-origin:right;transition:transform .3s,opacity .3s;opacity:0;text-decoration:none}
+.live.run .lrow b{opacity:1;transition:opacity .4s calc(var(--d)*1.5s + .2s)}
+.live.run .lrow u{transform:none;opacity:1;transition:transform .55s cubic-bezier(.2,.7,.2,1) calc(var(--d)*1.5s + .35s + var(--k)*.3s),opacity .2s calc(var(--d)*1.5s + .35s + var(--k)*.3s)}
+.lstamp{position:absolute;inset-inline-end:18px;bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;font-size:.82rem;font-weight:700;color:#17150f;background:var(--champagne);box-shadow:0 0 26px #d8be8366;opacity:0;scale:.7;rotate:-6deg;transition:opacity .25s,scale .25s}
+.lstamp svg{width:13px;height:13px;fill:none;stroke:#17150f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.live.run .lstamp{opacity:1;scale:1;transition:opacity .3s 5.1s,scale .45s cubic-bezier(.3,1.6,.5,1) 5.1s}
+.live .caption{margin-top:12px}
+.askCard{max-width:460px;width:100%;margin:0;justify-self:center;padding:28px 24px 22px;border-radius:26px;background:#101216e6;border:1px solid #ffffff14;border-top:1px solid var(--champagne);box-shadow:0 -1px 0 var(--champagne),0 -18px 50px -30px var(--champagne)}
+.askCard h3{margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid #ffffff38;font-size:1.6rem;font-weight:400}
+#request.askCard input{background:#ffffff0d;border:1px solid #ffffff2e;border-radius:12px;color:#fff}
+#request.askCard input:focus-visible{outline:2px solid var(--champagne);outline-offset:1px}
+.askCard .btn{border-radius:40px;margin-top:6px}
+.vows{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;color:#e3e5ea;font-size:.9rem}
+.vows li{position:relative;padding-inline-start:20px}
+.vows li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:10px;height:5px;border-left:1.6px solid var(--champagne);border-bottom:1.6px solid var(--champagne);rotate:-45deg}
+.askCard .caption{text-align:center;margin:4px 0 0}
+@keyframes talk{to{transform:scaleY(1)}}
+@keyframes fall{to{top:100%}}
+@keyframes recBlink{50%{opacity:.25}}
+@media (min-width:900px){.demoGrid{grid-template-columns:1fr 1fr;gap:56px}}
+@media (prefers-reduced-motion:reduce){.lbars i,.lflow i,.lrec em{animation:none}.lbars i{transform:scaleY(.7)}.live .lrow b,.live .lrow u,.live .lstamp{transition:none!important}}
+.lsum{padding-bottom:62px}
+.lstamp{bottom:18px}

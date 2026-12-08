@@ -271,22 +271,33 @@
 
   <!-- 11. Demo + film -->
   <section id="demo">
-    <div class="wrap duo">
-      <div>
+    <div class="wrap">
+      <div class="demoHead">
         <div class="label">הדגמת SUIT MEMO</div>
         <h2>בוא לראות איך זה עובד בתיק לדוגמה.</h2>
         <p>נבדוק מזכר, נעבור על ההנחיות ונבחר מה לאשר להמשך טיפול.</p>
-        <form id="request" novalidate>
+      </div>
+      <div class="demoGrid">
+        <div class="live" id="live" aria-hidden="true">
+          <div class="lwave"><span class="lrec"><em></em>שיחה מוקלטת</span><div class="lbars"><i style="--h:20;--t:0"></i><i style="--h:70;--t:9"></i><i style="--h:47;--t:7"></i><i style="--h:73;--t:5"></i><i style="--h:64;--t:3"></i><i style="--h:24;--t:1"></i><i style="--h:71;--t:10"></i><i style="--h:45;--t:8"></i><i style="--h:87;--t:6"></i><i style="--h:56;--t:4"></i><i style="--h:32;--t:2"></i><i style="--h:76;--t:0"></i><i style="--h:47;--t:9"></i><i style="--h:86;--t:7"></i><i style="--h:52;--t:5"></i><i style="--h:44;--t:3"></i><i style="--h:66;--t:1"></i><i style="--h:53;--t:10"></i><i style="--h:89;--t:8"></i><i style="--h:52;--t:6"></i><i style="--h:41;--t:4"></i><i style="--h:79;--t:2"></i><i style="--h:44;--t:0"></i><i style="--h:96;--t:9"></i><i style="--h:56;--t:7"></i><i style="--h:42;--t:5"></i><i style="--h:77;--t:3"></i><i style="--h:58;--t:1"></i><i style="--h:88;--t:10"></i><i style="--h:64;--t:8"></i><i style="--h:47;--t:6"></i><i style="--h:79;--t:4"></i><i style="--h:57;--t:2"></i><i style="--h:23;--t:0"></i><i style="--h:76;--t:9"></i><i style="--h:37;--t:7"></i><i style="--h:85;--t:5"></i><i style="--h:60;--t:3"></i><i style="--h:23;--t:1"></i><i style="--h:73;--t:10"></i><i style="--h:50;--t:8"></i><i style="--h:76;--t:6"></i><i style="--h:67;--t:4"></i><i style="--h:27;--t:2"></i></div></div>
+          <span class="lflow"><i></i></span>
+          <div class="lsum">
+            <div class="lhead"><b>סיכום שיחה</b><small>תיק לדוגמה</small></div>
+            <div class="lrow" style="--d:0"><b>עיקרי השיחה</b><u style="--w:92%;--k:0"></u><u style="--w:78%;--k:1"></u><u style="--w:56%;--k:2"></u></div>
+            <div class="lrow" style="--d:1"><b>הנחיות הלקוח</b><u style="--w:84%;--k:0"></u><u style="--w:62%;--k:1"></u></div>
+            <div class="lrow" style="--d:2"><b>משימות להמשך טיפול</b><u style="--w:70%;--k:0"></u><u style="--w:88%;--k:1"></u><u style="--w:44%;--k:2"></u></div>
+            <span class="lstamp"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5"/></svg>אושר לתיק</span>
+          </div>
+          <small class="caption">הדמיה</small>
+        </div>
+        <form id="request" class="askCard" novalidate>
+          <h3>בקשת הדגמה</h3>
           <label for="name">שם מלא<input id="name" name="name" autocomplete="name" required></label>
           <label for="email">דוא״ל<input id="email" name="email" type="email" autocomplete="email" required></label>
           <button class="btn" type="submit">בקשת הדגמה</button>
+          <ul class="vows"><li>על תיק לדוגמה</li><li>בלי פרטי לקוחות</li><li>בלי התחייבות</li></ul>
           <p id="formNote" role="status" class="caption">טופס המחשה מקומי · אין לשלוח פרטי לקוחות</p>
         </form>
-      </div>
-      <div class="film">
-        <!-- The 28s film goes here, click to play with captions. Never autoplay with sound. -->
-        <div class="filmFrame"><div class="mount still"><svg class="phoneSvg" viewBox="0 0 120 247" aria-hidden="true"><use href="#phone"/></svg><svg class="cardSvg" viewBox="0 0 100 158" aria-hidden="true"><use href="#dot"/></svg></div></div>
-        <button type="button" class="ghost" disabled>צפייה בסרט (28 שנ׳) · בהפקה</button>
       </div>
     </div>
   </section>
