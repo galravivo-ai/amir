@@ -133,12 +133,31 @@ function setMode(mode) {
   };
   memFrame = requestAnimationFrame(tick);
 }
-specButtons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+/* The scene plays through the rows by itself while it is on screen. Choosing a row holds it there for a while. */
+const specsEl = byId("specs"), modeTime = {attach: 5200, power: 5200, ble: 4600, storage: 5200, buy: 5600};
+let tourTimer = 0, tourOn = false;
+function tour(index) {
+  clearTimeout(tourTimer);
+  const button = specButtons[index % specButtons.length], time = modeTime[button.dataset.mode];
+  specsEl.classList.add("auto");
+  button.style.setProperty("--dur", time + "ms");
+  setMode(button.dataset.mode);
+  tourTimer = setTimeout(() => tour(index + 1), time);
+}
+specButtons.forEach((b, i) => b.addEventListener("click", () => {
+  clearTimeout(tourTimer);
+  specsEl.classList.remove("auto");
+  setMode(b.dataset.mode);
+  if (tourOn && !stillMotion) tourTimer = setTimeout(() => tour(i + 1), 12000);
+}));
 if ("IntersectionObserver" in window) {
-  const firstLook = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { firstLook.disconnect(); if (d3.dataset.mode === "idle") setMode("attach"); }
-  }, {threshold: 0.5});
-  firstLook.observe(d3);
+  new IntersectionObserver(entries => entries.forEach(e => {
+    tourOn = e.isIntersecting;
+    clearTimeout(tourTimer);
+    if (!tourOn) return;
+    if (stillMotion) { if (d3.dataset.mode === "idle") setMode("attach"); return; }
+    tour(Math.max(0, specButtons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
+  }), {threshold: 0.35}).observe(d3);
 }
 
 /* Privacy: interim wording (alternative B) until the processing review is done. */
