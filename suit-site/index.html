@@ -139,22 +139,19 @@
 
   <!-- 3. The device -->
   <section id="device" class="dark">
-    <div class="wrap duo">
-      <div class="devText">
+    <div class="wrap">
+      <div class="devHead">
         <div class="label">המכשיר</div>
         <h2 dir="ltr" class="ltrHead">SUIT Dot</h2>
         <p>כרטיס דק ללכידת שמע, שנצמד במגנט לגב הטלפון. לפגישות פנים אל פנים ולהכתבה.</p>
-        <div class="sheetHead"><span>מפרט טכני</span></div>
-        <div class="specs" id="specs" role="group" aria-label="מפרט טכני. בחירה מציגה המחשה">
-          <button type="button" class="spec" data-mode="attach" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><small>הצמדה</small><b>מגנט לגב הטלפון</b></button>
-          <button type="button" class="spec" data-mode="power" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8"/><path d="M7 7a7 7 0 1 0 10 0"/></svg><small>הפעלה</small><b>כפתור בפס העליון</b><i>התחלה, עצירה, השהיה וחידוש נבדקו ביחידה פיזית.</i></button>
-          <button type="button" class="spec" data-mode="ble" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 10 8-5 4V4l5 4-10 8"/></svg><small>חיבור</small><b dir="ltr">Bluetooth Low Energy</b></button>
-          <button type="button" class="spec" data-mode="storage" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v4M12 4v4M15 4v4"/></svg><small>אחסון</small><b><span dir="ltr">59,634MB</span> בקירוב</b><i>עותק נשמר בזיכרון המכשיר, לפי דיווח היחידה.</i></button>
-          <button type="button" class="spec" data-mode="buy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/></svg><small>רכישה</small><b>חד־פעמית</b><i>בנפרד מהמנוי.</i></button>
-          <div class="spec pending"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg><small>בבדיקה</small><b>פרטים נוספים</b><i>מידות, סוללה, טעינה, תכולת האריזה ושיחות טלפון.</i></div>
-        </div>
       </div>
-      <div class="deviceShow">
+      <div class="orbit" id="specs" role="group" aria-label="מפרט טכני. המפרט מתחלף מעצמו; מעבר עם העכבר או בחירה עוצרים על פריט">
+        <span class="halo" aria-hidden="true"><i></i></span>
+        <div class="side sR">
+          <button type="button" class="spec" data-mode="attach" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="stext"><small>הצמדה</small><b>מגנט לגב הטלפון</b><i>נצמד ומשתחרר ביד אחת.</i></span></button>
+          <button type="button" class="spec" data-mode="power" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8"/><path d="M7 7a7 7 0 1 0 10 0"/></svg></span><span class="stext"><small>הפעלה</small><b>כפתור בפס העליון</b><i>התחלה, עצירה, השהיה וחידוש נבדקו ביחידה פיזית.</i></span></button>
+          <button type="button" class="spec" data-mode="ble" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 10 8-5 4V4l5 4-10 8"/></svg></span><span class="stext"><small>חיבור</small><b><span dir="ltr">Bluetooth Low Energy</span></b><i>מתחבר לאפליקציה בטלפון.</i></span></button>
+        </div>
         <div class="d3" id="d3" data-mode="idle" aria-hidden="true">
           <div class="floor"></div>
           <div class="sway"><div class="rig">
@@ -171,15 +168,14 @@
               <i class="ce cl"></i><i class="ce cr"></i><i class="ce ct"></i><i class="ce cb"></i>
             </div>
           </div></div>
-          <div class="hud hAttach"><span class="tagChip">מגנט</span></div>
-          <div class="hud hPower"><span>התחלה</span><span>השהיה</span><span>חידוש</span><span>עצירה</span></div>
-          <div class="hud hBle"><span class="tagChip" dir="ltr">Bluetooth Low Energy</span></div>
-          <div class="hud hStorage"><small>זיכרון המכשיר</small><b dir="ltr"><span id="memCount">59,634</span>MB</b><div class="memBar"><i></i></div></div>
-          <div class="hud hBuy"><span class="tagChip">רכישה חד־פעמית</span></div>
-          <span class="d3hint">בחרו תכונה כדי לראות אותה</span>
         </div>
-        <small class="caption">המחשה לפי תמונות הספק. יוחלף בצילום של יחידה ממותגת.</small>
+        <div class="side sL">
+          <button type="button" class="spec" data-mode="storage" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v4M12 4v4M15 4v4"/></svg></span><span class="stext"><small>אחסון</small><b><span dir="ltr"><span id="memCount">59,634</span>MB</span> בקירוב</b><i>עותק נשמר בזיכרון המכשיר, לפי דיווח היחידה.</i></span></button>
+          <button type="button" class="spec" data-mode="buy" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/></svg></span><span class="stext"><small>רכישה</small><b>חד־פעמית</b><i>בנפרד מהמנוי.</i></span></button>
+          <button type="button" class="spec" data-mode="more" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span><span class="stext"><small>בבדיקה</small><b>פרטים נוספים</b><i>מידות, סוללה, טעינה, תכולת האריזה ושיחות טלפון.</i></span></button>
+        </div>
       </div>
+      <small class="caption devNote">המחשה לפי תמונות הספק. תוחלף בצילום של יחידה ממותגת.</small>
     </div>
   </section>
 

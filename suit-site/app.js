@@ -133,55 +133,44 @@ function setMode(mode) {
   };
   memFrame = requestAnimationFrame(tick);
 }
-/* The scene plays through the rows by itself while it is on screen. Choosing a row holds it there for a while. */
-const specsEl = byId("specs"), modeTime = {attach: 5200, power: 5200, ble: 4600, storage: 5200, buy: 5600};
-let tourTimer = 0, tourOn = false;
+/* The halo lights one spec at a time and loops. Hovering or focusing an item holds it; choosing one holds it longer. */
+const specsEl = byId("specs"), modeTime = {attach: 5200, power: 5200, ble: 4600, storage: 5200, buy: 4600, more: 4600};
+let tourTimer = 0, tourOn = false, holding = false;
+function show(button, auto) {
+  specsEl.classList.toggle("auto", auto);
+  button.classList.add("seen");
+  button.style.setProperty("--dur", modeTime[button.dataset.mode] + "ms");
+  setMode(button.dataset.mode);
+}
 function tour(index) {
   clearTimeout(tourTimer);
-  const button = specButtons[index % specButtons.length], time = modeTime[button.dataset.mode];
-  specsEl.classList.add("auto");
-  button.style.setProperty("--dur", time + "ms");
-  setMode(button.dataset.mode);
-  tourTimer = setTimeout(() => tour(index + 1), time);
+  const button = specButtons[index % specButtons.length];
+  show(button, true);
+  tourTimer = setTimeout(() => tour(index + 1), modeTime[button.dataset.mode]);
 }
-specButtons.forEach((b, i) => b.addEventListener("click", () => {
+function hold(button, resumeAfter) {
   clearTimeout(tourTimer);
-  specsEl.classList.remove("auto");
-  setMode(b.dataset.mode);
-  if (tourOn && !stillMotion) tourTimer = setTimeout(() => tour(i + 1), 12000);
-}));
-const deviceEl = byId("device"), deviceShow = deviceEl.querySelector(".deviceShow");
-let deviceOpened = stillMotion || !("IntersectionObserver" in window);
-function centreDevice() {
-  if (deviceOpened) return;
-  deviceShow.style.transition = "none";
-  deviceEl.style.setProperty("--shift", "0px");
-  deviceEl.classList.remove("pre");
-  const wrap = deviceEl.querySelector(".wrap").getBoundingClientRect(), box = deviceShow.getBoundingClientRect();
-  deviceEl.style.setProperty("--shift", Math.round(wrap.left + wrap.width / 2 - box.left - box.width / 2) + "px");
-  deviceEl.classList.add("pre");
-  void deviceShow.offsetWidth; deviceShow.style.transition = "";
+  specButtons.forEach(b => b.classList.add("seen"));
+  if (button.getAttribute("aria-pressed") !== "true" || specsEl.classList.contains("auto")) show(button, false);
+  if (resumeAfter && tourOn && !stillMotion) tourTimer = setTimeout(() => tour(specButtons.indexOf(button) + 1), resumeAfter);
 }
-centreDevice();
-window.addEventListener("resize", centreDevice);
-if ("IntersectionObserver" in window) {
+specButtons.forEach(b => {
+  b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { holding = true; hold(b, 0); } });
+  b.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { holding = false; hold(b, 1400); } });
+  b.addEventListener("focus", () => hold(b, 0));
+  b.addEventListener("blur", () => { if (!holding) hold(b, 1400); });
+  b.addEventListener("click", () => hold(b, holding ? 0 : 12000));
+});
+if (stillMotion || !("IntersectionObserver" in window)) {
+  specsEl.classList.add("static");
+  setMode("attach");
+} else {
   new IntersectionObserver(entries => entries.forEach(e => {
     tourOn = e.isIntersecting;
     clearTimeout(tourTimer);
-    if (!tourOn) return;
-    if (stillMotion) { if (d3.dataset.mode === "idle") setMode("attach"); return; }
-    if (!deviceOpened) {
-      /* first look: the card snaps on while the product is still centred, then the sheet opens */
-      deviceOpened = true;
-      specsEl.classList.add("auto");
-      specButtons[0].style.setProperty("--dur", modeTime.attach + "ms");
-      setMode("attach");
-      setTimeout(() => { deviceEl.classList.remove("pre"); setTimeout(() => deviceEl.classList.add("settled"), 1800); }, 2300);
-      tourTimer = setTimeout(() => tour(1), modeTime.attach + 1200);
-      return;
-    }
+    if (!tourOn || holding) return;
     tour(Math.max(0, specButtons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
-  }), {threshold: 0.45}).observe(d3);
+  }), {threshold: 0.35}).observe(d3);
 }
 
 /* Privacy: interim wording (alternative B) until the processing review is done. */
