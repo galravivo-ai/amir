@@ -348,3 +348,19 @@ if (!reducedMotion && "IntersectionObserver" in window) {
   window.addEventListener("resize", queueHeads);
   fillHeads();
 }
+
+/* Night ground: three soft lights behind the page that drift as it scrolls. */
+{
+  const sky = document.createElement("div");
+  sky.className = "sky"; sky.setAttribute("aria-hidden", "true");
+  sky.innerHTML = "<i></i><i></i><i></i>";
+  document.body.prepend(sky);
+  let queued = false;
+  const drift = () => {
+    queued = false;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    sky.style.setProperty("--p", room > 0 ? (scrollY / room).toFixed(4) : "0");
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(drift); } }, {passive: true});
+  drift();
+}

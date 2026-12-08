@@ -461,3 +461,40 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Night ground: one continuous dark canvas for the whole page. Sections are transparent; soft lights drift behind them with the scroll. */
+:root{--bg:#030406;--band:#ffffff08;--card:#0c0e12;--paper:#0c0e12;--text:#f4f1ea;--muted:#a9acb2;--line:#ffffff1f;--accent:#D8BE83;--brass-deep:#C4AE86;color-scheme:dark}
+html{background:#030406}
+body{background:none}
+.band,.fade,.dark,#how,#tools{background:none}
+#how{padding-top:clamp(56px,9vw,110px)}
+.dark{padding-block:clamp(56px,9vw,110px)}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--p:0}
+.sky i{position:absolute;border-radius:50%;will-change:transform}
+.sky i:nth-child(1){width:95vmax;height:95vmax;left:-38vmax;top:8vh;background:radial-gradient(closest-side,#1854ff40,#1854ff14 45%,transparent 72%);transform:translate3d(calc(var(--p)*46vw),calc(var(--p)*34vh),0)}
+.sky i:nth-child(2){width:80vmax;height:80vmax;right:-34vmax;top:46vh;background:radial-gradient(closest-side,#d8be8338,#d8be8312 48%,transparent 72%);transform:translate3d(calc(var(--p)*-52vw),calc(var(--p)*-58vh),0)}
+.sky i:nth-child(3){width:70vmax;height:70vmax;left:18vw;top:96vh;background:radial-gradient(closest-side,#0e7c8a33,#0e7c8a10 50%,transparent 72%);transform:translate3d(calc(var(--p)*22vw),calc(var(--p)*-120vh),0)}
+.sky::after{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* header: dark glass everywhere */
+header.site{background:#030406b8;border-color:#ffffff14}
+.brand{color:#fff}.brand b{color:#d8c08f}
+.bar nav a{color:#ffffffc7}.bar nav a:hover{color:#fff}
+.bar .btn.sm{background:transparent;color:#e9d3a2;box-shadow:inset 0 0 0 1px #d5b77c99}
+.bar .btn.sm:hover{background:#d5b77c1f}
+.btn{background:var(--champagne);color:#17150f}
+.btn:hover{background:#e6cf9a}
+/* glass cards */
+.plan,.stat,.quote,.deviceRow,#questions details,details.compare{background:#ffffff08;border:1px solid #ffffff1a;border-radius:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.plan{border-top:1px solid #d8be8366}
+#questions details,details.compare{padding:16px 20px;margin-bottom:10px}
+.stat{background:radial-gradient(ellipse 90% 90% at 50% 0,#d8be8324,transparent 70%),#ffffff06;border:0;border-top:1px solid #d8be8366;border-radius:18px;text-align:center}
+.stat p{margin-inline:auto}
+.pills button[aria-pressed=true],.dots button[aria-pressed=true]{background:#d8be831f;color:var(--champagne);border-color:var(--champagne);box-shadow:none}
+.steps article.active{background:linear-gradient(270deg,#d8be8324,transparent)}
+thead th{background:#ffffff0d}
+#request input{background:#ffffff0a;border-color:#ffffff2e;border-radius:10px}
+.filmFrame{background:radial-gradient(ellipse at center,#d8be8324,transparent 72%)}
+.frame{border:1px solid #ffffff2e;border-radius:14px;box-shadow:0 30px 80px #000000cc,0 0 110px #1854ff2e}
+.frame img{-webkit-mask-image:none;mask-image:none}
+footer.site img{filter:brightness(0) invert(1);opacity:.85}
+footer.site{border-top:1px solid #ffffff14}
