@@ -222,9 +222,9 @@ footer.site span[lang]{font:500 1rem var(--display);letter-spacing:.06em;color:v
   .heroFilm{object-position:left center}
   .filmToggle{inset-block-end:22px;left:max(22px,env(safe-area-inset-left,0px))}
   .filmPlay{left:calc(max(22px,env(safe-area-inset-left,0px)) + 84px)}
-  .heroGrid{position:relative;padding-block:56px;max-width:none;padding-left:max(24px,4vw);padding-right:max(24px,4vw)}
-  .heroText{width:min(36%,500px)}
-  .hero h1{font-size:clamp(3rem,5.4vw,4.9rem)}
+  .heroGrid{position:relative;padding-block:118px 84px;max-width:none;padding-left:max(24px,4vw);padding-right:max(24px,4vw)}
+  .heroText{width:min(40%,560px)}
+  .hero h1{font-size:clamp(2.3rem,3.5vw,3.5rem);text-wrap:balance}
   .mount{width:min(280px,26vw)}
   .cardFront.big{width:min(240px,22vw)}
   .stage{grid-template-columns:1fr 1.1fr;align-items:center;gap:40px}
