@@ -578,7 +578,7 @@ footer.site{border-top:1px solid #ffffff14}
 .strip a:hover{color:var(--champagne)}
 .plans{display:grid;gap:22px;margin:22px 0 28px}
 .plan{--tone:var(--champagne);position:relative;display:block;padding:30px 24px 28px;border-radius:26px;background:#101216e6;border:1px solid #ffffff14;border-top:1px solid var(--tone);box-shadow:0 -1px 0 var(--tone),0 -18px 50px -30px var(--tone)}
-.plan.p2{--tone:#4ea1ff}.plan.p3{--tone:#a56bff}
+.plan.p2{--tone:#1854FF}.plan.p3{--tone:#9A8259}
 .plan .tier{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e7e9ee;text-align:right}
 .plan h3{margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid #ffffff38;font-size:1.75rem;font-weight:400}
 .cost{display:flex;align-items:center;gap:14px;margin:30px 0 26px;direction:rtl}
@@ -594,7 +594,7 @@ footer.site{border-top:1px solid #ffffff14}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .plan li{position:relative;padding-inline-start:26px;color:#e3e5ea;font-size:.97rem;line-height:1.45}
 .plan li::before{content:"";position:absolute;inset-inline-start:2px;top:.42em;width:11px;height:6px;border-left:1.6px solid var(--tone);border-bottom:1.6px solid var(--tone);rotate:-45deg}
-.plan li small{color:var(--tone);font-weight:600;font-size:.8rem;margin-bottom:1px}
+.plan li small{color:#f1f2f5;font-weight:600;font-size:.8rem;margin-bottom:1px}
 @media (min-width:900px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 
 /* FAQ: heading, label and note centred over the centred column of questions. */
