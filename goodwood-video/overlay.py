@@ -25,9 +25,9 @@ def block(img,top,scale,color,logo_w):
     d.line([(cx-lw/2,y),(cx+lw/2,y)],fill=color,width=2); y+=int(16*s)
     tracked(d,cx,y,'UP TO',font('Inter-Regular.otf',int(26*s)),color,int(6*s)); y+=int(40*s)
     fb=font('InterDisplay-Light.otf',int(190*s)); fo=font('Inter-Regular.otf',int(50*s)); fp=font('InterDisplay-Light.otf',int(100*s))
-    wn=d.textlength('20',font=fb); wp=d.textlength('%',font=fp); wo=d.textlength('OFF',font=fo); wr=max(wp,wo)
+    wn=d.textlength('50',font=fb); wp=d.textlength('%',font=fp); wo=d.textlength('OFF',font=fo); wr=max(wp,wo)
     x=cx-(wn+12*s+wr)/2
-    d.text((x,y),'20',font=fb,fill=color)
+    d.text((x,y),'50',font=fb,fill=color)
     d.text((x+wn+12*s,y+int(22*s)),'%',font=fp,fill=color)
     d.text((x+wn+12*s,y+int(128*s)),'OFF',font=fo,fill=color); y+=int(222*s)
     d.line([(cx-lw/2,y),(cx+lw/2,y)],fill=color,width=2); y+=int(20*s)
@@ -36,5 +36,5 @@ def block(img,top,scale,color,logo_w):
     img.alpha_composite(lg,(int(cx-lg.width/2),y)); return y+lg.height
 dark=(38,34,30)
 ov=Image.new('RGBA',(W,H),(0,0,0,0)); block(ov,150,1.0,dark,330); ov.save('overlay.png')
-end=Image.new('RGBA',(W,H),(233,221,210,255)); block(end,470,1.45,dark,560); end.convert('RGB').save('endcard.png')
+end=Image.new('RGBA',(W,H),(233,221,210,255)); yb=block(end,400,1.45,dark,560); de=ImageDraw.Draw(end); tracked(de,W/2,yb+70,'MAKLEF 14, HAIFA',font('Inter-Regular.otf',40),dark,8); end.convert('RGB').save('endcard.png')
 base=Image.open('test_shot_cream.png').convert('RGBA').resize((W,H),Image.LANCZOS); base.alpha_composite(ov); base.convert('RGB').save('preview_with_text.jpg',quality=90)
