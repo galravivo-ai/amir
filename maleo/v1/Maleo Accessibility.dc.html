@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Maleo — הצהרת נגישות</title>
+<meta name="claude:search" content="אתר של מסעדת שף בגן הוורדים בירושלים: פתיחה עם וידאו, תפריט, אירועים, צור קשר והזמנת מקום. עיצוב כהה וירוק עם זהב, בעברית.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#ffffff;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+a{color:#05170c;text-decoration:none;}
+a:hover{color:#8a7445;}
+::selection{background:#c8b07a;color:#05170c;}
+</style>
+<script src="maleo-a11y.js"></script>
+</helmet>
+<div dir="rtl" style="font-family:'Heebo',sans-serif;color:#1a1f1a;background:#ffffff;">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:{{ headerPad }};background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6e8e3;color:#05170c;">
+  <a href="Maleo%20Home.dc.html" style="display:flex;align-items:center;min-height:44px;font-weight:400;letter-spacing:.42em;font-size:18px;color:inherit;direction:ltr;">MALEO</a>
+  <sc-if value="{{ isDesk }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex;gap:34px;font-size:15px;letter-spacing:.04em;white-space:nowrap;">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+        <a href="{{ n.href }}" style="color:{{ n.color }};border-bottom:1px solid {{ n.line }};padding-bottom:2px;transition:color .3s,border-color .3s;" style-hover="color:#b0935a;border-color:#c8b07a;">{{ n.he }}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <a href="#" style="display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:12px;letter-spacing:.12em;color:inherit;direction:ltr;">EN</a>
+    <a href="https://tabitisrael.co.il/" style="white-space:nowrap;display:flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #c8b07a;color:inherit;font-size:14px;letter-spacing:.06em;" style-hover="background:#c8b07a;color:#05170c;">הזמנת מקום</a>
+    <sc-if value="{{ isMob }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="תפריט" style="width:44px;height:44px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;color:inherit;">
+        <span style="display:block;width:24px;height:1px;background:currentColor;"></span>
+        <span style="display:block;width:24px;height:1px;background:currentColor;"></span>
+      </button>
+    </sc-if>
+  </div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div dir="rtl" style="position:fixed;inset:0;z-index:60;background:#05170c;color:#ffffff;display:flex;flex-direction:column;overflow-y:auto;isolation:isolate;font-family:'Heebo',sans-serif;">
+    <div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:url('assets/lounge-evening.jpg') center/cover no-repeat;opacity:.12;"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 45%,rgba(200,176,122,.12),rgba(5,23,12,0) 70%);"></div>
+      <img src="assets/rose-a.png" alt="" style="position:absolute;right:-6%;bottom:-2px;width:min(34%,160px);height:auto;max-height:85%;object-fit:contain;object-position:bottom;opacity:.14;">
+        <img src="assets/rose-b.png" alt="" style="position:absolute;left:-8%;bottom:-2px;width:min(42%,190px);height:auto;max-height:85%;object-fit:contain;object-position:bottom;opacity:.1;">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 12px;flex:none;">
+      <div style="display:flex;justify-content:flex-start;"><button onClick="{{ toggleMenu }}" aria-label="סגירה" style="position:relative;width:44px;height:44px;background:none;border:0;padding:0;cursor:pointer;"><span style="position:absolute;left:12px;top:21px;width:20px;height:1px;background:#ffffff;transform:rotate(45deg);"></span><span style="position:absolute;left:12px;top:21px;width:20px;height:1px;background:#ffffff;transform:rotate(-45deg);"></span></button></div>
+      <span style="padding-left:.42em;letter-spacing:.42em;font-size:17px;direction:ltr;">MALEO</span>
+      <div style="display:flex;justify-content:flex-start;gap:2px;font-size:12px;letter-spacing:.12em;direction:ltr;"><span style="display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:#ffffff;">עב</span><a href="#" style="display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:#ffffff;opacity:.45;">EN</a></div>
+    </div>
+    <div style="height:1px;margin:0 20px;background:linear-gradient(to left,rgba(200,176,122,0),rgba(200,176,122,.35),rgba(200,176,122,0));flex:none;"></div>
+    <nav style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:28px 0;">
+      <a href="Maleo%20Home.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">עמוד הבית</span>
+      </a>
+      <a href="Maleo%20About.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">אודות</span>
+      </a>
+      <a href="Maleo%20Menu.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">תפריט</span>
+      </a>
+      <a href="Maleo%20Events.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">אירועים</span>
+      </a>
+      <a href="Maleo%20Careers.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">דרושים</span>
+      </a>
+      <a href="Maleo%20Contact.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:8px 0;min-width:200px;color:#ffffff;">
+        <span style="font-size:30px;font-weight:200;line-height:1.1;letter-spacing:.02em;color:#ffffff;">צור קשר</span>
+      </a>
+    </nav>
+    <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 28px 36px;">
+      <span aria-hidden="true" style="display:block;width:1px;height:32px;background:linear-gradient(to bottom,rgba(200,176,122,0),#c8b07a);"></span>
+      <a href="https://tabitisrael.co.il/" onClick="{{ toggleMenu }}" style="display:flex;justify-content:center;align-items:center;width:100%;max-width:300px;min-height:52px;border:1px solid #c8b07a;color:#c8b07a;font-size:15px;letter-spacing:.14em;" style-hover="background:#c8b07a;color:#05170c;">הזמנת מקום</a>
+      <div style="display:flex;gap:12px;justify-content:center;"><a href="https://www.instagram.com/maleo.jerusalem/" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(200,176,122,.35);border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/instagram-c8b07a.svg" alt="" style="width:16px;height:16px;"></a><a href="#" aria-label="Facebook" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(200,176,122,.35);border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/facebook-c8b07a.svg" alt="" style="width:16px;height:16px;"></a><a href="https://waze.com/ul?q=%D7%92%D7%9F%20%D7%94%D7%95%D7%95%D7%A8%D7%93%D7%99%D7%9D%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D&amp;navigate=yes" target="_blank" rel="noopener" aria-label="Waze" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(200,176,122,.35);border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/waze-c8b07a.svg" alt="" style="width:16px;height:16px;"></a></div>
+      <span style="font-size:11px;letter-spacing:.3em;color:rgba(200,176,122,.75);direction:ltr;">JERUSALEM · ROSE GARDEN</span>
+    </div>
+  </div>
+</sc-if>
+
+<main data-screen-label="Accessibility">
+  <section style="position:relative;overflow:hidden;isolation:isolate;margin-top:{{ headH }};background:#05170c;color:#ffffff;padding:clamp(48px,6vw,96px) {{ sidePad }};display:flex;flex-direction:column;align-items:{{ fAlign }};text-align:{{ tAlign }};gap:16px;">
+      <sc-if value="{{ heroDeco }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(200,176,122,.12),rgba(200,176,122,0) 70%);"></div>
+        <img src="assets/rose-a.png" alt="" style="position:absolute;right:-6%;bottom:-2px;width:min(28%,124px);height:auto;max-height:85%;object-fit:contain;object-position:bottom;opacity:.14;">
+        <img src="assets/rose-b.png" alt="" style="position:absolute;left:-8%;bottom:-2px;width:min(34%,150px);height:auto;max-height:85%;object-fit:contain;object-position:bottom;opacity:.1;">
+      </div>
+    </sc-if>
+    <img src="assets/maleo-logo-transparent.png" alt="" style="display:{{ wmDisp }};position:absolute;left:{{ wmLeft }};top:50%;transform:{{ wmTf }};width:clamp(220px,24vw,380px);height:auto;z-index:-1;opacity:.06;pointer-events:none;">
+    <sc-if value="{{ heroDeco }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:block;width:1px;height:40px;background:linear-gradient(to bottom,rgba(200,176,122,0),#c8b07a);"></span></sc-if>
+      <span style="font-size:12px;letter-spacing:.32em;color:#c8b07a;direction:ltr;text-align:{{ tAlign }};">ACCESSIBILITY · MALEO</span>
+    <h1 style="margin:0;font-weight:200;font-size:clamp(40px,4.6vw,72px);line-height:1;">הצהרת נגישות</h1>
+  </section>
+  <section style="padding:clamp(56px,7vw,112px) {{ sidePad }};display:flex;flex-direction:column;max-width:860px;">
+    <div style="display:grid;grid-template-columns:{{ legalCols }};gap:12px 40px;padding:28px 0;border-top:1px solid #e6e8e3;">
+      <h2 style="margin:0;font-weight:400;font-size:18px;color:#05170c;"><span style="color:#8a7445;font-size:13px;margin-left:10px;">01</span>כללי</h2>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#3d433b;text-wrap:pretty;">מסעדת Maleo רואה חשיבות רבה במתן שירות שוויוני לכלל האורחים, ופועלת להנגיש את האתר ואת המסעדה לאנשים עם מוגבלות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ legalCols }};gap:12px 40px;padding:28px 0;border-top:1px solid #e6e8e3;">
+      <h2 style="margin:0;font-weight:400;font-size:18px;color:#05170c;"><span style="color:#8a7445;font-size:13px;margin-left:10px;">02</span>נגישות האתר</h2>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#3d433b;text-wrap:pretty;">האתר הותאם לדרישות תקן ישראלי 5568 ברמה AA, המבוסס על הנחיות WCAG 2.1. האתר כולל תפריט נגישות המאפשר הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, פונט קריא ועצירת אנימציות.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ legalCols }};gap:12px 40px;padding:28px 0;border-top:1px solid #e6e8e3;">
+      <h2 style="margin:0;font-weight:400;font-size:18px;color:#05170c;"><span style="color:#8a7445;font-size:13px;margin-left:10px;">03</span>נגישות המסעדה</h2>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#3d433b;text-wrap:pretty;">המסעדה נגישה לכיסאות גלגלים, כולל כניסה ללא מדרגות ושירותי נכים. ניתן לבקש מראש שולחן נגיש או התאמה אחרת בעת ההזמנה.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ legalCols }};gap:12px 40px;padding:28px 0;border-top:1px solid #e6e8e3;">
+      <h2 style="margin:0;font-weight:400;font-size:18px;color:#05170c;"><span style="color:#8a7445;font-size:13px;margin-left:10px;">04</span>רכז נגישות</h2>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#3d433b;text-wrap:pretty;">נתקלתם בבעיה? נשמח לשמוע ולתקן. רכז הנגישות: [שם], טלפון 02-000-0000, אימייל access@maleo.co.il.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ legalCols }};gap:12px 40px;padding:28px 0;border-top:1px solid #e6e8e3;">
+      <h2 style="margin:0;font-weight:400;font-size:18px;color:#05170c;"><span style="color:#8a7445;font-size:13px;margin-left:10px;">05</span>עדכון</h2>
+      <p style="margin:0;font-size:17px;line-height:1.8;color:#3d433b;text-wrap:pretty;">הצהרה זו עודכנה לאחרונה בתאריך [תאריך].</p>
+    </div>
+  </section>
+</main>
+
+<footer data-screen-label="Footer" style="background:#ffffff;color:#3d433b;border-top:1px solid #e6e8e3;padding:{{ ftPad }};display:flex;flex-direction:column;gap:{{ ftGap }};">
+  <div style="display:flex;flex-direction:{{ ftDir }};justify-content:space-between;align-items:{{ ftATop }};text-align:{{ ftT }};gap:{{ ftGap }};flex-wrap:wrap;">
+    <div style="display:flex;flex-direction:column;align-items:{{ ftA }};gap:{{ ftInGap }};"><img src="assets/maleo-logo-dark.png" alt="MALEO" style="width:{{ ftLogo }};height:auto;"><div style="display:flex;gap:10px;align-items:center;">
+      <a href="https://www.instagram.com/maleo.jerusalem/" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #d6dad2;border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/instagram-05170c.svg" alt="" style="width:18px;height:18px;"></a>
+      <a href="#" aria-label="Facebook" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #d6dad2;border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/facebook-05170c.svg" alt="" style="width:18px;height:18px;"></a>
+      <a href="https://waze.com/ul?q=%D7%92%D7%9F%20%D7%94%D7%95%D7%95%D7%A8%D7%93%D7%99%D7%9D%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D&amp;navigate=yes" target="_blank" rel="noopener" aria-label="Waze" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #d6dad2;border-radius:50%;" style-hover="border-color:#c8b07a;"><img src="assets/icons/waze-05170c.svg" alt="" style="width:18px;height:18px;"></a>
+    </div></div>
+    <div style="display:grid;grid-template-columns:{{ ftCols }};gap:{{ ftColGap }};flex:{{ ftFlex }};min-width:0;max-width:820px;width:100%;font-size:{{ ftFs }};line-height:1.7;">
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'Heebo',sans-serif;font-size:11px;letter-spacing:.3em;color:#8a7445;margin-bottom:10px;direction:ltr;text-align:{{ ftT }};">ADDRESS</span><span>גן הוורדים, קריית הלאום</span><span>ירושלים</span></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'Heebo',sans-serif;font-size:11px;letter-spacing:.3em;color:#8a7445;margin-bottom:10px;direction:ltr;text-align:{{ ftT }};">HOURS</span><span>א׳–ה׳ <span style="direction:ltr;unicode-bidi:isolate;">12:00–23:30</span></span><span>מוצ״ש מצאת השבת</span></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'Heebo',sans-serif;font-size:11px;letter-spacing:.3em;color:#8a7445;margin-bottom:10px;direction:ltr;text-align:{{ ftT }};">CONTACT</span><span style="direction:ltr;text-align:{{ ftT }};">02-000-0000</span><a href="#" style="color:#3d433b;padding:8px 0;align-self:{{ ftA }};">WhatsApp</a></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid #e6e8e3;padding-top:{{ ftLegalPt }};font-size:{{ ftLegalFs }};">
+    <div style="display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;justify-content:center;color:#7a8076;">
+      <a href="Maleo%20Accessibility.dc.html" style="color:#7a8076;padding:12px 0;">הצהרת נגישות</a><a href="Maleo%20Privacy.dc.html" style="color:#7a8076;padding:12px 0;">מדיניות פרטיות</a><a href="Maleo%20Terms.dc.html" style="color:#7a8076;padding:12px 0;">תנאי שימוש</a><span>© 2026 MALEO</span>
+    </div>
+    </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PAGES=[['אודות','Maleo%20About.dc.html','about'],['תפריט','Maleo%20Menu.dc.html','menu'],['אירועים','Maleo%20Events.dc.html','events'],['דרושים','Maleo%20Careers.dc.html','careers'],['צור קשר','Maleo%20Contact.dc.html','contact']];
+const CUR='accessibility';
+class Component extends DCLogic {
+  state={w:typeof window!=='undefined'?innerWidth:1440,menu:false,sent:false,open:-1};
+  componentDidMount(){this.onR=()=>this.setState({w:innerWidth});addEventListener('resize',this.onR);}
+  componentWillUnmount(){removeEventListener('resize',this.onR);}
+  renderVals(){
+    const mob=this.state.w<1000;
+    return {
+      isDesk:!mob,isMob:mob,menuOpen:this.state.menu,toggleMenu:()=>this.setState({menu:!this.state.menu}),
+      headerPad:mob?'10px 20px':'14px 64px',sidePad:mob?'20px':'64px',
+      heroPad:mob?'120px 20px 40px':'180px 64px 72px',
+      cols2:mob?'minmax(0,1fr)':'minmax(0,1fr) minmax(0,1fr)',
+      cols2b:mob?'minmax(0,1fr)':'minmax(0,5fr) minmax(0,7fr)',
+      formCols:this.state.w<700?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))',
+      headH:mob?'64px':'73px',imgMin:mob?'60vw':'100%',legalCols:mob?'minmax(0,1fr)':'200px minmax(0,1fr)',tAlign:mob?'center':'right',fAlign:mob?'center':'flex-start',infoCols:mob?'minmax(0,1fr)':'110px minmax(0,1fr)',infoGap:mob?'6px':'20px',wmLeft:mob?'50%':'-4%',wmTf:mob?'translate(-50%,-50%)':'translateY(-50%)',heroDeco:mob,wmDisp:mob?'none':'block',ftDir:this.state.w<760?'column':'row',ftATop:this.state.w<760?'center':'flex-start',ftT:this.state.w<760?'center':'right',ftA:this.state.w<760?'center':'flex-start',ftPad:this.state.w<760?'40px 16px 24px':(this.state.w<1000?'64px 20px 40px':'clamp(64px,8vw,120px) 64px 40px'),ftGap:this.state.w<760?'28px':'64px',ftInGap:this.state.w<760?'16px':'22px',ftLogo:this.state.w<760?'110px':'150px',ftCols:this.state.w<760?'repeat(3,minmax(0,1fr))':'repeat(auto-fit,minmax(150px,1fr))',ftColGap:this.state.w<760?'12px':'32px 40px',ftFs:this.state.w<760?'13px':'16px',ftFlex:this.state.w<760?'none':'1 1 300px',ftLegalPt:this.state.w<760?'12px':'28px',ftLegalFs:this.state.w<760?'13px':'inherit',heroH:mob?'auto':'60vh',
+      nav:PAGES.map(([he,href,k])=>({he,href,color:k===CUR?'#8a7445':'inherit',line:k===CUR?'#c8b07a':'transparent'})),
+      notSent:!this.state.sent,sent:this.state.sent,
+      submit:(e)=>{e.preventDefault();this.setState({sent:true});},
+      reset:()=>this.setState({sent:false})
+    };
+  }
+}
+</script>
+</body>
+</html>
