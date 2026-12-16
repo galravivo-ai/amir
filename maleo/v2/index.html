@@ -300,6 +300,69 @@ h2{color:#05170c}h2 em{color:var(--au2)}
  .wbar{background:#ffffff}
  .tabs{background:#ffffff;border-bottom-color:rgba(166,138,82,.28)}
 }
+/* header green */
+.wbar{background:#05170c;border-bottom-color:rgba(200,176,122,.3)}
+.wbar .logo{color:#f4ecdc}
+.wbar .tab{color:rgba(244,236,220,.6)}
+.wbar .tab:hover{color:var(--au)}
+.wbar .tab[aria-current=true]{color:#fff}
+.wbar .tab::after{background:var(--au)}
+.wbar .close{color:#f4ecdc}.wbar .close b{border-color:rgba(244,236,220,.3)}
+.wbar .close:hover{color:var(--au)}.wbar .close:hover b{border-color:var(--au)}
+@media(max-width:820px){
+ .wbar{background:#05170c}
+ .tabs{background:#05170c;border-bottom-color:rgba(200,176,122,.3)}
+ .tabs .tab{color:rgba(244,236,220,.6)}.tabs .tab[aria-current=true]{color:#fff}.tabs .tab::after{background:var(--au)}
+}
+
+/* ===== v4: larger type, cleaner, no decorative lines ===== */
+.top{font-size:15px;letter-spacing:.04em}
+.top .loc i,.ground,.word::after,.kick::before,.pic .cap::after,.ev li::before,.item i,.tab::after,.wbar .tab::after,.tabs .tab::after{display:none!important}
+.rule{height:0;background:none!important;margin:30px 0}
+.facts div,.cgrid div{border-top:0!important;padding-top:0}
+.facts{gap:26px}
+.item{border-bottom:0!important}
+.ev,.ev details{border:0!important}
+.ev details{background:#f6f4ef;margin-bottom:10px;padding:0 22px}
+.btn{font-size:15px;min-height:52px;padding:0 30px;letter-spacing:.06em;font-weight:500}
+.word{font-size:clamp(24px,2.4vw,36px);font-weight:300}
+.hint{font-size:14px}
+.foot{font-size:13px}
+.wbar .logo{font-size:17px}
+.tab{font-size:16px;font-weight:400}
+.tab[aria-current=true]{font-weight:600}
+.close{font-size:15px}
+.pic .cap{font-size:13px}
+.kick{font-size:14px;font-weight:500;letter-spacing:.16em;gap:0}
+h2{font-size:clamp(38px,4vw,60px)}
+h3{font-size:22px}
+.lead{font-size:19px;line-height:1.75}
+.txt p{font-size:17px;line-height:1.75}
+.facts small,.cgrid small{font-size:13px;font-weight:500;letter-spacing:.08em}
+.facts span{font-size:17px}
+.mtab{font-size:15px;min-height:44px;padding:0 20px}
+.mnote{font-size:14px}
+.item{grid-template-columns:minmax(0,1fr) auto!important;padding:16px 0}
+.item b{font-size:19px;font-weight:500}
+.item .pr{font-size:17px;font-weight:500}
+.item p{font-size:15px}
+.ev summary span{font-size:14px}
+.ev h3{font-size:22px}
+.ev .in p{font-size:17px}
+.ev ul{font-size:16px}
+.cgrid div{font-size:18px}
+.job{font-size:18px}
+.job span{font-size:14px}
+@media(max-width:820px){
+ .word{font-size:19px}
+ .foot{font-size:12px}
+ .tab{font-size:15px}
+ .pic .cap{font-size:12px}
+ h2{font-size:clamp(32px,8.6vw,42px)}
+ .lead,.txt p{font-size:17px}
+ .item b{font-size:18px}
+ .btn{min-height:50px;padding:0 24px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
