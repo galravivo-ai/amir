@@ -2,10 +2,10 @@
 
 /* ================= 01 · פתיחה ================= */
 .hero { padding-top: clamp(40px, 6vw, 96px); padding-bottom: clamp(56px, 7vw, 112px); }
-.hero__head { align-items: end; row-gap: 28px; }
+.hero__head { align-items: start; row-gap: 28px; }
 .hero__title { grid-column: 1 / span 7; }
 .hero__title-2 { display: block; margin-top: .5em; font-size: .4em; line-height: 1.2; letter-spacing: 0; color: var(--ink-3); }
-.hero__aside { grid-column: 9 / span 4; padding-bottom: .5em; }
+.hero__aside { grid-column: 9 / span 4; padding-top: clamp(8px, 1.4vw, 22px); }
 .hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 28px; margin-top: 28px; }
 .hero__note { margin-top: 22px; }
 
@@ -16,7 +16,7 @@
 
 @media (max-width: 1100px) {
   .hero__title { grid-column: 1 / span 12; }
-  .hero__aside { grid-column: 1 / span 9; padding-bottom: 0; }
+  .hero__aside { grid-column: 1 / span 9; padding-top: 0; }
 }
 @media (max-width: 720px) {
   .hero__aside { grid-column: 1 / -1; }
