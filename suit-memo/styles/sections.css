@@ -13,10 +13,12 @@
 
 @media (min-width: 768px) {
   .hero { padding-top: 64px; }
-  .hero__title { grid-column: 1 / span 6; white-space: nowrap; }
-  .hero__aside { grid-column: 7 / span 6; padding-top: 11px; }
   .hero__actions { margin-top: 32px; }
   .hero__figure { margin-top: 64px; }
+}
+@media (min-width: 1200px) {
+  .hero__title { grid-column: 1 / span 6; white-space: nowrap; }
+  .hero__aside { grid-column: 7 / span 6; padding-top: 11px; }
 }
 @media (min-width: 1600px) {
   .hero { padding-top: 80px; }
