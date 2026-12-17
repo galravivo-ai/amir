@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>SUIT MEMO · משיחה עם לקוח לטיוטת מזכר</title>
+<meta name="description" content="SUIT MEMO: כלי עבודה לעורכי דין שהופך שיחה עם לקוח לטיוטת מזכר לבדיקה ולאישור. טיוטת עיצוב, טקסטים זמניים.">
+<link rel="icon" href="assets/brand/suit-mark.png">
+<link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/sections.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- אייקונים קוויים, קו 1.5px, סגנון אחד לכל האתר -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 8.5h12M10 5.8h1.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14.5 6.5l3 3"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V14M14 5h5v5M19 5l-8 8"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#memo">דילוג לתוכן</a>
+
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="#top" aria-label="SUIT MEMO, לראש העמוד">
+      <img class="brand__mark" src="assets/brand/suit-mark.png" width="180" height="232" alt="">
+      <span class="brand__word">SUIT MEMO</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+      <a href="#memo">המוצר</a>
+      <a href="#privacy">פרטיות</a>
+      <a href="#tools">כלי העבודה</a>
+      <a href="#office">למשרדים</a>
+      <a href="#plans">מסלולים</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--sm" href="#demo">בקשת הדגמה</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="תפריט">
+        <svg class="i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="i-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 · פתיחה ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title" data-section="01">
+  <div class="container">
+    <div class="grid hero__head">
+      <h1 class="display hero__title" id="hero-title" data-reveal>
+        להיות במיטבך.
+        <span class="hero__title-2">בכל שיחה. בכל תיק. בכל זמן.</span>
+      </h1>
+      <div class="hero__aside">
+        <p class="lede" data-reveal style="--i:1"><span class="ltr">SUIT MEMO</span> הופכת כל שיחה עם לקוח לטיוטת מזכר: ההנחיות, התנאים והמשימות להמשך. אתה בודק, עורך ומאשר לתיק.</p>
+        <div class="hero__actions" data-reveal style="--i:2">
+          <a class="btn" href="#demo">בקשת הדגמה <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="#memo">מה מקבלים בסיום שיחה</a>
+        </div>
+        <p class="small hero__note" data-reveal style="--i:3">פותח על ידי עורכי דין, עבור עורכי דין.</p>
+      </div>
+    </div>
+
+    <!-- במת המדיה. היום: המחשת ממשק בנויה בקוד.
+         בעתיד: להוסיף כאן <video class="stage__media" muted loop playsinline poster="…"> והוא יכסה את ההמחשה. -->
+    <figure class="hero__figure" data-reveal style="--i:4">
+      <div class="stage hero__stage" data-media-slot="hero-film">
+        <div class="hero__scene" aria-hidden="true">
+
+          <div class="window hero__window">
+            <div class="window__bar"><b dir="ltr">SUIT MEMO</b><span>מסך השליטה</span></div>
+            <div class="cc">
+              <div class="cc__summary">
+                <div class="cc__count"><span class="cc__n num">3</span><span>שיחות ממתינות לבדיקתך</span></div>
+                <div class="cc__today">יום ראשון · <span class="num">13.9.2026</span></div>
+              </div>
+
+              <div class="cc__row cc__row--open">
+                <div class="cc__main">
+                  <div class="cc__case">יונתן לוי · לוי נ׳ קבוצת ארבל</div>
+                  <div class="cc__title">יתרת התמורה וטענת הקיזוז</div>
+                  <p class="cc__text">יונתן ביקש לשמור בשלב זה על ערוץ מסחרי. הוסכם שהמשרד יבדוק את המסמכים לפני הכנת פנייה לצד השני.</p>
+                  <div class="cc__actions">
+                    <span class="faux-btn faux-btn--primary"><svg><use href="#i-check"/></svg>אישור לתיק</span>
+                    <span class="faux-btn"><svg><use href="#i-pencil"/></svg>עריכה</span>
+                    <span class="faux-btn"><svg><use href="#i-open"/></svg>פתיחת השיחה</span>
+                  </div>
+                </div>
+                <div class="cc__meta"><b class="num">09:44</b><span><span class="num">76</span> דקות · <span class="num">3</span> דוברים</span><span class="chip chip--pending">טיוטה</span></div>
+              </div>
+
+              <div class="cc__row">
+                <div class="cc__main">
+                  <div class="cc__case">ארז דרור · דרור נ׳ רימון מערכות</div>
+                  <div class="cc__title">עדכון לאחר עיון</div>
+                  <p class="cc__text">מסרת שטרם סיימת לעיין בחומר שהועבר אליך. תחזור למשרד לאחר העיון עם הערותיך.</p>
+                </div>
+                <div class="cc__meta"><b class="num">09:39</b><span><span class="num">2</span> דקות · <span class="num">2</span> דוברים</span><span class="chip chip--pending">טיוטה</span></div>
+              </div>
+
+              <div class="cc__row">
+                <div class="cc__main">
+                  <div class="cc__case">ליאת רום · רום נ׳ נווה שירותים</div>
+                  <div class="cc__title">בירור נוסח שם</div>
+                  <p class="cc__text">אישרת ששם החברה במסמך נכתב נכון. לא התבקש שינוי אחר במסמך בשיחה זו.</p>
+                </div>
+                <div class="cc__meta"><b class="num">09:35</b><span><span class="num">1</span> דקות · <span class="num">2</span> דוברים</span><span class="chip chip--pending">טיוטה</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- מכשיר ההקלטה, מצויר בקוד עד שיתקבל צילום מאושר -->
+          <div class="device">
+            <div class="device__strip"><img src="assets/brand/suit-mark.png" alt="" width="180" height="232"><i></i></div>
+            <span class="device__word" dir="ltr">SUIT</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="stage__caption">
+        <span>הדמיית ממשק · נתוני דוגמה</span>
+        <span class="ltr" lang="en">Be Your Best Lawyer</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 02 · משיחה לעבודה משפטית ============ -->
+<section class="section memo" id="memo" aria-labelledby="memo-title" data-section="02">
+  <div class="container">
+    <div class="marker" data-reveal><span class="marker__num num">02</span><span class="marker__name">משיחה לעבודה משפטית</span><span class="marker__rule"></span></div>
+
+    <div class="grid memo__head">
+      <h2 class="h2 memo__title" id="memo-title" data-reveal>העבודה המשפטית מתחילה בשיחה.</h2>
+      <p class="body memo__intro" data-reveal style="--i:1">מועד, מסמך חסר, עדכון ללקוח, משימה. כל שיחה יוצרת עבודה. בסיומה מחכה לך טיוטת מזכר קצרה: מה הלקוח הנחה, באיזה תנאי, ומה הפעולה הבאה בתיק.</p>
+    </div>
+
+    <div class="grid memo__demo">
+      <div class="memo__side" data-reveal>
+        <p class="memo__prompt" id="memo-tabs-label">בחרו איך התקיימה השיחה</p>
+        <div class="tabs" role="tablist" aria-labelledby="memo-tabs-label" aria-orientation="vertical" data-tabs>
+          <button class="tab" role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="true" type="button">
+            <svg class="tab__icon" aria-hidden="true"><use href="#i-dot"/></svg>
+            <span><span class="tab__label">פגישה במשרד</span><span class="tab__meta">הוקלטה במכשיר <span class="ltr">SUIT Dot</span></span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1" type="button">
+            <svg class="tab__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span><span class="tab__label">שיחת טלפון</span><span class="tab__meta">הוקלטה בנייד</span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" type="button">
+            <svg class="tab__icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+            <span><span class="tab__label">שיחת וידאו</span><span class="tab__meta">הוקלטה במחשב</span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-dictation" aria-controls="panel-dictation" aria-selected="false" tabindex="-1" type="button">
+            <svg class="tab__icon" aria-hidden="true"><use href="#i-mic"/></svg>
+            <span><span class="tab__label">הכתבה אישית</span><span class="tab__meta">הערה שלך לתיק, מהנייד</span></span>
+          </button>
+        </div>
+        <p class="small memo__disclaimer">תיק בדיוני להמחשה. הערוצים הנתמכים יפורטו לפני פרסום.</p>
+      </div>
+
+      <div class="memo__output" data-reveal style="--i:1">
+        <div class="paper memo__paper">
+          <div class="paper__head">
+            <span><span class="paper__kind">טיוטת מזכר</span> <span class="paper__source">· לוי נ׳ קבוצת ארבל · תיק <span class="num">26-121</span></span></span>
+            <span class="chip chip--pending">ממתינה לבדיקתך</span>
+          </div>
+
+          <div class="panels">
+            <article class="panel is-active" role="tabpanel" id="panel-meeting" aria-labelledby="tab-meeting" tabindex="0">
+              <div class="paper__body">
+                <h3 class="paper__title">הנחיות לקראת משא ומתן</h3>
+                <div class="paper__meta"><span>פגישה במשרד</span><span><span class="num">13.9.2026</span></span><span><span class="num">42</span> דקות</span><span>יונתן לוי, עו״ד אמיר רובין</span></div>
+                <blockquote class="paper__quote"><p>״אפשר להכין את ההצעה. אל תעביר אותה לפני שאאשר.״</p><footer>יונתן לוי · דקה <span class="num">31:08</span> בהקלטה</footer></blockquote>
+                <dl class="fields">
+                  <div class="field"><dt>הנחיית הלקוח</dt><dd>להכין טיוטת הצעת פשרה מול קבוצת ארבל.</dd></div>
+                  <div class="field"><dt>תנאי</dt><dd>אין להעביר את ההצעה לצד השני לפני אישור נוסף מהלקוח.</dd></div>
+                  <div class="field"><dt>פעולה להמשך</dt><dd>להעביר את הטיוטה לעיון הלקוח.<small>משימה בתיק · עד <span class="num">20.9.2026</span></small></dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" tabindex="0" hidden>
+              <div class="paper__body">
+                <h3 class="paper__title">יתרת התמורה וטענת הקיזוז</h3>
+                <div class="paper__meta"><span>שיחת טלפון</span><span><span class="num">13.9.2026</span></span><span><span class="num">18</span> דקות</span><span>יונתן לוי, עו״ד אמיר רובין</span></div>
+                <blockquote class="paper__quote"><p>״אני רוצה להישאר בערוץ מסחרי בשלב הזה.״</p><footer>יונתן לוי · דקה <span class="num">07:52</span> בהקלטה</footer></blockquote>
+                <dl class="fields">
+                  <div class="field"><dt>הנחיית הלקוח</dt><dd>לשמור בשלב זה על ערוץ מסחרי מול קבוצת ארבל.</dd></div>
+                  <div class="field"><dt>תנאי</dt><dd>השיחה אינה אישור למשלוח מכתב הדרישה הקיים.</dd></div>
+                  <div class="field"><dt>פעולה להמשך</dt><dd>לקבל מהלקוח תדפיס בנק וטבלת התאמה.<small>משימה בתיק · עד <span class="num">24.9.2026</span></small></dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" tabindex="0" hidden>
+              <div class="paper__body">
+                <h3 class="paper__title">המסמכים והמועד להעברתם</h3>
+                <div class="paper__meta"><span>שיחת וידאו</span><span><span class="num">13.9.2026</span></span><span><span class="num">26</span> דקות</span><span>יונתן לוי, דנה לוי, עו״ד אמיר רובין</span></div>
+                <blockquote class="paper__quote"><p>״את תדפיס הבנק אעביר עד יום חמישי. עד אז אל תפנו אליהם.״</p><footer>יונתן לוי · דקה <span class="num">14:20</span> בהקלטה</footer></blockquote>
+                <dl class="fields">
+                  <div class="field"><dt>הנחיית הלקוח</dt><dd>לבדוק את המסמכים לפני הכנת פנייה לצד השני.</dd></div>
+                  <div class="field"><dt>תנאי</dt><dd>הפנייה תוכן רק לאחר קבלת תדפיס הבנק וטבלת ההתאמה.</dd></div>
+                  <div class="field"><dt>פעולה להמשך</dt><dd>מעקב אחר קבלת המסמכים מהלקוח.<small>מועד ביומן · <span class="num">17.9.2026</span></small></dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="panel-dictation" aria-labelledby="tab-dictation" tabindex="0" hidden>
+              <div class="paper__body">
+                <h3 class="paper__title">הערה לתיק: סעיף <span class="num">8.4</span> להסכם</h3>
+                <div class="paper__meta"><span>הכתבה אישית</span><span><span class="num">13.9.2026</span></span><span><span class="num">2</span> דקות</span><span>עו״ד אמיר רובין</span></div>
+                <blockquote class="paper__quote"><p>״לפני שמגבשים מענה לטענת הקיזוז, לעיין בסעיף <span class="num">8.4</span> ובאסמכתאות.״</p><footer>הכתבה · דקה <span class="num">00:41</span> בהקלטה</footer></blockquote>
+                <dl class="fields">
+                  <div class="field"><dt>הנחיה</dt><dd>לעיין בסעיף <span class="num">8.4</span> להסכם רכישת המניות.</dd></div>
+                  <div class="field"><dt>תנאי</dt><dd>אין לגבש מענה לטענת הקיזוז לפני בדיקת האסמכתאות.</dd></div>
+                  <div class="field"><dt>פעולה להמשך</dt><dd>בדיקת הסעיף והאסמכתאות.<small>משימה בתיק · עד <span class="num">15.9.2026</span></small></dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="paper__foot" aria-hidden="true">
+            <span>טיוטה לבדיקת עורך הדין · טרם אושרה לתיק</span>
+            <span class="paper__actions">
+              <span class="faux-btn"><svg><use href="#i-pencil"/></svg>עריכה</span>
+              <span class="faux-btn faux-btn--primary"><svg><use href="#i-check"/></svg>אישור לתיק</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03–10 · שלד: הפרקים הבאים, לפי סדר האפיון ============ -->
+<section class="section section--ivory outline" aria-labelledby="outline-title">
+  <div class="container">
+    <div class="grid outline__head">
+      <h2 class="h3 outline__title" id="outline-title">הפרקים הבאים בעמוד</h2>
+      <p class="small outline__note">שלד בלבד. הפרקים ייבנו בשלבים הבאים, בסדר הזה.</p>
+    </div>
+    <ol class="outline__list">
+      <li class="outline__row" id="privacy"><span class="outline__num num">03</span><span class="outline__name">פרטיות וחיסיון</span><span class="outline__desc">מדוע חשוב לדעת מי מעבד את השיחה כבר בזמן שהיא מתקיימת.</span></li>
+      <li class="outline__row" id="record"><span class="outline__num num">04</span><span class="outline__name">תיעוד והגנה מקצועית</span><span class="outline__desc">איך חוזרים למה שהוסבר וסוכם גם כעבור שנים.</span></li>
+      <li class="outline__row" id="tools"><span class="outline__num num">05</span><span class="outline__name">כלי העבודה</span><span class="outline__desc">איך עורך הדין בודק ומקדם את התוצרים ממסך שליטה אחד.</span></li>
+      <li class="outline__row" id="office"><span class="outline__num num">06</span><span class="outline__name">ניהול המשרד</span><span class="outline__desc">איך שותף מתעדכן בתיק גם כשלא השתתף בשיחה, ומה הלקוח רואה.</span></li>
+      <li class="outline__row" id="time"><span class="outline__num num">07</span><span class="outline__name">זמן ועלות</span><span class="outline__desc">מה עשוי להתפנות לטיפול בלקוחות, לפיתוח המשרד ולמשפחה.</span></li>
+      <li class="outline__row" id="plans"><span class="outline__num num">08</span><span class="outline__name">מסלולים ומכשיר</span><span class="outline__desc">מה כלול בכל מנוי ומה רוכשים בנפרד.</span></li>
+      <li class="outline__row" id="faq"><span class="outline__num num">09</span><span class="outline__name">שאלות ותשובות</span><span class="outline__desc">מה כדאי לברר לפני ההתנסות.</span></li>
+      <li class="outline__row" id="demo"><span class="outline__num num">10</span><span class="outline__name">בקשת הדגמה</span><span class="outline__desc">מה נראה בהדגמה על תיק בדיוני ואיך מתאמים אותה.</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__bar">
+    <span class="ltr" lang="en">SUIT MEMO · Be Your Best Lawyer</span>
+    <span>טיוטת עיצוב · דצמבר <span class="num">2026</span> · כל הטקסטים זמניים</span>
+  </div>
+</footer>
+
+<script src="scripts/main.js" defer></script>
+</body>
+</html>

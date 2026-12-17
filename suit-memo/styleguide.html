@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SUIT MEMO · Design System</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+  .sg { padding-block: 64px 120px; }
+  .sg section { margin-top: 72px; }
+  .sg .marker { margin-bottom: 36px; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .sw div { font-size: var(--fs-micro); color: var(--ink-3); }
+  .sw i { display: block; height: 88px; border: 1px solid var(--line); border-radius: var(--radius-s); margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+  .spec { display: grid; grid-template-columns: 150px 1fr; gap: 20px 32px; align-items: baseline; }
+  .spec > span { font-size: var(--fs-micro); color: var(--ink-3); }
+  .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  @media (max-width: 820px) { .cols, .spec { grid-template-columns: 1fr; } .spec { gap: 4px 0; } .spec > span { margin-top: 20px; } }
+</style>
+</head>
+<body>
+<main class="container sg">
+  <h1 class="h2"><span class="ltr">SUIT MEMO</span> · מערכת העיצוב</h1>
+  <p class="lede" style="margin-top:16px;max-width:56ch">הטוקנים והקומפוננטות המשותפות של האתר. כל ערך כאן מגיע מ־<span class="ltr">styles/tokens.css</span>.</p>
+
+  <section>
+    <div class="marker"><span class="marker__num num">A</span><span class="marker__name">צבע</span><span class="marker__rule"></span></div>
+    <div class="sw">
+      <div><i style="background:var(--white)"></i>רקע לבן · <span class="num">#FFFFFF</span></div>
+      <div><i style="background:var(--ivory)"></i>נייר שנהב · <span class="num">#F8F6F1</span></div>
+      <div><i style="background:var(--ivory-deep)"></i>במת מדיה · <span class="num">#F1EDE4</span></div>
+      <div><i style="background:var(--ink)"></i>דיו · <span class="num">#202429</span></div>
+      <div><i style="background:var(--ink-2)"></i>טקסט משני · <span class="num">#4A5058</span></div>
+      <div><i style="background:var(--ink-3)"></i>טקסט שקט · <span class="num">#6B7078</span></div>
+      <div><i style="background:var(--brass)"></i>פליז · <span class="num">#84602E</span></div>
+      <div><i style="background:var(--line)"></i>קו מפריד · <span class="num">#E4E0D7</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="marker"><span class="marker__num num">B</span><span class="marker__name">טיפוגרפיה</span><span class="marker__rule"></span></div>
+    <div class="spec">
+      <span>display · <span class="num">44–92px</span><br>Frank Ruhl Libre</span><p class="display">להיות במיטבך.</p>
+      <span>h2 · <span class="num">34–60px</span></span><p class="h2">העבודה המשפטית מתחילה בשיחה.</p>
+      <span>h3 · <span class="num">22–28px</span></span><p class="h3">הנחיות לקראת משא ומתן</p>
+      <span>lede · <span class="num">18–22px</span><br>Heebo + Inter</span><p class="lede"><span class="ltr">SUIT MEMO</span> הופכת כל שיחה עם לקוח לטיוטת מזכר.</p>
+      <span>body · <span class="num">17–19px</span></span><p class="body">מועד, מסמך חסר, עדכון ללקוח, משימה. תיק <span class="num">26-121</span>, נפתח ב־<span class="num">13.9.2026</span>.</p>
+      <span>small · <span class="num">14px</span></span><p class="small">טיוטה לבדיקת עורך הדין · דוגמה בדיונית</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="marker"><span class="marker__num num">C</span><span class="marker__name">פעולות</span><span class="marker__rule"></span></div>
+    <div class="row">
+      <a class="btn" href="#">בקשת הדגמה <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <a class="btn btn--ghost" href="#">פעולה משנית</a>
+      <a class="btn btn--sm" href="#">כפתור קטן</a>
+      <a class="btn" aria-disabled="true" href="#">לא זמין</a>
+      <a class="link" href="#">קישור טקסט</a>
+      <span class="chip chip--pending">ממתינה לבדיקתך</span>
+      <span class="chip">אושר לתיק</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="marker"><span class="marker__num num">D</span><span class="marker__name">סימון פרק, לשוניות ומסמך</span><span class="marker__rule"></span></div>
+    <div class="cols">
+      <div class="tabs" role="tablist" aria-label="דוגמת לשוניות" data-tabs>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="sg-a" type="button"><svg class="tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M6 8.5h12"/></svg><span><span class="tab__label">לשונית נבחרת</span><span class="tab__meta">שורת הסבר</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sg-b" tabindex="-1" type="button"><svg class="tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg><span><span class="tab__label">לשונית</span><span class="tab__meta">שורת הסבר</span></span></button>
+      </div>
+      <div class="paper">
+        <div class="paper__head"><span class="paper__kind">טיוטת מזכר</span><span class="chip chip--pending">ממתינה לבדיקתך</span></div>
+        <div class="paper__body" id="sg-a">
+          <h3 class="paper__title">כותרת המסמך</h3>
+          <div class="paper__meta"><span>סוג השיחה</span><span><span class="num">13.9.2026</span></span><span><span class="num">42</span> דקות</span></div>
+          <blockquote class="paper__quote"><p>״ציטוט קצר מתוך השיחה.״</p><footer>דובר · דקה <span class="num">31:08</span></footer></blockquote>
+          <dl class="fields"><div class="field"><dt>שדה</dt><dd>תוכן השדה.<small>שורת משנה</small></dd></div><div class="field"><dt>שדה</dt><dd>תוכן השדה.</dd></div></dl>
+        </div>
+        <div id="sg-b" hidden></div>
+        <div class="paper__foot"><span>שורת מצב</span><span class="paper__actions"><span class="faux-btn">עריכה</span><span class="faux-btn faux-btn--primary">אישור לתיק</span></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
