@@ -68,8 +68,9 @@
   <div class="container">
     <div class="grid hero__head">
       <h1 class="display hero__title" id="hero-title" data-reveal>
-        להיות במיטבך.
-        <span class="hero__title-2">בכל שיחה. בכל תיק. בכל זמן.</span>
+        <span>להיות במיטבך.</span>
+        <span>בכל שיחה.</span>
+        <span>בכל תיק. בכל זמן.</span>
       </h1>
       <div class="hero__aside">
         <p class="lede" data-reveal style="--i:1"><span class="ltr">SUIT MEMO</span> הופכת כל שיחה עם לקוח לטיוטת מזכר: ההנחיות, התנאים והמשימות להמשך. אתה בודק, עורך ומאשר לתיק.</p>
@@ -88,12 +89,27 @@
         <div class="hero__scene" aria-hidden="true">
 
           <div class="window hero__window">
-            <div class="window__bar"><b dir="ltr">SUIT MEMO</b><span>מסך השליטה</span></div>
+            <aside class="app-side">
+              <div class="app-side__brand"><b dir="ltr">SUIT MEMO</b></div>
+              <ul class="app-side__nav">
+                <li class="is-current"><svg><use href="#i-monitor"/></svg>מסך השליטה</li>
+                <li><svg><use href="#i-pencil"/></svg>טיוטות משפטיות</li>
+                <li><svg><use href="#i-check"/></svg>משימות ומועדים</li>
+                <li><svg><use href="#i-open"/></svg>חיבורים וייצוא</li>
+              </ul>
+              <div class="app-side__label">תיקים אחרונים</div>
+              <ul class="app-side__list">
+                <li>לוי נ׳ קבוצת ארבל</li>
+                <li>דרור נ׳ רימון מערכות</li>
+                <li>רום נ׳ נווה שירותים</li>
+              </ul>
+            </aside>
             <div class="cc">
-              <div class="cc__summary">
-                <div class="cc__count"><span class="cc__n num">3</span><span>שיחות ממתינות לבדיקתך</span></div>
-                <div class="cc__today">יום ראשון · <span class="num">13.9.2026</span></div>
+              <div class="cc__head">
+                <div class="cc__heading">מסך השליטה</div>
+                <div class="cc__tools"><span class="cc__today">יום ראשון · <span class="num">13.9.2026</span></span><span class="faux-btn">כל השיחות</span></div>
               </div>
+              <div class="cc__notice"><span class="cc__n num">3</span> שיחות ממתינות לבדיקתך ולאישורך לתיק</div>
 
               <div class="cc__row cc__row--open">
                 <div class="cc__main">
@@ -128,12 +144,7 @@
               </div>
             </div>
           </div>
-
-          <!-- מכשיר ההקלטה, מצויר בקוד עד שיתקבל צילום מאושר -->
-          <div class="device">
-            <div class="device__strip"><img src="assets/brand/suit-mark.png" alt="" width="180" height="232"><i></i></div>
-            <span class="device__word" dir="ltr">SUIT</span>
-          </div>
+        </div>
         </div>
       </div>
       <figcaption class="stage__caption">

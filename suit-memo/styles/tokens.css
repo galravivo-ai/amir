@@ -48,7 +48,7 @@
   --font-sans: "SM Sans", "Heebo", "Inter", system-ui, sans-serif;
   --font-wordmark: "SM Wordmark", "Frank Ruhl Libre", Georgia, serif;
 
-  --fs-hero: clamp(2.75rem, 1.35rem + 5.6vw, 5.75rem);     /* 44 → 92 */
+  --fs-hero: clamp(2.75rem, 1.2rem + 5.8vw, 6rem);         /* 44 → 96 */
   --fs-h2: clamp(2.125rem, 1.4rem + 2.9vw, 3.75rem);       /* 34 → 60 */
   --fs-h3: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);        /* 22 → 28 */
   --fs-lede: clamp(1.125rem, 1.05rem + .35vw, 1.375rem);   /* 18 → 22 */

@@ -21,9 +21,10 @@
   line-height: 1; color: var(--ink); white-space: nowrap;
 }
 
-.site-nav { display: flex; gap: clamp(16px, 2.2vw, 36px); margin-inline-start: clamp(16px, 3vw, 56px); }
+.site-header__bar { position: relative; }
+.site-nav { display: flex; gap: clamp(16px, 2.2vw, 36px); position: absolute; left: 50%; transform: translateX(-50%); }
 .site-nav a {
-  position: relative; font-size: .9375rem; color: var(--ink-2); padding-block: 8px;
+  position: relative; font-size: .9375rem; font-weight: 500; color: var(--ink); padding-block: 8px;
   transition: color var(--dur-1) var(--ease-out);
 }
 .site-nav a::after {
@@ -51,7 +52,7 @@
   .site-nav {
     position: absolute; inset-inline: 0; top: 100%; margin: 0; flex-direction: column; gap: 0;
     background: var(--white); border-bottom: 1px solid var(--line); padding: 4px var(--margin) 20px;
-    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    left: auto; visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2);
   }
   .site-nav.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
@@ -196,7 +197,7 @@
 .window__bar b { font-family: var(--font-wordmark); font-weight: 500; letter-spacing: .14em; color: var(--ink); font-size: 12px; }
 
 /* ---------- Stage: במת מדיה. היום המחשה, בעתיד <video> ---------- */
-.stage { position: relative; background: var(--ivory-deep); border-radius: var(--radius-l); overflow: hidden; isolation: isolate; }
+.stage { position: relative; background: var(--ivory-deep); border-radius: var(--radius-m); overflow: hidden; isolation: isolate; }
 .stage > video, .stage > img.stage__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
 .stage__caption {
   display: flex; justify-content: space-between; gap: 16px; margin-top: 14px;
