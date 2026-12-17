@@ -21,7 +21,7 @@
   line-height: 1; color: var(--ink); white-space: nowrap;
 }
 
-.site-header__bar { position: relative; }
+.site-header__bar { position: relative; max-width: none; padding-inline: var(--margin-bar); }
 .site-nav { display: flex; gap: clamp(16px, 2.2vw, 36px); position: absolute; left: 50%; transform: translateX(-50%); }
 .site-nav a {
   position: relative; font-size: .9375rem; font-weight: 500; color: var(--ink); padding-block: 8px;
@@ -51,7 +51,7 @@
   .brand__word { font-size: 1.0625rem; letter-spacing: .12em; }
   .site-nav {
     position: absolute; inset-inline: 0; top: 100%; margin: 0; flex-direction: column; gap: 0;
-    background: var(--white); border-bottom: 1px solid var(--line); padding: 4px var(--margin) 20px;
+    background: var(--white); border-bottom: 1px solid var(--line); padding: 4px var(--margin-bar) 20px;
     left: auto; visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2);
   }
