@@ -31,7 +31,7 @@
   --ivory: #F8F6F1;          /* נייר שנהב: רקע משני ומסמכים */
   --ivory-deep: #F1EDE4;     /* שנהב כהה: במת המדיה */
   --ink: #202429;            /* דיו: טקסט ראשי ופעולה ראשית */
-  --ink-strong: #101214;     /* שחור חזק: כותרת הפתיחה */
+  --ink-strong: #0F0E0D;     /* שחור חזק: כותרת הפתיחה */
   --ink-2: #4A5058;          /* טקסט משני, 7.9:1 על לבן */
   --ink-3: #6B7078;          /* טקסט שקט, 5.0:1 על לבן */
   --brass: #84602E;          /* פליז: מבטא יחיד, 5.6:1 על לבן */
@@ -49,7 +49,7 @@
   --font-sans: "SM Sans", "Heebo", "Inter", system-ui, sans-serif;
   --font-wordmark: "SM Wordmark", "Frank Ruhl Libre", Georgia, serif;
 
-  --fs-hero: clamp(2.75rem, 1rem + 4.9vw, 7rem);          /* 44 → 112 */
+  --fs-hero: 3rem;                                        /* 48 · 72 מ-768 · 96 מ-1600 */
   --fs-h2: clamp(2.125rem, 1.4rem + 2.9vw, 3.75rem);       /* 34 → 60 */
   --fs-h3: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);        /* 22 → 28 */
   --fs-lede: clamp(1.125rem, 1.05rem + .35vw, 1.375rem);   /* 18 → 22 */
@@ -58,7 +58,7 @@
   --fs-small: .875rem;
   --fs-micro: .8125rem;
 
-  --lh-display: 1.04;
+  --lh-display: 1.05;
   --lh-heading: 1.14;
   --lh-body: 1.65;
 
@@ -67,10 +67,9 @@
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --space-9: 96px;
   --section-y: clamp(88px, 11vw, 176px);     /* מרווח בין סקשנים */
-  --gutter: clamp(16px, 2vw, 32px);          /* רווח בין עמודות */
-  --margin: clamp(20px, 6.35vw, 128px);      /* שוליים אופקיים */
-  --margin-bar: clamp(20px, 2.2vw, 32px);    /* שולי כותרת האתר */
-  --container: 2000px;                       /* התוכן ממלא את רוחב המסך */
+  --gutter: 24px;                            /* רווח בין עמודות */
+  --margin: 28px;                            /* שוליים אופקיים: 28 · 32 · 40 */
+  --container: 1728px;
   --header-h: 72px;
 
   /* ---------- Shape ---------- */
@@ -88,3 +87,6 @@
   --dur-3: 640ms;   /* כניסת אלמנטים */
   --reveal-y: 20px;
 }
+
+@media (min-width: 768px) { :root { --fs-hero: 4.5rem; --margin: 32px; } }
+@media (min-width: 1600px) { :root { --fs-hero: 6rem; --margin: 40px; } }

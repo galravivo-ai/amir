@@ -20,7 +20,7 @@ html { scrollbar-color: var(--line-strong) transparent; caret-color: var(--brass
 
 /* ---------- Typography ---------- */
 .display, .h2, .h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
-.display { font-size: var(--fs-hero); line-height: var(--lh-display); letter-spacing: -.02em; }
+.display { font-size: var(--fs-hero); line-height: var(--lh-display); letter-spacing: -.0125em; }
 .h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: -.008em; }
 .h3 { font-size: var(--fs-h3); line-height: 1.25; font-weight: 500; }
 .lede { font-size: var(--fs-lede); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }

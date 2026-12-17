@@ -21,10 +21,10 @@
   line-height: 1; color: var(--ink); white-space: nowrap;
 }
 
-.site-header__bar { position: relative; max-width: none; padding-inline: var(--margin-bar); }
+.site-header__bar { position: relative; max-width: none; padding-inline: var(--margin); }
 .site-nav { display: flex; gap: clamp(16px, 2.2vw, 36px); position: absolute; left: 50%; transform: translateX(-50%); }
 .site-nav a {
-  position: relative; font-size: .9375rem; font-weight: 500; color: var(--ink); padding-block: 8px;
+  position: relative; font-size: .875rem; font-weight: 500; color: var(--ink); padding-block: 8px;
   transition: color var(--dur-1) var(--ease-out);
 }
 .site-nav a::after {
@@ -43,7 +43,6 @@
 .nav-toggle[aria-expanded="true"] .i-close { display: block; }
 
 @media (max-width: 960px) {
-  :root { --header-h: 64px; }
   .nav-toggle { display: inline-flex; }
   .site-header__bar { gap: 12px; }
   .site-header__actions { gap: 4px; }
@@ -51,11 +50,12 @@
   .brand__word { font-size: 1.0625rem; letter-spacing: .12em; }
   .site-nav {
     position: absolute; inset-inline: 0; top: 100%; margin: 0; flex-direction: column; gap: 0;
-    background: var(--white); border-bottom: 1px solid var(--line); padding: 4px var(--margin-bar) 20px;
+    background: var(--white); border-bottom: 1px solid var(--line); padding: 4px var(--margin) 20px;
     left: auto; visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2);
   }
   .site-nav.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .btn--sm { min-height: 40px; padding: 0 16px; }
   .site-nav a { font-size: 1.125rem; padding-block: 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
   .site-nav a:last-child { border-bottom: 0; }
   .site-nav a::after { display: none; }
@@ -73,7 +73,8 @@
 }
 .btn:hover { --btn-bg: #32373E; --btn-bd: #32373E; }
 .btn:active { transform: translateY(1px); }
-.btn--sm { min-height: 40px; padding: 0 18px; font-size: .9375rem; }
+.btn--sm { min-height: 32px; padding: 0 12px; font-size: .875rem; }
+.btn--hero { min-height: 48px; padding: 0 20px; font-size: 1rem; }
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--line-strong); }
 .btn--ghost:hover { --btn-bg: transparent; --btn-bd: var(--ink); }
 .btn[aria-disabled="true"], .btn:disabled { opacity: .45; pointer-events: none; }
