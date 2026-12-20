@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <title>SUIT MEMO · משיחה עם לקוח לטיוטת מזכר</title>
-<meta name="claude:search" content="טיוטת עיצוב של עמוד הבית של SUIT MEMO, אתר תדמית בעברית לכלי עבודה לעורכי דין. העמוד מציג את סקשן הפתיחה ואת הסקשן משיחה לעבודה משפטית, עם לשוניות שמחליפות טיוטת מזכר לדוגמה. עיצוב לבן ושנהב עם נגיעות פליז. Landing page draft, LegalTech, RTL.">
-<meta name="description" content="SUIT MEMO: כלי עבודה לעורכי דין שהופך שיחה עם לקוח לטיוטת מזכר לבדיקה ולאישור. טיוטת עיצוב, טקסטים זמניים.">
+<meta name="claude:search" content="דף הבית של SUIT MEMO בגרסת בדיקה לאימות ולאישור: אתר בעברית לכלי עבודה לעורכי דין. מציג את הפתיחה, דוגמה לטיוטת מזכר עם לשוניות, ורשימה של חלקי השירות, עם קישורים לאודות, צור קשר, מדיניות פרטיות ותנאי שימוש. עיצוב לבן ושנהב עם נגיעות פליז.">
+<meta name="description" content="SUIT MEMO: כלי עבודה לעורכי דין שהופך שיחה עם לקוח לטיוטת מזכר לבדיקה ולאישור. גרסת בדיקה.">
 <link rel="icon" href="assets/brand/suit-mark.png">
 <link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/sections.css">
+<link rel="stylesheet" href="styles/pages.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,22 +38,22 @@
 
 <a class="skip-link" href="#memo">דילוג לתוכן</a>
 
+<div class="review-bar" role="note">גרסת בדיקה לאימות ולאישור · לא לפרסום · פרטים שמסומנים <b>להשלמה</b> עדיין חסרים</div>
+
 <header class="site-header" data-header>
   <div class="container site-header__bar">
-    <a class="brand" href="#top" aria-label="SUIT MEMO, לראש העמוד">
+    <a class="brand" href="#top" aria-label="SUIT MEMO, לדף הבית">
       <img class="brand__mark" src="assets/brand/suit-mark.png" width="180" height="232" alt="">
       <span class="brand__word">SUIT MEMO</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
       <a href="#memo">המוצר</a>
-      <a href="#privacy">פרטיות</a>
-      <a href="#tools">כלי העבודה</a>
-      <a href="#office">למשרדים</a>
-      <a href="#plans">מסלולים</a>
-      <a href="#faq">שאלות</a>
+      <a href="#features">מה כלול</a>
+      <a href="about.html">אודות</a>
+      <a href="contact.html">צור קשר</a>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--sm" href="#demo">בקשת הדגמה</a>
+      <a class="btn btn--sm" href="contact.html#demo">בקשת הדגמה</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="תפריט">
         <svg class="i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="i-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -74,7 +75,7 @@
       <div class="hero__aside">
         <p class="hero__lede" data-reveal style="--i:1">עם <span class="ltr">SUIT MEMO</span> כל שיחה עם לקוח הופכת לטיוטת מזכר, לבדיקתך ולאישורך לתיק.</p>
         <div class="hero__actions" data-reveal style="--i:2">
-          <a class="btn btn--hero" href="#demo">בקשת הדגמה</a>
+          <a class="btn btn--hero" href="contact.html#demo">בקשת הדגמה</a>
         </div>
       </div>
     </div>
@@ -142,7 +143,6 @@
             </div>
           </div>
         </div>
-        </div>
       </div>
       <figcaption class="stage__caption">
         <span>הדמיית ממשק · נתוני דוגמה</span>
@@ -183,7 +183,7 @@
             <span><span class="tab__label">הכתבה אישית</span><span class="tab__meta">הערה שלך לתיק, מהנייד</span></span>
           </button>
         </div>
-        <p class="small memo__disclaimer">תיק בדיוני להמחשה. הערוצים הנתמכים יפורטו לפני פרסום.</p>
+        <p class="small memo__disclaimer">תיק בדיוני להמחשה. <mark class="todo"><b>להשלמה</b> הערוצים הנתמכים</mark></p>
       </div>
 
       <div class="memo__output" data-reveal style="--i:1">
@@ -260,32 +260,49 @@
   </div>
 </section>
 
-<!-- ============ 03–10 · שלד: הפרקים הבאים, לפי סדר האפיון ============ -->
-<section class="section section--ivory outline" aria-labelledby="outline-title">
+<!-- ============ מה כלול: השירותים והיכולות, בדף הבית ============ -->
+<section class="section section--ivory outline" id="features" aria-labelledby="features-title">
   <div class="container">
     <div class="grid outline__head">
-      <h2 class="h3 outline__title" id="outline-title">הפרקים הבאים בעמוד</h2>
-      <p class="small outline__note">שלד בלבד. הפרקים ייבנו בשלבים הבאים, בסדר הזה.</p>
+      <h2 class="h2 outline__title" id="features-title" data-reveal>מה כלול ב־<span class="ltr">SUIT MEMO</span></h2>
+      <p class="body outline__note" data-reveal style="--i:1">מכשיר הקלטה, מערכת עבודה ומנוי. אלה חלקי השירות.</p>
     </div>
-    <ol class="outline__list">
-      <li class="outline__row" id="privacy"><span class="outline__num num">03</span><span class="outline__name">פרטיות וחיסיון</span><span class="outline__desc">מדוע חשוב לדעת מי מעבד את השיחה כבר בזמן שהיא מתקיימת.</span></li>
-      <li class="outline__row" id="record"><span class="outline__num num">04</span><span class="outline__name">תיעוד והגנה מקצועית</span><span class="outline__desc">איך חוזרים למה שהוסבר וסוכם גם כעבור שנים.</span></li>
-      <li class="outline__row" id="tools"><span class="outline__num num">05</span><span class="outline__name">כלי העבודה</span><span class="outline__desc">איך עורך הדין בודק ומקדם את התוצרים ממסך שליטה אחד.</span></li>
-      <li class="outline__row" id="office"><span class="outline__num num">06</span><span class="outline__name">ניהול המשרד</span><span class="outline__desc">איך שותף מתעדכן בתיק גם כשלא השתתף בשיחה, ומה הלקוח רואה.</span></li>
-      <li class="outline__row" id="time"><span class="outline__num num">07</span><span class="outline__name">זמן ועלות</span><span class="outline__desc">מה עשוי להתפנות לטיפול בלקוחות, לפיתוח המשרד ולמשפחה.</span></li>
-      <li class="outline__row" id="plans"><span class="outline__num num">08</span><span class="outline__name">מסלולים ומכשיר</span><span class="outline__desc">מה כלול בכל מנוי ומה רוכשים בנפרד.</span></li>
-      <li class="outline__row" id="faq"><span class="outline__num num">09</span><span class="outline__name">שאלות ותשובות</span><span class="outline__desc">מה כדאי לברר לפני ההתנסות.</span></li>
-      <li class="outline__row" id="demo"><span class="outline__num num">10</span><span class="outline__name">בקשת הדגמה</span><span class="outline__desc">מה נראה בהדגמה על תיק בדיוני ואיך מתאמים אותה.</span></li>
-    </ol>
+    <ul class="outline__list">
+      <li class="outline__row outline__row--plain"><span class="outline__name">מכשיר ההקלטה</span><span class="outline__desc">כרטיס דק שנצמד במגנט לגב הטלפון ומקליט את השיחה. נרכש בנפרד מהמנוי. <mark class="todo"><b>להשלמה</b> שם המכשיר, מפרט ומחיר</mark></span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">טיוטת מזכר</span><span class="outline__desc">אחרי כל שיחה מחכה טיוטה עם הנחיית הלקוח, התנאים והפעולות להמשך. אתה בודק, עורך ומאשר לתיק.</span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">מסך השליטה</span><span class="outline__desc">השיחות שממתינות לבדיקה, הטיוטות, המשימות והמועדים במקום אחד.</span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">ניהול המשרד</span><span class="outline__desc">תיק משותף לפי הרשאות, כך ששותף מתעדכן גם כשלא השתתף בשיחה.</span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">פורטל הלקוח</span><span class="outline__desc">מה שהלקוח רואה, כולל עדכון שאישרת לשיתוף. אישור לתיק ושיתוף עם הלקוח הם פעולות נפרדות.</span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">חיבורים וייצוא</span><span class="outline__desc">ייצוא של תוצרים למערכות המשרד, באישור שלך. <mark class="todo"><b>להשלמה</b> רשימת החיבורים הנתמכים</mark></span></li>
+      <li class="outline__row outline__row--plain"><span class="outline__name">מסלולי מנוי</span><span class="outline__desc">שלושה מסלולים. <mark class="todo"><b>להשלמה</b> שמות המסלולים, מחירים ומה כלול. לא יוצגו לפני אישור</mark></span></li>
+    </ul>
+    <div class="outline__cta"><a class="btn btn--hero" href="contact.html#demo">בקשת הדגמה</a><a class="link" href="about.html">מי עומד מאחורי המערכת</a></div>
   </div>
 </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="container site-footer__bar">
-    <span class="ltr" lang="en">SUIT MEMO · Be Your Best Lawyer</span>
-    <span>טיוטת עיצוב · דצמבר <span class="num">2026</span> · כל הטקסטים זמניים</span>
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="index.html" aria-label="SUIT MEMO, לדף הבית">
+          <img class="brand__mark" src="assets/brand/suit-mark.png" width="180" height="232" alt="">
+          <span class="brand__word">SUIT MEMO</span>
+        </a>
+        <p class="ltr" lang="en">Be Your Best Lawyer</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="קישורי תחתית">
+        <a href="about.html">אודות</a>
+        <a href="contact.html">צור קשר</a>
+        <a href="privacy.html">מדיניות פרטיות</a>
+        <a href="terms.html">תנאי שימוש, ביטול והחזרים</a>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <span>© <span class="num">2026</span> <mark class="todo"><b>להשלמה</b> שם הישות המשפטית ומספר ח.פ.</mark></span>
+      <span><mark class="todo"><b>להשלמה</b> כתובת, טלפון ודוא״ל</mark></span>
+    </div>
   </div>
 </footer>
 
