@@ -74,4 +74,17 @@
       select(tabs[(next + tabs.length) % tabs.length], true);
     });
   });
+  /* ---- מסמך משפטי: סימון הסעיף הנוכחי בתוכן העניינים ---- */
+  const tocLinks = $$('.legal__toc a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const byId = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const visible = new Set();
+    const spy = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+      const current = [...byId.keys()].find((id) => visible.has(id));
+      if (current) tocLinks.forEach((a) => a.toggleAttribute('aria-current', false));
+      if (current) byId.get(current).setAttribute('aria-current', 'true');
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 })();
