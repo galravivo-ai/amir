@@ -1,0 +1,35 @@
+/* SUIT MEMO · הצעת כיוון לפתיחה: עמוד נקי כמו מסמך, ודמות של פעם עם כלים של היום.
+   האיור על רקע לבן ומוטמע ב-multiply, כך שהוא יושב על כל רקע בהיר. */
+.review-bar a { color: var(--white); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 3px; }
+.review-bar a:hover { text-decoration-color: var(--white); }
+
+.heroc { position: relative; overflow: hidden; background: var(--ivory); border-bottom: 1px solid var(--line); }
+.heroc__inner { position: relative; z-index: 1; display: grid; align-content: center; min-height: clamp(600px, 82vh, 860px); padding-block: 64px 88px; pointer-events: none; }
+.heroc__text { max-width: 760px; pointer-events: auto; }
+.heroc__title { font-weight: 500; color: var(--ink-strong); }
+.heroc__title > span { display: block; }
+.heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
+.heroc__actions { margin-top: 36px; }
+
+.heroc__art { position: absolute; inset-inline-end: 0; bottom: 0; width: min(50vw, 860px); margin: 0; }
+.heroc__art picture, .heroc__art img { display: block; width: 100%; height: auto; }
+.heroc__art img { mix-blend-mode: multiply; }
+.heroc__art figcaption {
+  position: absolute; left: 95%; bottom: 28px; width: max-content; max-width: 280px;
+  font-family: var(--font-serif); font-style: normal; font-size: .9375rem; line-height: 1.35; color: var(--ink-2);
+  padding-top: 8px; border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 1200px) { .heroc__title { white-space: nowrap; } }
+@media (min-width: 1600px) { .heroc__inner { padding-inline-start: calc((100% + var(--gutter)) / 12); } }
+@media (max-width: 1100px) {
+  .heroc__inner { min-height: 0; align-content: start; padding-block: 56px 0; }
+  .heroc__art { position: relative; width: min(100%, 720px); margin-top: 24px; margin-inline-start: auto; }
+  .heroc__art figcaption { position: static; max-width: none; width: auto; border-top: 0; padding: 0 var(--margin) 20px; text-align: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .heroc__art img { opacity: 0; transform: translateY(18px); animation: heroc-in 900ms var(--ease-out) 240ms forwards; }
+  @keyframes heroc-in { to { opacity: 1; transform: none; } }
+}
+
+.heroc-stage { padding-block: clamp(56px, 6vw, 96px) clamp(40px, 5vw, 80px); }
+.heroc-stage .hero__figure { margin-top: 0; }
