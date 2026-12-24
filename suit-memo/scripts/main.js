@@ -1,9 +1,85 @@
 /* SUIT MEMO · התנהגות משותפת: כותרת, תפריט נייד, כניסת אלמנטים, לשוניות.
-   ללא ספריות וללא שינוי בהתנהגות הגלילה. */
+   גלילה חלקה עם Lenis (scripts/vendor). בלי הספרייה, במגע או עם prefers-reduced-motion הגלילה רגילה. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- גלילה חלקה ---- */
+  let lenis = null;
+  if (window.Lenis && !calm) {
+    lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    document.documentElement.classList.add('lenis');
+    const tick = (t) => { lenis.raf(t); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const el = id && document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      try { history.pushState(null, '', '#' + id); } catch { /* מסגרת בלי היסטוריה */ }
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      // יעד מספרי לפי המיקום בפועל: בזמן תנועה Lenis מקדים את הדף ומחטיא את היעד
+      lenis.scrollTo(id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - pad, { duration: 1.1 });
+      if (!el.matches('a, button, input, [tabindex]')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---- חלון "איך זה עובד" ---- */
+  const how = $('#how');
+  if (how && how.showModal) {
+    const slot = $('[data-how-slot]', how);
+    $$('[data-how-open]').forEach((b) => b.addEventListener('click', () => {
+      if (how.dataset.videoSrc && !$('video', slot)) {
+        const v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.src = how.dataset.videoSrc;
+        if (how.dataset.poster) v.poster = how.dataset.poster;
+        slot.replaceChildren(v);
+      }
+      how.showModal();
+      if (lenis) lenis.stop();
+      $('video', slot)?.play().catch(() => {});
+    }));
+    $('[data-how-close]', how).addEventListener('click', () => how.close());
+    how.addEventListener('click', (e) => { if (e.target === how) how.close(); });
+    how.addEventListener('close', () => { $('video', slot)?.pause(); if (lenis) lenis.start(); });
+  }
+
+  /* ---- מסך המערכת: זווית וגודל נגזרים ממיקום הגלילה ---- */
+  const sys = $('[data-sys]');
+  if (sys) {
+    const run = $('.sys__run', sys), pin = $('.sys__pin', sys), fig = $('.sys__figure', sys), count = $('[data-count]', sys);
+    const live = window.matchMedia('(min-width: 1101px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const head = header ? header.offsetHeight : 0;
+      const top = run.getBoundingClientRect().top - head;
+      const view = window.innerHeight - head;
+      const p = clamp(1 - top / (view * 0.95));
+      const e = 1 - Math.pow(1 - p, 2);
+      const fit = Math.min(1, (view - 32) / fig.offsetHeight);
+      const y = (pin.offsetHeight - fig.offsetHeight * fit) / 2 - fig.offsetTop;
+      fig.style.transform = `translateY(${y}px) rotateX(${(1 - e) * 32}deg) scale(${fit * (0.62 + 0.38 * e)})`;
+      const done = -top / (run.offsetHeight - view) > 0.42;
+      if (sys.classList.toggle('is-approved', done) !== (count.textContent === '2')) count.textContent = done ? '2' : '3';
+    };
+    const ask = () => { if (live.matches && !queued) { queued = true; requestAnimationFrame(paint); } };
+    const setup = () => {
+      sys.classList.toggle('is-live', live.matches);
+      if (live.matches) ask(); else { fig.style.transform = ''; sys.classList.remove('is-approved'); count.textContent = '3'; }
+    };
+    setup();
+    live.addEventListener('change', setup);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+  }
 
   /* ---- Header: קו תחתון מופיע אחרי תחילת גלילה ---- */
   const header = $('[data-header]');
@@ -97,7 +173,7 @@
     };
     const frame = () => {
       const p = target();
-      shown += (p - shown) * 0.14;
+      shown += (p - shown) * 0.3;
       if (Math.abs(p - shown) < 0.0004) shown = p;
       track.style.transform = `translate3d(${settle(shown) * 100}%, 0, 0)`;  // RTL: הסצנה הבאה נכנסת משמאל
       story.style.setProperty('--p', shown.toFixed(4));

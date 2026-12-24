@@ -85,60 +85,26 @@
       <p class="heroc__lede" data-reveal style="--i:1">עם <span class="ltr">SUIT MEMO</span> כל שיחה עם לקוח הופכת לטיוטת מזכר, לבדיקתך ולאישורך לתיק.</p>
       <div class="heroc__actions" data-reveal style="--i:2">
         <a class="btn btn--hero btn--pop" href="contact.html#demo">בקשת הדגמה</a>
+        <button class="btn btn--hero btn--ghost btn--play" type="button" data-how-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>איך זה עובד</button>
       </div>
     </div>
   </div>
   <figure class="heroc__art">
-    <picture>
+    <div class="heroc__fig"><picture>
         <source media="(max-width: 700px)" srcset="assets/art/counsel-820.webp">
         <img src="assets/art/counsel.webp" width="1600" height="1934" alt="איור בסגנון תחריט ישן: עורך דין בחליפה של פעם, עם כובע מצחייה וגרביים בצבע ענבר שעליהם סמל SUIT, יושב ליד שולחן עץ גדול ומציג טלפון שעל גבו מכשיר ההקלטה.">
-      </picture>
+      </picture><img class="heroc__blink" src="assets/art/counsel-blink.webp" width="348" height="128" alt=""></div>
     <figcaption><b>מכשיר ההקלטה</b> נצמד לגב הטלפון</figcaption>
   </figure>
 </section>
 
-<section class="story" aria-labelledby="story-title" data-story>
-  <h2 class="visually-hidden" id="story-title">איך זה עובד: שיחה, טיוטת מזכר, אישור לתיק</h2>
-  <div class="story__pin">
-    <div class="story__track">
-      <article class="scene">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">1</span>שיחה</h3>
-          <p>שיחה עם לקוח, בטלפון או בפגישה, מוקלטת ומתומללת.</p>
-        </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/call-820.webp">
-        <img src="assets/art/call.webp" width="1500" height="1328" loading="lazy" alt="איור בסגנון תחריט: עורכת דין בכובע מצחייה בצבע ענבר משוחחת בטלפון שעל גבו מכשיר ההקלטה. על השולחן עומד טלפון עתיק.">
-      </picture></div>
-      </article>
-      <article class="scene">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">2</span>טיוטת מזכר</h3>
-          <p>המערכת מכינה טיוטה: הנחיות הלקוח, התנאים והפעולות להמשך.</p>
-        </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/draft-820.webp">
-        <img src="assets/art/draft.webp" width="1500" height="1463" loading="lazy" alt="איור בסגנון תחריט: עורך הדין קורא טיוטה מודפסת ומחזיק עיפרון לתיקונים. על השולחן מחשב נייד וטלפון עם מכשיר ההקלטה.">
-      </picture></div>
-      </article>
-      <article class="scene scene--sign">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">3</span>אישור לתיק</h3>
-          <p>עורך הדין בודק, עורך ומאשר. שיתוף עם הלקוח הוא פעולה נפרדת.</p>
-        </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/sign-820.webp">
-        <img src="assets/art/sign.webp" width="1600" height="1200" loading="lazy" alt="איור בסגנון תחריט: יד חותמת על מסמך בנוצה בצבע ענבר, ולידו טלפון עם מכשיר ההקלטה.">
-      </picture></div>
-      </article>
-    </div>
-    <div class="story__bar" aria-hidden="true"><i></i></div>
+<section class="sys" id="system" aria-labelledby="sys-title" data-sys>
+  <div class="container sys__head">
+    <h2 class="h2 sys__title" id="sys-title" data-reveal>כך נראית המערכת.</h2>
   </div>
-</section>
-
-<section class="heroc-stage" aria-label="מסך השליטה">
-  <div class="container">
-    <figure class="hero__figure" data-reveal style="--i:4">
+  <div class="sys__run">
+    <div class="sys__pin">
+      <figure class="container sys__figure">
       <div class="stage hero__stage" data-media-slot="hero-film">
         <div class="hero__scene" aria-hidden="true">
 
@@ -163,7 +129,7 @@
                 <div class="cc__heading">מסך השליטה</div>
                 <div class="cc__tools"><span class="cc__today">יום ראשון · <span class="num">13.9.2026</span></span><span class="faux-btn">כל השיחות</span></div>
               </div>
-              <div class="cc__notice"><span class="cc__n num">3</span> שיחות ממתינות לבדיקתך ולאישורך לתיק</div>
+              <div class="cc__notice"><span class="cc__n num" data-count>3</span> שיחות ממתינות לבדיקתך ולאישורך לתיק</div>
 
               <div class="cc__row cc__row--open">
                 <div class="cc__main">
@@ -171,12 +137,12 @@
                   <div class="cc__title">יתרת התמורה וטענת הקיזוז</div>
                   <p class="cc__text">יונתן ביקש לשמור בשלב זה על ערוץ מסחרי. הוסכם שהמשרד יבדוק את המסמכים לפני הכנת פנייה לצד השני.</p>
                   <div class="cc__actions">
-                    <span class="faux-btn faux-btn--primary"><svg><use href="#i-check"/></svg>אישור לתיק</span>
+                    <span class="faux-btn faux-btn--primary sys__approve"><svg><use href="#i-check"/></svg>אישור לתיק</span>
                     <span class="faux-btn"><svg><use href="#i-pencil"/></svg>עריכה</span>
                     <span class="faux-btn"><svg><use href="#i-open"/></svg>פתיחת השיחה</span>
                   </div>
                 </div>
-                <div class="cc__meta"><b class="num">09:44</b><span><span class="num">76</span> דקות · <span class="num">3</span> דוברים</span><span class="chip chip--pending">טיוטה</span></div>
+                <div class="cc__meta"><b class="num">09:44</b><span><span class="num">76</span> דקות · <span class="num">3</span> דוברים</span><span class="sys__state"><span class="chip chip--pending">טיוטה</span><span class="chip sys__done">אושר לתיק</span></span></div>
               </div>
 
               <div class="cc__row">
@@ -204,7 +170,12 @@
         <span>הדמיית ממשק · נתוני דוגמה</span>
         <span class="ltr" lang="en">Be Your Best Lawyer</span>
       </figcaption>
-    </figure>
+      </figure>
+    </div>
+  </div>
+  <div class="container sys__actions" data-reveal>
+    <a class="btn btn--hero btn--pop" href="contact.html#demo">בקשת הדגמה</a>
+    <button class="btn btn--hero btn--ghost btn--play" type="button" data-how-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>איך זה עובד</button>
   </div>
 </section>
 
@@ -317,6 +288,45 @@
 </section>
 
 <!-- ============ מה כלול: השירותים והיכולות, בדף הבית ============ -->
+<section class="story" aria-labelledby="story-title" data-story>
+  <h2 class="visually-hidden" id="story-title">איך זה עובד: שיחה, טיוטת מזכר, אישור לתיק</h2>
+  <div class="story__pin">
+    <div class="story__track">
+      <article class="scene">
+        <div class="scene__text">
+          <h3 class="scene__title"><span class="scene__num num">1</span>שיחה</h3>
+          <p>שיחה עם לקוח, בטלפון או בפגישה, מוקלטת ומתומללת.</p>
+        </div>
+        <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/call-820.webp">
+        <img src="assets/art/call.webp" width="1500" height="1328" loading="lazy" alt="איור בסגנון תחריט: עורכת דין בכובע מצחייה בצבע ענבר משוחחת בטלפון שעל גבו מכשיר ההקלטה. על השולחן עומד טלפון עתיק.">
+      </picture></div>
+      </article>
+      <article class="scene">
+        <div class="scene__text">
+          <h3 class="scene__title"><span class="scene__num num">2</span>טיוטת מזכר</h3>
+          <p>המערכת מכינה טיוטה: הנחיות הלקוח, התנאים והפעולות להמשך.</p>
+        </div>
+        <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/draft-820.webp">
+        <img src="assets/art/draft.webp" width="1500" height="1463" loading="lazy" alt="איור בסגנון תחריט: עורך הדין קורא טיוטה מודפסת ומחזיק עיפרון לתיקונים. על השולחן מחשב נייד וטלפון עם מכשיר ההקלטה.">
+      </picture></div>
+      </article>
+      <article class="scene scene--sign">
+        <div class="scene__text">
+          <h3 class="scene__title"><span class="scene__num num">3</span>אישור לתיק</h3>
+          <p>עורך הדין בודק, עורך ומאשר. שיתוף עם הלקוח הוא פעולה נפרדת.</p>
+        </div>
+        <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/sign-820.webp">
+        <img src="assets/art/sign.webp" width="1600" height="1200" loading="lazy" alt="איור בסגנון תחריט: יד חותמת על מסמך בנוצה בצבע ענבר, ולידו טלפון עם מכשיר ההקלטה.">
+      </picture></div>
+      </article>
+    </div>
+    <div class="story__bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
 <section class="section section--ivory features" id="features" aria-labelledby="features-title">
   <div class="container grid">
     <div class="features__side">
@@ -390,6 +400,23 @@
   </div>
 </footer>
 
+<!-- סרטון "איך זה עובד": כשיהיה קובץ, רושמים את הנתיב שלו ב-data-video-src (ואפשר גם data-poster) והנגן מופיע מעצמו -->
+<dialog class="how" id="how" aria-labelledby="how-title" data-video-src="" data-poster="">
+  <div class="how__head">
+    <h2 class="how__title" id="how-title">איך זה עובד</h2>
+    <button class="how__close" type="button" data-how-close aria-label="סגירה"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="how__slot" data-how-slot>
+    <img src="assets/art/sign-820.webp" width="820" height="615" alt="" loading="lazy">
+    <div class="how__soon">
+      <p class="how__soon-title">הסרטון בהכנה</p>
+      <p>כאן יוצג סרטון קצר: משיחה עם לקוח ועד מזכר שאושר לתיק.</p>
+      <a class="btn btn--hero btn--pop" href="contact.html#demo">בינתיים, בקשת הדגמה</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="scripts/vendor/lenis.min.js" defer></script>
 <script src="scripts/main.js" defer></script>
 </body>
 </html>

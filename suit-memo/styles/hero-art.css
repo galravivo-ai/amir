@@ -10,9 +10,12 @@
 .heroc__title { font-weight: 500; color: var(--ink-strong); }
 .heroc__title > span { display: block; }
 .heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
-.heroc__actions { margin-top: 36px; }
+.heroc__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .heroc__art { position: relative; margin: 0; pointer-events: none; }
-.heroc__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.heroc__fig { position: relative; mix-blend-mode: multiply; }
+.heroc__fig picture img { display: block; width: 100%; height: auto; }
+/* מצמוץ: עיניים עצומות מאותו איור, מונחות רק בתוך עדשות המשקפיים */
+.heroc__blink { position: absolute; left: 42.250%; top: 9.617%; width: 10.875%; height: auto; opacity: 0; }
 .heroc__art figcaption { font-size: clamp(.8125rem, .95vw, 1rem); line-height: 1.35; color: var(--ink-2); }
 .heroc__art figcaption b { display: block; font-weight: 500; color: var(--ink-strong); }
 @media (min-width: 1101px) {
@@ -86,9 +89,54 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .heroc__art img, .js .page-head__art img { animation: art-in 900ms var(--ease-out) 160ms backwards; }
+  .js .heroc__fig, .js .page-head__art img { animation: art-in 900ms var(--ease-out) 160ms backwards; }
+  .heroc__blink { animation: blink 6.4s linear 1.6s infinite; }
+  @keyframes blink { 0%, 11.4%, 14.6%, 61.4%, 64.2%, 66.4%, 69.4%, 100% { opacity: 0; } 12.2%, 13.8%, 62%, 63.6%, 67.2%, 68.6% { opacity: 1; } }
   @keyframes art-in { from { opacity: 0; transform: translateY(24px); } }
 }
 
-.heroc-stage { padding-block: clamp(56px, 6vw, 96px) clamp(40px, 5vw, 80px); }
-.heroc-stage .hero__figure { margin-top: 0; }
+/* ---------- מסך המערכת: עולה מתוך הפתיחה, מתיישר וגדל, ואז השיחה הראשונה מאושרת מול העיניים ---------- */
+.sys { background: var(--ivory); padding-bottom: clamp(56px, 7vw, 112px); }
+.sys__head { padding-block: clamp(24px, 4vw, 64px) clamp(28px, 3vw, 48px); text-align: center; }
+.sys__title { color: var(--ink-strong); }
+.sys__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.sys__state { display: grid; justify-items: start; margin-top: 6px; }
+.sys__state .chip { grid-area: 1 / 1; margin-top: 0; transition: opacity var(--dur-2) var(--ease-out); }
+.sys__done { opacity: 0; background: var(--pop); border-color: var(--pop); color: var(--ink-strong); }
+.sys__approve { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
+.is-approved .sys__approve { background: var(--pop); border-color: var(--pop); color: var(--ink-strong); transform: scale(1.06); }
+.is-approved .sys__done { opacity: 1; }
+.is-approved .sys__state .chip--pending { opacity: 0; }
+.sys.is-live .sys__run { height: calc(100vh - var(--header-h) + 90vh); }
+.sys.is-live .sys__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); display: grid; place-items: center; overflow: clip; overflow-clip-margin: 0; perspective: 1600px; }
+.sys.is-live .sys__figure { width: 100%; transform-origin: 50% 0; will-change: transform; }
+
+/* ---------- כפתור וחלון הסרטון ---------- */
+.btn--play svg { width: 20px; height: 20px; margin-inline-start: -4px; }
+.how { width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: var(--radius-l, 12px); background: var(--white); color: var(--ink); overflow: auto; }
+.how::backdrop { background: rgba(15, 14, 13, .62); }
+.how__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.how__title { font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h3); }
+.how__close { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -10px; border-radius: var(--radius-s); }
+.how__close svg { width: 22px; height: 22px; }
+.how__close:hover { background: var(--ivory); }
+.how__slot { position: relative; background: var(--ivory); }
+.how__slot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.how__slot > img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.how__soon { padding: 24px; }
+.how__soon-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.1; color: var(--ink-strong); }
+.how__soon p + p { margin-top: 12px; color: var(--ink-2); line-height: 1.5; }
+.how__soon .btn { margin-top: 24px; }
+@media (min-width: 720px) {
+  .how__slot { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .how__slot:has(video) { display: block; }
+  .how__slot > img { height: 100%; object-fit: cover; object-position: 30% 100%; min-height: 420px; }
+  .how__soon { padding: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .how[open] { animation: how-in 420ms var(--ease-out); }
+  @keyframes how-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+}
+
+/* גלילה חלקה (Lenis) */
+html.lenis { scroll-behavior: auto; }
