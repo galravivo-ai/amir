@@ -8,22 +8,28 @@
 .heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
 .heroc__actions { margin-top: 36px; }
 
-.heroc__art { position: absolute; inset: 28px 0 0; margin: 0; pointer-events: none; }
-.heroc__art img {
-  position: absolute; left: clamp(16px, 3vw, 72px); bottom: 0; width: 48%; height: 100%;
-  object-fit: contain; object-position: left bottom; mix-blend-mode: multiply;
+/* רוחב האיור מוגבל גם לפי גובה הפתיחה, כך שהכובע אף פעם לא נחתך. 1.254 הוא יחס התמונה. */
+.heroc__art {
+  position: absolute; left: clamp(16px, 3vw, 72px); bottom: 0; margin: 0; pointer-events: none;
+  width: min(48%, calc((clamp(560px, 100svh - 110px, 920px) - 28px) * 1.254));
 }
+.heroc__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+/* כיתוב עם קו דק שמצביע על המכשיר */
 .heroc__art figcaption {
-  position: absolute; right: max(var(--margin), calc((100vw - var(--container)) / 2 + var(--margin))); bottom: 28px;
-  font-family: var(--font-serif); font-size: .9375rem; line-height: 1.35; color: var(--ink-2);
+  position: absolute; left: 84%; top: 27.5%; width: 17%; direction: rtl; text-align: right;
+  font-size: clamp(.8125rem, .95vw, 1rem); line-height: 1.35; color: var(--ink-2);
 }
+.heroc__art figcaption b { display: block; font-weight: 500; color: var(--ink-strong); }
+.heroc__art figcaption::before { content: ""; position: absolute; top: -10px; left: -41%; right: 0; height: 1px; background: var(--brass); }
 @media (min-width: 1200px) { .heroc__title { white-space: nowrap; } }
-@media (min-width: 1101px) and (max-width: 1400px) { .heroc__art img { width: 44%; } }
+@media (min-width: 1101px) and (max-width: 1400px) { .heroc__art { width: min(44%, calc((clamp(560px, 100svh - 110px, 920px) - 28px) * 1.254)); } }
 @media (max-width: 1100px) {
   .heroc__inner { min-height: 0; align-content: start; padding-block: 56px 0; }
-  .heroc__art { position: static; padding: 40px 0 20px; }
-  .heroc__art img { position: static; display: block; width: 100%; max-width: none; height: auto; border-bottom: 1px solid var(--line-strong); }
-  .heroc__art figcaption { position: static; padding: 14px var(--margin) 0; }
+  .heroc__art { position: static; width: 100%; padding: 40px 0 20px; }
+  .heroc__art img { border-bottom: 1px solid var(--line-strong); }
+  .heroc__art figcaption { position: static; width: auto; padding: 14px var(--margin) 0; font-size: 1rem; }
+  .heroc__art figcaption b { display: inline; }
+  .heroc__art figcaption::before { content: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .heroc__art img { opacity: 0; transform: translateY(18px); animation: heroc-in 900ms var(--ease-out) 240ms forwards; }
