@@ -1,39 +1,93 @@
-/* SUIT MEMO · פתיחת דף הבית: עמוד נקי כמו מסמך, ודמות של פעם עם כלים של היום.
-   האיור על רקע לבן ומוטמע ב-multiply. גודלו נגזר מגובה הפתיחה ומרוחבה, ולכן הוא לא נחתך. */
-.heroc { position: relative; background: var(--ivory); border-bottom: 1px solid var(--line); }
-.heroc__inner { position: relative; z-index: 1; display: grid; align-content: center; min-height: clamp(560px, calc(100svh - 110px), 920px); padding-block: 48px 96px; pointer-events: none; }
+/* SUIT MEMO · שפת האיורים: תחריט בשחור לבן, ופריט אחד של היום בצבע --pop.
+   האיורים על רקע לבן ומוטמעים ב-multiply, כך שהם יושבים על כל רקע בהיר. */
+.btn--pop { --btn-bg: var(--pop); --btn-fg: var(--ink-strong); --btn-bd: var(--pop); }
+.btn--pop:hover { --btn-bg: #FFB733; --btn-bd: #FFB733; }
+
+/* ---------- פתיחה: הדמות גבוהה מהמסך. הטקסט נשאר במקום בזמן שהגלילה מגלה את הגרביים ---------- */
+.heroc { --art-w: 48%; position: relative; background: var(--ivory); }
+.heroc__inner { position: sticky; top: var(--header-h); z-index: 1; display: grid; align-content: center; min-height: clamp(520px, calc(100svh - 110px), 920px); padding-block: 40px 72px; pointer-events: none; }
 .heroc__text { max-width: 760px; pointer-events: auto; }
 .heroc__title { font-weight: 500; color: var(--ink-strong); }
 .heroc__title > span { display: block; }
 .heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
 .heroc__actions { margin-top: 36px; }
-
-/* רוחב האיור מוגבל גם לפי גובה הפתיחה, כך שהכובע אף פעם לא נחתך. 1.254 הוא יחס התמונה. */
-.heroc__art {
-  position: absolute; left: clamp(16px, 3vw, 72px); bottom: 0; margin: 0; pointer-events: none;
-  width: min(48%, calc((clamp(560px, 100svh - 110px, 920px) - 28px) * 1.254));
-}
+.heroc__art { position: relative; margin: 0; pointer-events: none; }
 .heroc__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-/* כיתוב עם קו דק שמצביע על המכשיר */
-.heroc__art figcaption {
-  position: absolute; left: 84%; top: 27.5%; width: 17%; direction: rtl; text-align: right;
-  font-size: clamp(.8125rem, .95vw, 1rem); line-height: 1.35; color: var(--ink-2);
-}
+.heroc__art figcaption { font-size: clamp(.8125rem, .95vw, 1rem); line-height: 1.35; color: var(--ink-2); }
 .heroc__art figcaption b { display: block; font-weight: 500; color: var(--ink-strong); }
-.heroc__art figcaption::before { content: ""; position: absolute; top: -10px; left: -41%; right: 0; height: 1px; background: var(--brass); }
-@media (min-width: 1200px) { .heroc__title { white-space: nowrap; } }
-@media (min-width: 1101px) and (max-width: 1400px) { .heroc__art { width: min(44%, calc((clamp(560px, 100svh - 110px, 920px) - 28px) * 1.254)); } }
-@media (max-width: 1100px) {
-  .heroc__inner { min-height: 0; align-content: start; padding-block: 56px 0; }
-  .heroc__art { position: static; width: 100%; padding: 40px 0 20px; }
-  .heroc__art img { border-bottom: 1px solid var(--line-strong); }
-  .heroc__art figcaption { position: static; width: auto; padding: 14px var(--margin) 0; font-size: 1rem; }
-  .heroc__art figcaption b { display: inline; }
-  .heroc__art figcaption::before { content: none; }
+@media (min-width: 1101px) {
+  .heroc { display: grid; }
+  .heroc > * { grid-area: 1 / 1; }
+  .heroc__inner { align-self: start; width: 100%; }
+  .heroc__art { justify-self: end; align-self: start; width: var(--art-w); margin: 24px 0 64px; margin-inline-end: clamp(16px, 3vw, 72px); }
+  .heroc__art figcaption { position: absolute; left: 77%; top: 17%; width: 22%; text-align: right; }
+  .heroc__art figcaption::before { content: ""; position: absolute; top: -10px; left: -25%; right: 0; height: 1px; background: var(--ink); }
 }
+@media (min-width: 1200px) { .heroc__title { white-space: nowrap; } }
+@media (min-width: 1101px) and (max-width: 1400px) { .heroc { --art-w: 44%; } }
+@media (max-width: 1100px) {
+  .heroc__inner { position: relative; top: 0; min-height: 0; align-content: start; padding-block: 56px 0; }
+  .heroc__art { width: min(100%, 640px); margin-inline: auto; padding: 36px 16px 32px; }
+  .heroc__art figcaption { padding-top: 16px; font-size: 1rem; }
+  .heroc__art figcaption b { display: inline; }
+}
+
+/* ---------- סיפור בשלוש סצנות. ברירת המחדל מוערמת; עם JS במסך רחב הסצנות נעות הצידה בגלילה רגילה ---------- */
+.story { background: var(--white); border-block: 1px solid var(--line); }
+.story__pin { position: relative; }
+.story__bar { display: none; }
+.scene { display: grid; gap: 28px; padding: 56px var(--margin) 0; border-bottom: 1px solid var(--line); }
+.scene:last-child { border-bottom: 0; }
+.scene__title { display: flex; align-items: baseline; gap: .3em; font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem); line-height: 1.04; letter-spacing: -.0125em; color: var(--ink-strong); }
+.scene__num { font-size: .3em; font-weight: 500; line-height: 1; padding: .5em .72em; border-radius: 999px; background: var(--pop); color: var(--ink-strong); letter-spacing: 0; align-self: center; }
+.scene__text p { margin-top: 20px; font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-2); max-width: 24em; text-wrap: pretty; }
+.scene__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.scene--sign .scene__art { margin-inline: calc(var(--margin) * -1); }
+
+.story.is-pinned { height: 340vh; }
+.is-pinned .story__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; }
+.is-pinned .story__track { display: flex; height: 100%; will-change: transform; }
+.is-pinned .scene { position: relative; flex: 0 0 100%; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 0; height: 100%; padding: 0; border: 0; overflow: hidden; }
+.is-pinned .scene__text { padding-inline: max(var(--margin), 7vw) 24px; }
+.is-pinned .scene__art { height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 32px 4vw 0; min-height: 0; }
+.is-pinned .scene__art picture { display: contents; }
+.is-pinned .scene__art img { width: auto; max-width: 100%; height: auto; max-height: 100%; }
+.is-pinned .scene--sign .scene__art { margin: 0; padding: 0; }
+.is-pinned .scene--sign .scene__art img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 40% 100%; }
+.is-pinned .story__bar { display: block; position: absolute; inset-inline: 0; bottom: 0; height: 4px; }
+.story__bar i { display: block; height: 100%; background: var(--pop); transform-origin: right; transform: scaleX(var(--p, 0)); }
+
+/* ---------- ראש עמוד עם איור ---------- */
+.page-head--art { padding-block: 0; background: var(--ivory); border-bottom: 1px solid var(--line); }
+.page-head--art .grid { align-items: end; }
+.page-head--art .page-head__title { grid-column: 1 / span 6; grid-row: 1; align-self: end; padding-top: clamp(56px, 7vw, 112px); }
+.page-head--art .page-head__aside { grid-column: 1 / span 5; grid-row: 2; align-self: start; padding-bottom: clamp(56px, 7vw, 112px); }
+.page-head__art { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: end; padding-top: 32px; }
+.page-head__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.page-head--art + .statement { padding-top: clamp(56px, 7vw, 112px); }
+.page-head--art + .page-body--ivory { border-top: 0; background: var(--white); }
+@media (max-width: 900px) {
+  .page-head--art .page-head__title, .page-head--art .page-head__aside, .page-head__art { grid-column: 1 / -1; grid-row: auto; }
+  .page-head--art .page-head__aside { padding-bottom: 0; }
+}
+
+/* ---------- סיום: כרטיס בהיר עם דמות ---------- */
+.band__stage--art { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: 1fr auto; gap: 0 clamp(24px, 4vw, 80px); padding: 0; background: var(--ivory); border: 1px solid var(--line); color: var(--ink); }
+.band__stage--art .band__title { align-self: end; padding: clamp(40px, 5vw, 88px) clamp(24px, 5vw, 88px) 0; padding-inline-end: 0; font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem); color: var(--ink-strong); }
+.band__stage--art .band__side { grid-column: 1; padding: 24px clamp(24px, 5vw, 88px) clamp(40px, 5vw, 88px); padding-inline-end: 0; }
+.band__stage--art .band__side p { color: var(--ink-2); }
+.band__art { grid-column: 2; grid-row: 1 / span 2; align-self: end; padding-top: 32px; padding-inline-end: clamp(0px, 2vw, 40px); }
+.band__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.band__stage--art ::selection { background: var(--pop); color: var(--ink-strong); }
+@media (max-width: 860px) {
+  .band__stage--art { grid-template-columns: 1fr; }
+  .band__stage--art .band__title, .band__stage--art .band__side { padding-inline: 24px; }
+  .band__art { grid-column: 1; grid-row: auto; padding: 0 8px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .js .heroc__art img { opacity: 0; transform: translateY(18px); animation: heroc-in 900ms var(--ease-out) 240ms forwards; }
-  @keyframes heroc-in { to { opacity: 1; transform: none; } }
+  .js .heroc__art img, .js .page-head__art img { animation: art-in 900ms var(--ease-out) 160ms backwards; }
+  @keyframes art-in { from { opacity: 0; transform: translateY(24px); } }
 }
 
 .heroc-stage { padding-block: clamp(56px, 6vw, 96px) clamp(40px, 5vw, 80px); }

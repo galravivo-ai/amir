@@ -43,4 +43,4 @@
 פרט חסר מסומן ב־`<mark class="todo"><b>להשלמה</b> …</mark>`. הרשימה המלאה של מה שחסר נמצאת ב־`REVIEW.md`.
 לפני פרסום יש להסיר את הפס `.review-bar`, את כל סימוני ה־`todo` ואת `noindex`.
 
-הפתיחה המאוירת של דף הבית: `styles/hero-art.css` ו־`assets/art/`. הפתיחה הקודמת נשמרה ב־`home-previous.html`.
+האיורים, הצבע הנועז (`--pop`) והסיפור שנע הצידה: `styles/hero-art.css`, `assets/art/` ו־`scripts/main.js`. הפתיחה הקודמת נשמרה ב־`home-previous.html`.

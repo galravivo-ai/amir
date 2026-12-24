@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/pages.css">
+<link rel="stylesheet" href="styles/hero-art.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -69,13 +70,17 @@
 </header>
 
 <main id="main">
-<section class="page-head">
+<section class="page-head page-head--art">
   <div class="container grid">
     <h1 class="page-head__title" data-reveal>אודות</h1>
     <div class="page-head__aside" data-reveal style="--i:1">
       <p class="page-head__lede">כלי עבודה לעורכי דין, שפותח על ידי עורכי דין עבור עורכי דין.</p>
       <p class="page-head__status"><span class="chip chip--pending">טיוטה</span><span>פרטי החברה והנוסח ממתינים להשלמה</span></p>
     </div>
+    <div class="page-head__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/build-820.webp">
+        <img src="assets/art/build.webp" width="1500" height="1291" alt="איור בסגנון תחריט: שני עורכי דין רכונים מעל שרטוט של מכשיר ההקלטה, והמכשיר עומד ביניהם.">
+      </picture></div>
   </div>
 </section>
 <section class="statement">
@@ -131,12 +136,16 @@
 
 <section class="band" aria-labelledby="band-title">
   <div class="container">
-    <div class="band__stage">
+    <div class="band__stage band__stage--art">
       <h2 class="band__title" id="band-title" data-reveal>רוצה לראות את זה על תיק לדוגמה?</h2>
       <div class="band__side" data-reveal style="--i:1">
         <p>בהדגמה קצרה עוברים על שיחה אחת, מההקלטה ועד טיוטת המזכר שמחכה לאישור שלך.</p>
-        <a class="btn btn--light" href="contact.html#demo">בקשת הדגמה</a>
+        <a class="btn btn--hero btn--pop" href="contact.html#demo">בקשת הדגמה</a>
       </div>
+      <div class="band__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/call-820.webp">
+        <img src="assets/art/call.webp" width="1500" height="1328" loading="lazy" alt="">
+      </picture></div>
     </div>
   </div>
 </section>

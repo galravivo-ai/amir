@@ -74,6 +74,46 @@
       select(tabs[(next + tabs.length) % tabs.length], true);
     });
   });
+  /* ---- סיפור: סצנות שנעות הצידה. הגלילה נשארת רגילה (sticky); רק מיקום הרצועה נגזר ממנה ---- */
+  const story = $('[data-story]');
+  if (story) {
+    const track = $('.story__track', story);
+    const scenes = $$('.scene', story);
+    const wide = window.matchMedia('(min-width: 1101px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    const last = scenes.length - 1;
+    let shown = 0, raf = 0;
+    const target = () => {
+      const top = parseFloat(getComputedStyle($('.story__pin', story)).top) || 0;
+      const run = story.offsetHeight - (window.innerHeight - top);
+      return Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / run));
+    };
+    // כל סצנה עומדת רגע במקום, ואז המעבר לבאה
+    const settle = (p) => {
+      const x = p * (last + 0.7) - 0.35;
+      if (x <= 0) return 0;
+      if (x >= last) return last;
+      const i = Math.floor(x), t = Math.min(1, Math.max(0, (x - i - 0.2) / 0.6));
+      return i + t * t * (3 - 2 * t);
+    };
+    const frame = () => {
+      const p = target();
+      shown += (p - shown) * 0.14;
+      if (Math.abs(p - shown) < 0.0004) shown = p;
+      track.style.transform = `translate3d(${settle(shown) * 100}%, 0, 0)`;  // RTL: הסצנה הבאה נכנסת משמאל
+      story.style.setProperty('--p', shown.toFixed(4));
+      raf = shown === p ? 0 : requestAnimationFrame(frame);
+    };
+    const kick = () => { if (wide.matches && !raf) raf = requestAnimationFrame(frame); };
+    const setup = () => {
+      story.classList.toggle('is-pinned', wide.matches);
+      if (wide.matches) { shown = target(); kick(); } else { cancelAnimationFrame(raf); raf = 0; track.style.transform = ''; }
+    };
+    setup();
+    wide.addEventListener('change', setup);
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+  }
+
   /* ---- מסמך משפטי: סימון הסעיף הנוכחי בתוכן העניינים ---- */
   const tocLinks = $$('.legal__toc a');
   if (tocLinks.length && 'IntersectionObserver' in window) {
