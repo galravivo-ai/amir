@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
-<title>SUIT MEMO · משיחה עם לקוח לטיוטת מזכר</title>
-<meta name="claude:search" content="דף הבית של SUIT MEMO בגרסת בדיקה לאימות ולאישור: אתר בעברית לכלי עבודה לעורכי דין. מציג את הפתיחה, דוגמה לטיוטת מזכר עם לשוניות, ורשימה של חלקי השירות, עם קישורים לאודות, צור קשר, מדיניות פרטיות ותנאי שימוש. עיצוב לבן ושנהב עם נגיעות פליז.">
+<title>SUIT MEMO · גרסת בדיקה לאישור</title>
+<meta name="claude:search" content="דף הבית של SUIT MEMO בגרסת בדיקה: פתיחה נקייה על רקע שנהב עם איור תחריט של עורך דין מהמאה ה־19 עם אוזנייה אלחוטית וכרטיס הקלטה, ומתחתיה מסך השליטה, דוגמת טיוטת מזכר ורשימת חלקי השירות.">
 <meta name="description" content="SUIT MEMO: כלי עבודה לעורכי דין שהופך שיחה עם לקוח לטיוטת מזכר לבדיקה ולאישור. גרסת בדיקה.">
 <link rel="icon" href="assets/brand/suit-mark.png">
 <link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/art/barrister.webp" as="image" media="(min-width: 701px)">
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/sections.css">
 <link rel="stylesheet" href="styles/pages.css">
+<link rel="stylesheet" href="styles/hero-art.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -46,7 +48,7 @@
 
 <a class="skip-link" href="#memo">דילוג לתוכן</a>
 
-<div class="review-bar" role="note">גרסת בדיקה לאימות ולאישור · לא לפרסום · פרטים שמסומנים <mark class="todo"><b>להשלמה</b></mark> עדיין חסרים · <a href="concept.html">כיוון חדש לפתיחה</a></div>
+<div class="review-bar" role="note">גרסת בדיקה לאימות ולאישור · לא לפרסום · פרטים שמסומנים <mark class="todo"><b>להשלמה</b></mark> עדיין חסרים</div>
 
 <header class="site-header" data-header>
   <div class="container site-header__bar">
@@ -73,23 +75,30 @@
 <main>
 
 <!-- ============ 01 · פתיחה ============ -->
-<section class="hero" id="top" aria-labelledby="hero-title" data-section="01">
-  <div class="container">
-    <div class="grid hero__head">
-      <h1 class="display hero__title" id="hero-title" data-reveal>
+<section class="heroc" id="top" aria-labelledby="hero-title" data-section="01">
+  <div class="container heroc__inner">
+    <div class="heroc__text">
+      <h1 class="display heroc__title" id="hero-title" data-reveal>
         <span>עורכי דין בנו אותה,</span>
         <span>כדי שתעבוד במיטבך.</span>
       </h1>
-      <div class="hero__aside">
-        <p class="hero__lede" data-reveal style="--i:1">עם <span class="ltr">SUIT MEMO</span> כל שיחה עם לקוח הופכת לטיוטת מזכר, לבדיקתך ולאישורך לתיק.</p>
-        <div class="hero__actions" data-reveal style="--i:2">
-          <a class="btn btn--hero" href="contact.html#demo">בקשת הדגמה</a>
-        </div>
+      <p class="heroc__lede" data-reveal style="--i:1">עם <span class="ltr">SUIT MEMO</span> כל שיחה עם לקוח הופכת לטיוטת מזכר, לבדיקתך ולאישורך לתיק.</p>
+      <div class="heroc__actions" data-reveal style="--i:2">
+        <a class="btn btn--hero" href="contact.html#demo">בקשת הדגמה</a>
       </div>
     </div>
+  </div>
+  <figure class="heroc__art">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/art/barrister-820.webp">
+      <img src="assets/art/barrister.webp" width="1312" height="1216" alt="איור בסגנון תחריט ישן: עורך דין מהמאה ה־19 בחליפה ובאפודה בצבע פליז, יושב ליד שולחן כתיבה ומדבר. באוזנו אוזנייה אלחוטית, ועל השולחן טלפון שעליו כרטיס הקלטה. הנוצה והדיו עומדים בצד.">
+    </picture>
+    <figcaption>הנוצה נשארת בדיו. השיחה נרשמת לבד.</figcaption>
+  </figure>
+</section>
 
-    <!-- במת המדיה. היום: המחשת ממשק בנויה בקוד.
-         בעתיד: להוסיף כאן <video class="stage__media" muted loop playsinline poster="…"> והוא יכסה את ההמחשה. -->
+<section class="heroc-stage" aria-label="מסך השליטה">
+  <div class="container">
     <figure class="hero__figure" data-reveal style="--i:4">
       <div class="stage hero__stage" data-media-slot="hero-film">
         <div class="hero__scene" aria-hidden="true">

@@ -1,4 +1,4 @@
-/* SUIT MEMO · הצעת כיוון לפתיחה: עמוד נקי כמו מסמך, ודמות של פעם עם כלים של היום.
+/* SUIT MEMO · פתיחת דף הבית: עמוד נקי כמו מסמך, ודמות של פעם עם כלים של היום.
    האיור על רקע לבן ומוטמע ב-multiply, כך שהוא יושב על כל רקע בהיר. */
 .review-bar a { color: var(--white); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 3px; }
 .review-bar a:hover { text-decoration-color: var(--white); }
