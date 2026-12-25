@@ -66,7 +66,14 @@
       fig.style.transform = e < 1 ? `rotateX(${(1 - e) * 26}deg) scale(${0.84 + 0.16 * e})` : '';
       return top < view * 0.12;
     };
-    const mark = (done) => { if (sys.classList.toggle('is-approved', done) !== (count.textContent === '2')) count.textContent = done ? '2' : '3'; };
+    // המונה מתחלף רק כשהחותמת נוחתת
+    let tick;
+    const mark = (done) => {
+      if (sys.classList.contains('is-approved') === done) return;
+      sys.classList.toggle('is-approved', done);
+      clearTimeout(tick);
+      tick = setTimeout(() => { count.textContent = done ? '2' : '3'; }, done ? 1740 : 0);
+    };
     const paint = () => {
       queued = false;
       if (!live.matches) { mark(small()); return; }

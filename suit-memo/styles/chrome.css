@@ -1,5 +1,5 @@
 /* SUIT MEMO · ראש ותחתית האתר, משותפים לכל העמודים */
-@media (min-width: 961px) { :root { --header-h: 84px; } }
+@media (min-width: 961px) { :root { --header-h: 92px; } }
 
 /* ---------- ראש ---------- */
 .site-header { background: var(--white); backdrop-filter: none; border-bottom: 0; }
@@ -18,8 +18,8 @@ body:has(.heroc, .page-head--art) .site-header:not(.is-scrolled):not(.is-open) {
 @media (min-width: 961px) {
   .site-header__bar { max-width: var(--container); gap: clamp(32px, 4.5vw, 88px); }
   .site-nav { position: static; transform: none; gap: 6px; }
-  .site-nav a:not(.site-nav__cta) { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; font-size: 1.0625rem; font-weight: 500; transition: background-color var(--dur-2) var(--ease-out); }
-  .site-nav a::after { inset-inline: 16px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--pop); }
+  .site-nav a:not(.site-nav__cta) { display: flex; align-items: center; height: 56px; padding: 0 clamp(12px, 1.4vw, 24px); border-radius: 8px; font-size: clamp(1.1875rem, .7rem + .9vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; color: var(--ink-strong); transition: background-color var(--dur-2) var(--ease-out); }
+  .site-nav a::after { inset-inline: clamp(12px, 1.4vw, 24px); bottom: 6px; height: 4px; border-radius: 2px; background: var(--pop); }
   .site-nav a:hover { background: rgba(32, 36, 41, .06); }
   .site-nav a:hover::after { transform: scaleX(0); }
   .site-nav a[aria-current]::after { transform: none; }
@@ -73,3 +73,6 @@ body:has(.heroc, .page-head--art) .site-header:not(.is-scrolled):not(.is-open) {
   .foot__brand, .foot__col:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) { .foot__cta { display: flex; justify-content: space-between; } }
+
+/* במסך צר מאוד בקשת ההדגמה נשארת בתוך התפריט */
+@media (max-width: 340px) { .site-header .top-cta { display: none; } }
