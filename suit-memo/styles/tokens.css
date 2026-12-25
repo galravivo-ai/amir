@@ -59,7 +59,8 @@
   --accent: var(--brass);
 
   /* ---------- Type ---------- */
-  --font-serif: "SM Serif Latin", "SM Serif", "David Libre", "David", "Times New Roman", serif;
+  /* גופן הכותרות. כרגע Heebo; לחזרה ל-David Libre: "SM Serif Latin", "SM Serif", "David Libre", "David", serif */
+  --font-serif: "SM Sans", "Heebo", "Inter", system-ui, sans-serif;
   --font-sans: "SM Sans", "Heebo", "Inter", system-ui, sans-serif;
   --font-wordmark: "SM Wordmark", "Frank Ruhl Libre", Georgia, serif;
 

@@ -7,7 +7,7 @@
 .heroc { --art-w: 48%; position: relative; background: var(--ivory); }
 .heroc__inner { position: sticky; top: var(--header-h); z-index: 1; display: grid; align-content: center; min-height: clamp(520px, calc(100svh - 110px), 920px); padding-block: 40px 72px; pointer-events: none; }
 .heroc__text { max-width: 760px; pointer-events: auto; }
-.heroc__title { font-weight: 700; color: var(--ink-strong); }
+.heroc__title { font-size: calc(var(--fs-hero) * .88); letter-spacing: -.02em; font-weight: 700; color: var(--ink-strong); }
 .heroc__title > span { display: block; }
 .heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
 .heroc__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -142,4 +142,4 @@
 html.lenis { scroll-behavior: auto; }
 
 /* הפתיחה בטלפון: כל משפט נכנס בשורה אחת */
-@media (max-width: 700px) { .heroc__title { font-size: min(var(--fs-hero), 10.3vw); } }
+@media (max-width: 700px) { .heroc__title { font-size: min(var(--fs-hero), 9.6vw); } }
