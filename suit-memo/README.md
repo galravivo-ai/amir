@@ -43,7 +43,7 @@
 פרט חסר מסומן ב־`<mark class="todo"><b>להשלמה</b> …</mark>`. הרשימה המלאה של מה שחסר נמצאת ב־`REVIEW.md`.
 לפני פרסום יש להסיר את הפס `.review-bar`, את כל סימוני ה־`todo` ואת `noindex`.
 
-האיורים, הצבע הנועז (`--pop`) והסיפור שנע הצידה: `styles/hero-art.css`, `assets/art/` ו־`scripts/main.js`. הפתיחה הקודמת נשמרה ב־`home-previous.html`.
+האיורים, הצבע הנועז (`--pop`) והסיפור במסכים מלאים: `styles/hero-art.css`, `assets/art/` ו־`scripts/main.js`. הפתיחה הקודמת נשמרה ב־`home-previous.html`.
 
 ## סרטון "איך זה עובד"
 
