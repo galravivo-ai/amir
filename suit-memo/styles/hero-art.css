@@ -23,23 +23,17 @@
 .rec-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pop); }
 .bars { display: flex; align-items: center; gap: 3px; height: 20px; direction: ltr; }
 .bars i { flex: none; width: 3px; height: calc(var(--h) * 100%); border-radius: 2px; background: currentColor; }
-.heroc__art figcaption { font-size: clamp(.8125rem, .95vw, 1rem); line-height: 1.35; color: var(--ink-2); }
-.heroc__art figcaption b { display: block; font-weight: 500; color: var(--ink-strong); }
 @media (min-width: 1101px) {
   .heroc { display: grid; }
   .heroc > * { grid-area: 1 / 1; }
   .heroc__inner { align-self: start; width: 100%; }
   .heroc__art { justify-self: end; align-self: start; width: var(--art-w); margin: 24px 0 64px; margin-inline-end: clamp(16px, 3vw, 72px); }
-  .heroc__art figcaption { position: absolute; left: 77%; top: 17%; width: 22%; text-align: right; }
-  .heroc__art figcaption::before { content: ""; position: absolute; top: -10px; left: -25%; right: 0; height: 1px; background: var(--ink); }
 }
 @media (min-width: 1200px) { .heroc__title { font-size: calc(var(--fs-hero) * .78); white-space: nowrap; } }
 @media (min-width: 1101px) and (max-width: 1400px) { .heroc { --art-w: 44%; } }
 @media (max-width: 1100px) {
   .heroc__inner { position: relative; top: 0; min-height: 0; align-content: start; padding-block: 56px 0; }
   .heroc__art { width: min(100%, 640px); margin-inline: auto; padding: 36px 16px 32px; }
-  .heroc__art figcaption { padding-top: 16px; font-size: 1rem; }
-  .heroc__art figcaption b { display: inline; }
 }
 
 /* ---------- סיפור בשלוש סצנות במסך מלא. כל סצנה נדבקת למעלה והבאה עולה ומכסה אותה (sticky רגיל, גם בטלפון) ---------- */
@@ -524,3 +518,30 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 340px) { .trio h3 { font-size: .9375rem; } .trio__text { padding-inline: 8px; } }
 @media (max-width: 380px) { .trio h3 { font-size: 1rem; } }
 @media (max-width: 340px) { .trio h3 { font-size: .875rem; } }
+/* תווית המכשיר: לוחית שחורה שיוצאת בקו ענבר מנקודה על המכשיר עצמו */
+.tag__body { display: block; padding: 16px 20px 14px; border-radius: var(--radius-l); background: var(--ink-strong); color: var(--white); text-align: start; line-height: 1.3; }
+.tag b { display: block; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.tag__body > span { display: block; margin-top: 2px; font-size: clamp(.9375rem, 1.02vw, 1.125rem); color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.tag svg { display: block; width: 100%; height: 22px; margin-top: 12px; color: var(--pop); }
+@media (min-width: 1200px) {
+  .tag { position: absolute; left: 70%; top: 17%; display: flex; align-items: center; transform: translateY(-50%); }
+  .tag::before { content: ""; order: 2; flex: none; width: 14px; height: 14px; border: 3px solid var(--ink-strong); border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 2px var(--pop); }
+  .tag::after { content: ""; order: 1; flex: none; width: clamp(24px, 2.6vw, 48px); height: 2px; background: var(--pop); }
+  .tag__body { order: 0; }
+}
+@media (max-width: 1199px) {
+  .tag { margin-top: 16px; }
+  .tag__body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
+  .tag__body b, .tag__body > span { grid-column: 1; }
+  .tag svg { grid-column: 2; grid-row: 1 / span 2; height: 30px; margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .tag svg { animation: wave-in 1.2s var(--ease-inout) 900ms backwards; }
+}
+@media (min-width: 1200px) and (max-width: 1340px) {
+  .tag { top: 16%; }
+  .tag__body { padding: 10px 14px; }
+  .tag svg { height: 14px; margin-top: 8px; }
+  .tag::after { width: 20px; }
+}
+@media (min-width: 1101px) and (max-width: 1199px) { .heroc { --art-w: 42%; } .heroc__title { font-size: 3.25rem; white-space: nowrap; } .heroc__lede { max-width: 22em; } }
