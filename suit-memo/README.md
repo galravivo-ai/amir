@@ -53,4 +53,4 @@
 
 "מה כלול" הוא סליידר (`data-slider` ב־`main.js`): גלילה טבעית עם חיצים. להוספת פריט מוסיפים `<li class="slide" data-slide>`.
 
-הדמות בפתיחה בנויה מארבע שכבות (`hero-base`, `hero-head`, `hero-hand`, `hero-shoe`) שמונפשות ב־CSS. שלושת השלבים (`.scene`) הם מסכים מלאים עם `position: sticky`; `main.js` רק מפעיל את הכניסה שלהם.
+הדמות בפתיחה היא איור אחד. `scripts/hero-figure.js` מוסיף לו נשימה, הפניית ראש קלה ומצמוץ ב־WebGL, מהטקסטורה שב־`scripts/hero-texture.js`. שלושת השלבים (`.scene`) הם מסכים מלאים עם `position: sticky`; `main.js` רק מפעיל את הכניסה שלהם.

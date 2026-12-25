@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/pages.css">
 <link rel="stylesheet" href="styles/hero-art.css">
+<link rel="stylesheet" href="styles/chrome.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -57,15 +58,17 @@
       <a href="index.html#features">מה כלול</a>
       <a href="about.html" aria-current="page">אודות</a>
       <a href="contact.html">צור קשר</a>
+      <a class="site-nav__cta" href="contact.html#demo">בקשת הדגמה<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--sm" href="contact.html#demo">בקשת הדגמה</a>
+      <a class="top-cta" href="contact.html#demo">בקשת הדגמה<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="תפריט">
         <svg class="i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="i-close" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
   </div>
+  <i class="site-header__progress" aria-hidden="true"></i>
 </header>
 
 <main id="main">
@@ -150,40 +153,43 @@
 </section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="container">
-    <div class="site-footer__grid">
-      <div class="site-footer__brand">
+    <div class="foot__grid">
+      <div class="foot__brand">
         <a class="brand" href="index.html" aria-label="SUIT MEMO, לדף הבית">
           <img class="brand__mark" src="assets/brand/suit-mark.png" width="180" height="232" alt="">
           <span class="brand__word">SUIT MEMO</span>
         </a>
-        <p class="ltr" lang="en">Be Your Best Lawyer</p>
+        <p class="foot__say">מכשיר הקלטה ומערכת עבודה לעורכי דין. משיחה עם לקוח לטיוטת מזכר, לבדיקתך ולאישורך.</p>
+        <a class="foot__cta" href="contact.html#demo">בקשת הדגמה<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
       </div>
-      <nav class="site-footer__col" aria-label="האתר">
+      <nav class="foot__col" aria-label="האתר">
         <h2>האתר</h2>
         <a href="index.html#memo">המוצר</a>
         <a href="index.html#features">מה כלול</a>
         <a href="about.html">אודות</a>
         <a href="contact.html">צור קשר</a>
       </nav>
-      <nav class="site-footer__col" aria-label="מסמכים">
+      <nav class="foot__col" aria-label="מסמכים">
         <h2>מסמכים</h2>
         <a href="privacy.html">מדיניות פרטיות</a>
         <a href="terms.html">תנאי שימוש</a>
         <a href="terms.html#s7">ביטול והחזרים</a>
       </nav>
-      <div class="site-footer__col">
+      <div class="foot__col">
         <h2>פרטי החברה</h2>
         <p><mark class="todo"><b>להשלמה</b>שם הישות המשפטית ומספר ח.פ.</mark></p>
         <p><mark class="todo"><b>להשלמה</b>כתובת, טלפון ודוא״ל</mark></p>
       </div>
     </div>
-    <div class="site-footer__legal">
+    <div class="foot__legal">
       <span>© <span class="num">2026</span> <span class="ltr">SUIT Legal-Tech</span></span>
+      <span class="ltr" lang="en">Be Your Best Lawyer</span>
       <span>גרסת בדיקה · לא לפרסום</span>
     </div>
   </div>
+  <div class="foot__word" aria-hidden="true"><span>SUIT MEMO</span></div>
 </footer>
 
 <script src="scripts/vendor/lenis.min.js" defer></script>

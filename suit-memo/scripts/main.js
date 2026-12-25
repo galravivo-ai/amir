@@ -94,7 +94,16 @@
   /* ---- Header: קו תחתון מופיע אחרי תחילת גלילה ---- */
   const header = $('[data-header]');
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const spots = $$('#site-nav a[href^="#"]').map((a) => [a, document.getElementById(a.hash.slice(1))]).filter(([, el]) => el);
+    const onScroll = () => {
+      const y = window.scrollY, view = window.innerHeight;
+      header.classList.toggle('is-scrolled', y > 8);
+      header.style.setProperty('--read', Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - view)).toFixed(4));
+      spots.forEach(([a, el]) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < view * 0.4 && r.bottom > view * 0.4) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
@@ -106,9 +115,14 @@
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-label', open ? 'סגירת התפריט' : 'תפריט');
+      if (lenis) lenis[open ? 'stop' : 'start']();
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
     });
@@ -129,16 +143,15 @@
     reveals.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---- סליידר: גלילה טבעית, חיצים ופס התקדמות. בעברית scrollLeft שלילי ---- */
+  /* ---- סליידר: גלילה טבעית, וחיצים. בעברית scrollLeft שלילי ---- */
   $$('[data-slider]').forEach((root) => {
-    const track = $('[data-slider-track]', root), slides = $$('[data-slide]', track), bar = $('[data-slider-bar]', root);
+    const track = $('[data-slider-track]', root), slides = $$('[data-slide]', track);
     const prev = $('[data-slider-prev]', root), next = $('[data-slider-next]', root);
     const max = () => track.scrollWidth - track.clientWidth;
     const spot = (i) => Math.min(max(), slides[0].offsetLeft - slides[i].offsetLeft + slides[0].offsetWidth - slides[i].offsetWidth);
     const now = () => Math.abs(track.scrollLeft);
     const paint = () => {
-      const m = max(), p = m > 0 ? now() / m : 1, seen = Math.min(1, track.clientWidth / track.scrollWidth);
-      bar.style.transform = `scaleX(${seen + (1 - seen) * p})`;
+      const m = max();
       prev.setAttribute('aria-disabled', String(now() < 4));
       next.setAttribute('aria-disabled', String(now() > m - 4));
     };
