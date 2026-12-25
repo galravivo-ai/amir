@@ -10,7 +10,9 @@
   /* ---- גלילה חלקה ---- */
   let lenis = null;
   if (window.Lenis && !calm) {
-    lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1,
+      // תנועת משטח מגע הצידה נשארת לסליידר
+      virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaX) <= Math.abs(deltaY) });
     document.documentElement.classList.add('lenis');
     const tick = (t) => { lenis.raf(t); requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
@@ -118,6 +120,32 @@
   } else {
     reveals.forEach((el) => el.classList.add('is-in'));
   }
+
+  /* ---- סליידר: גלילה טבעית, חיצים ופס התקדמות. בעברית scrollLeft שלילי ---- */
+  $$('[data-slider]').forEach((root) => {
+    const track = $('[data-slider-track]', root), slides = $$('[data-slide]', track), bar = $('[data-slider-bar]', root);
+    const prev = $('[data-slider-prev]', root), next = $('[data-slider-next]', root);
+    const max = () => track.scrollWidth - track.clientWidth;
+    const spot = (i) => Math.min(max(), slides[0].offsetLeft - slides[i].offsetLeft + slides[0].offsetWidth - slides[i].offsetWidth);
+    const now = () => Math.abs(track.scrollLeft);
+    const paint = () => {
+      const m = max(), p = m > 0 ? now() / m : 1, seen = Math.min(1, track.clientWidth / track.scrollWidth);
+      bar.style.transform = `scaleX(${seen + (1 - seen) * p})`;
+      prev.setAttribute('aria-disabled', String(now() < 4));
+      next.setAttribute('aria-disabled', String(now() > m - 4));
+    };
+    const go = (dir) => {
+      const x = now(), all = slides.map((_, i) => spot(i));
+      const to = dir > 0 ? all.find((v) => v > x + 8) : all.filter((v) => v < x - 8).pop();
+      if (to !== undefined) track.scrollTo({ left: -to, behavior: calm ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    $('[data-slider-nav]', root).hidden = false;
+    paint();
+  });
 
   /* ---- Tabs: [data-tabs] עם role=tablist. חצים, Home ו-End לפי WAI-ARIA ---- */
   $$('[data-tabs]').forEach((list) => {
