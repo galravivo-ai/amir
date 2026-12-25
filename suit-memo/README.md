@@ -13,13 +13,13 @@
 - `styles/components.css`: כותרת האתר, לוגו, כפתור, קישור, סימון פרק, לשוניות, תגית, מסמך שנהב, מסגרת מוצר, במת מדיה, שלד פרקים, תחתית.
 - `styles/sections.css`: פריסה ותוכן של סקשנים 01 ו־02.
 - `scripts/main.js`: כותרת בגלילה, תפריט נייד, כניסת אלמנטים, לשוניות עם מקלדת.
-- `assets/fonts`: David Libre (כותרות), Frank Ruhl Libre (הלוגו הלטיני בלבד), Heebo ו־Inter באירוח עצמי (קובצי variable).
+- `assets/fonts`: Frank Ruhl Libre (הלוגו הלטיני בלבד), Heebo ו־Inter באירוח עצמי (קובצי variable).
 
 ## טיפוגרפיה
 
 שתי משפחות מורכבות מוגדרות ב־`tokens.css`:
 
-- הכותרות כרגע ב־Heebo (`--font-serif` ב־tokens.css). חלופה מוכנה, `SM Serif`: עברית ב־David Libre, אותיות לטיניות וספרות ב־Inter.
+- הכותרות ב־Heebo (`--font-heading` ב־tokens.css), אותיות לטיניות וספרות ב־Inter.
 - `SM Sans` לגוף ולממשק: עברית ב־Heebo, לטינית וספרות ב־Inter.
 
 מילים באנגלית בתוך משפט עברי עטופות ב־`.ltr`, ומספרים, תאריכים ומספרי תיק ב־`.num`, כדי שהכיווניות תישאר נכונה.
