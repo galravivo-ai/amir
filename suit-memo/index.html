@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <title>SUIT MEMO · גרסת בדיקה לאישור</title>
-<meta name="claude:search" content="דף הבית של SUIT MEMO בגרסת בדיקה: איורי תחריט בשחור לבן עם צבע ענבר אחד. עורך דין של פעם בכובע מצחייה מציג את מכשיר ההקלטה, ואחריו סיפור בשלושה שלבים שנע הצידה בגלילה, מסך השליטה, דוגמת טיוטת מזכר ורשימת חלקי השירות.">
+<meta name="claude:search" content="דף הבית של SUIT MEMO בגרסת בדיקה: איורי תחריט בשחור לבן עם צבע ענבר אחד. עורך דין של פעם בכובע מצחייה מציג את מכשיר ההקלטה, ואחריו מסך השליטה, דוגמת טיוטת מזכר, סיפור בשלושה שלבים במסך מלא וסליידר של חלקי השירות.">
 <meta name="description" content="SUIT MEMO: כלי עבודה לעורכי דין שהופך שיחה עם לקוח לטיוטת מזכר לבדיקה ולאישור. גרסת בדיקה.">
 <link rel="icon" href="assets/brand/suit-mark.png">
 <link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/art/counsel.webp" as="image" media="(min-width: 701px)">
+<link rel="preload" href="assets/art/hero-base.webp" as="image" media="(min-width: 701px)">
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/components.css">
@@ -91,10 +91,16 @@
     </div>
   </div>
   <figure class="heroc__art">
-    <div class="heroc__fig"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/counsel-820.webp">
-        <img src="assets/art/counsel.webp" width="1600" height="1934" alt="איור בסגנון תחריט ישן: עורך דין בחליפה של פעם, עם כובע מצחייה וגרביים בצבע ענבר שעליהם סמל SUIT, יושב ליד שולחן עץ גדול ומציג טלפון שעל גבו מכשיר ההקלטה.">
-      </picture><img class="heroc__blink" src="assets/art/counsel-blink.webp" width="348" height="128" alt=""></div>
+    <div class="heroc__fig" role="img" aria-label="איור בסגנון תחריט ישן: עורך דין בחליפה של פעם, עם כובע מצחייה וגרביים בצבע ענבר שעליהם סמל SUIT, יושב ליד שולחן עץ גדול ומציג טלפון שעל גבו מכשיר ההקלטה.">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/art/hero-base-820.webp">
+        <img src="assets/art/hero-base.webp" width="1600" height="1934" alt="">
+      </picture>
+      <img class="fig-part fig-shoe" src="assets/art/hero-shoe.webp" width="230" height="208" alt="">
+      <span class="fig-part fig-head"><img src="assets/art/hero-head.webp" width="277" height="356" alt=""><img class="heroc__blink" src="assets/art/counsel-blink.webp" width="348" height="128" alt=""></span>
+      <img class="fig-part fig-hand" src="assets/art/hero-hand.webp" width="239" height="512" alt="">
+      <span class="heroc__rec" aria-hidden="true"><i class="rec-dot"></i><span class="bars" data-bars="6"></span></span>
+    </div>
     <figcaption><b>מכשיר ההקלטה</b> נצמד לגב הטלפון</figcaption>
   </figure>
 </section>
@@ -291,41 +297,58 @@
 <!-- ============ מה כלול: השירותים והיכולות, בדף הבית ============ -->
 <section class="story" aria-labelledby="story-title" data-story>
   <h2 class="visually-hidden" id="story-title">איך זה עובד: שיחה, טיוטת מזכר, אישור לתיק</h2>
-  <div class="story__pin">
-    <div class="story__track">
-      <article class="scene">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">1</span>שיחה</h3>
-          <p>שיחה עם לקוח, בטלפון או בפגישה, מוקלטת ומתומללת.</p>
-        </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/call-820.webp">
-        <img src="assets/art/call.webp" width="1500" height="1328" loading="lazy" alt="איור בסגנון תחריט: עורכת דין בכובע מצחייה בצבע ענבר משוחחת בטלפון שעל גבו מכשיר ההקלטה. על השולחן עומד טלפון עתיק.">
+  <article class="scene scene--call" data-scene>
+    <div class="scene__in">
+      <div class="scene__seg" aria-hidden="true"><i class="is-now"></i><i></i><i></i></div>
+      <div class="scene__text">
+        <h3 class="scene__title">שיחה</h3>
+        <p>שיחה עם לקוח, בטלפון או בפגישה, מוקלטת ומתומללת.</p>
+      </div>
+      <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/call-cut-820.webp">
+        <img src="assets/art/call-cut.webp" width="1532" height="1320" loading="lazy" alt="איור בסגנון תחריט: עורכת דין בכובע מצחייה בצבע ענבר משוחחת בטלפון שעל גבו מכשיר ההקלטה. על השולחן עומד טלפון עתיק.">
       </picture></div>
-      </article>
-      <article class="scene">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">2</span>טיוטת מזכר</h3>
-          <p>המערכת מכינה טיוטה: הנחיות הלקוח, התנאים והפעולות להמשך.</p>
+      <div class="live live--rec" aria-hidden="true">
+          <p class="live__top"><i class="rec-dot"></i>מקליט<span class="bars" data-bars="26"></span><span class="num">07:52</span></p>
+          <p class="live__say"><span style="--w:0">״אני</span> <span style="--w:1">רוצה</span> <span style="--w:2">להישאר</span> <span style="--w:3">בערוץ</span> <span style="--w:4">מסחרי</span> <span style="--w:5">בשלב</span> <span style="--w:6">הזה.״</span></p>
         </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/draft-820.webp">
-        <img src="assets/art/draft.webp" width="1500" height="1463" loading="lazy" alt="איור בסגנון תחריט: עורך הדין קורא טיוטה מודפסת ומחזיק עיפרון לתיקונים. על השולחן מחשב נייד וטלפון עם מכשיר ההקלטה.">
-      </picture></div>
-      </article>
-      <article class="scene scene--sign">
-        <div class="scene__text">
-          <h3 class="scene__title"><span class="scene__num num">3</span>אישור לתיק</h3>
-          <p>עורך הדין בודק, עורך ומאשר. שיתוף עם הלקוח הוא פעולה נפרדת.</p>
-        </div>
-        <div class="scene__art"><picture>
-        <source media="(max-width: 700px)" srcset="assets/art/sign-820.webp">
-        <img src="assets/art/sign.webp" width="1600" height="1200" loading="lazy" alt="איור בסגנון תחריט: יד חותמת על מסמך בנוצה בצבע ענבר, ולידו טלפון עם מכשיר ההקלטה.">
-      </picture></div>
-      </article>
     </div>
-    <div class="story__bar" aria-hidden="true"><i></i></div>
-  </div>
+  </article>
+  <article class="scene scene--draft" data-scene>
+    <div class="scene__in">
+      <div class="scene__seg" aria-hidden="true"><i class="is-full"></i><i class="is-now"></i><i></i></div>
+      <div class="scene__text">
+        <h3 class="scene__title">טיוטת מזכר</h3>
+        <p>המערכת מכינה טיוטה: הנחיות הלקוח, התנאים והפעולות להמשך.</p>
+      </div>
+      <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/draft-cut-820.webp">
+        <img src="assets/art/draft-cut.webp" width="1532" height="1455" loading="lazy" alt="איור בסגנון תחריט: עורך הדין קורא טיוטה מודפסת ומחזיק עיפרון לתיקונים. על השולחן מחשב נייד וטלפון עם מכשיר ההקלטה.">
+      </picture></div>
+      <div class="live live--draft" aria-hidden="true">
+          <p class="live__row"><svg><use href="#i-users"/></svg><span><b>הנחיית הלקוח</b>לשמור בשלב זה על ערוץ מסחרי</span></p>
+          <p class="live__row"><svg><use href="#i-hold"/></svg><span><b>תנאי</b>השיחה אינה אישור למשלוח מכתב</span></p>
+          <p class="live__row"><svg><use href="#i-check"/></svg><span><b>פעולה להמשך</b>לקבל תדפיס בנק מהלקוח</span></p>
+        </div>
+    </div>
+  </article>
+  <article class="scene scene--sign" data-scene>
+    <div class="scene__in">
+      <div class="scene__seg" aria-hidden="true"><i class="is-full"></i><i class="is-full"></i><i class="is-now"></i></div>
+      <div class="scene__text">
+        <h3 class="scene__title">אישור לתיק</h3>
+        <p>עורך הדין בודק, עורך ומאשר. שיתוף עם הלקוח הוא פעולה נפרדת.</p>
+      </div>
+      <div class="scene__art"><picture>
+        <source media="(max-width: 700px)" srcset="assets/art/sign-cut-820.webp">
+        <img src="assets/art/sign-cut.webp" width="1600" height="1096" loading="lazy" alt="איור בסגנון תחריט: יד חותמת על מסמך בנוצה בצבע ענבר, ולידו טלפון עם מכשיר ההקלטה.">
+      </picture></div>
+      <div class="live live--ok" aria-hidden="true">
+          <p class="live__sw"><span><b>אישור לתיק</b>המזכר נשמר בתיק</span><i class="sw sw--on"></i></p>
+          <p class="live__sw"><span><b>שיתוף עם הלקוח</b>עדיין לא שותף</span><i class="sw"></i></p>
+        </div>
+    </div>
+  </article>
 </section>
 
 <section class="section section--ivory kit" id="features" aria-labelledby="features-title" data-slider>
@@ -367,10 +390,10 @@
       </div>
     </div>
   </div>
-  <div class="cta__art"><picture>
+  <div class="cta__art"><div data-reveal style="--reveal-y:90px"><picture>
         <source media="(max-width: 700px)" srcset="assets/art/build-820.webp">
         <img src="assets/art/build.webp" width="1500" height="1291" loading="lazy" alt="">
-      </picture></div>
+      </picture></div></div>
 </section>
 
 </main>

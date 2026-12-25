@@ -59,8 +59,17 @@
     const live = window.matchMedia('(min-width: 1101px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
     const clamp = (v) => Math.min(1, Math.max(0, v));
     let queued = false;
+    const small = () => {
+      // בטלפון אין הצמדה: המסך מתיישר בזמן שהוא עולה, והאישור קורה כשהוא באמצע
+      const view = window.innerHeight, top = run.getBoundingClientRect().top;
+      const e = 1 - Math.pow(1 - clamp(1 - (top - view * 0.12) / (view * 0.8)), 2);
+      fig.style.transform = e < 1 ? `rotateX(${(1 - e) * 26}deg) scale(${0.84 + 0.16 * e})` : '';
+      return top < view * 0.12;
+    };
+    const mark = (done) => { if (sys.classList.toggle('is-approved', done) !== (count.textContent === '2')) count.textContent = done ? '2' : '3'; };
     const paint = () => {
       queued = false;
+      if (!live.matches) { mark(small()); return; }
       const head = header ? header.offsetHeight : 0;
       const top = run.getBoundingClientRect().top - head;
       const view = window.innerHeight - head;
@@ -69,13 +78,12 @@
       const fit = Math.min(1, (view - 32) / fig.offsetHeight);
       const y = (pin.offsetHeight - fig.offsetHeight * fit) / 2 - fig.offsetTop;
       fig.style.transform = `translateY(${y}px) rotateX(${(1 - e) * 32}deg) scale(${fit * (0.62 + 0.38 * e)})`;
-      const done = -top / (run.offsetHeight - view) > 0.42;
-      if (sys.classList.toggle('is-approved', done) !== (count.textContent === '2')) count.textContent = done ? '2' : '3';
+      mark(-top / (run.offsetHeight - view) > 0.42);
     };
-    const ask = () => { if (live.matches && !queued) { queued = true; requestAnimationFrame(paint); } };
+    const ask = () => { if (!calm && !queued) { queued = true; requestAnimationFrame(paint); } };
     const setup = () => {
       sys.classList.toggle('is-live', live.matches);
-      if (live.matches) ask(); else { fig.style.transform = ''; sys.classList.remove('is-approved'); count.textContent = '3'; }
+      fig.style.transform = ''; ask();
     };
     setup();
     live.addEventListener('change', setup);
@@ -178,44 +186,35 @@
       select(tabs[(next + tabs.length) % tabs.length], true);
     });
   });
-  /* ---- סיפור: סצנות שנעות הצידה. הגלילה נשארת רגילה (sticky); רק מיקום הרצועה נגזר ממנה ---- */
+  /* ---- עמודות פס קול ---- */
+  $$('[data-bars]').forEach((el) => {
+    for (let i = 0; i < +el.dataset.bars; i++) {
+      const bar = document.createElement('i');
+      bar.style.cssText = `--h:${(0.3 + 0.7 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2)};--d:${-(i * 137 % 900)}ms`;
+      el.append(bar);
+    }
+  });
+
+  /* ---- סיפור: הסצנות נדבקות ב־CSS. כאן רק ההפעלה וההתרחקות של סצנה שמכסים אותה ---- */
   const story = $('[data-story]');
   if (story) {
-    const track = $('.story__track', story);
-    const scenes = $$('.scene', story);
-    const wide = window.matchMedia('(min-width: 1101px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
-    const last = scenes.length - 1;
-    let shown = 0, raf = 0;
-    const target = () => {
-      const top = parseFloat(getComputedStyle($('.story__pin', story)).top) || 0;
-      const run = story.offsetHeight - (window.innerHeight - top);
-      return Math.min(1, Math.max(0, (top - story.getBoundingClientRect().top) / run));
+    const scenes = $$('[data-scene]', story);
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const tops = scenes.map((s) => s.getBoundingClientRect().top);
+      const view = window.innerHeight, h = scenes[0].offsetHeight;
+      scenes.forEach((scene, i) => {
+        if (tops[i] < view * 0.55) scene.classList.add('is-on');
+        else if (tops[i] > view) scene.classList.remove('is-on');
+        if (calm || i === scenes.length - 1) return;
+        scene.style.setProperty('--away', Math.min(1, Math.max(0, 1 - (tops[i + 1] - tops[i]) / h)).toFixed(3));
+      });
     };
-    // כל סצנה עומדת רגע במקום, ואז המעבר לבאה
-    const settle = (p) => {
-      const x = p * (last + 0.7) - 0.35;
-      if (x <= 0) return 0;
-      if (x >= last) return last;
-      const i = Math.floor(x), t = Math.min(1, Math.max(0, (x - i - 0.2) / 0.6));
-      return i + t * t * (3 - 2 * t);
-    };
-    const frame = () => {
-      const p = target();
-      shown += (p - shown) * 0.3;
-      if (Math.abs(p - shown) < 0.0004) shown = p;
-      track.style.transform = `translate3d(${settle(shown) * 100}%, 0, 0)`;  // RTL: הסצנה הבאה נכנסת משמאל
-      story.style.setProperty('--p', shown.toFixed(4));
-      raf = shown === p ? 0 : requestAnimationFrame(frame);
-    };
-    const kick = () => { if (wide.matches && !raf) raf = requestAnimationFrame(frame); };
-    const setup = () => {
-      story.classList.toggle('is-pinned', wide.matches);
-      if (wide.matches) { shown = target(); kick(); } else { cancelAnimationFrame(raf); raf = 0; track.style.transform = ''; }
-    };
-    setup();
-    wide.addEventListener('change', setup);
-    window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick);
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    paint();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
   }
 
   /* ---- מסמך משפטי: סימון הסעיף הנוכחי בתוכן העניינים ---- */

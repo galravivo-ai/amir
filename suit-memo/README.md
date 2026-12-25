@@ -52,3 +52,5 @@
 גלילה חלקה: `scripts/vendor/lenis.min.js` (רישיון MIT, מצורף). כבויה כשהמשתמש ביקש להפחית תנועה.
 
 "מה כלול" הוא סליידר (`data-slider` ב־`main.js`): גלילה טבעית עם חיצים. להוספת פריט מוסיפים `<li class="slide" data-slide>`.
+
+הדמות בפתיחה בנויה מארבע שכבות (`hero-base`, `hero-head`, `hero-hand`, `hero-shoe`) שמונפשות ב־CSS. שלושת השלבים (`.scene`) הם מסכים מלאים עם `position: sticky`; `main.js` רק מפעיל את הכניסה שלהם.
