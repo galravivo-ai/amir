@@ -7,7 +7,7 @@
 .heroc { --art-w: 48%; position: relative; background: var(--ivory); }
 .heroc__inner { position: sticky; top: var(--header-h); z-index: 1; display: grid; align-content: center; min-height: clamp(520px, calc(100svh - 110px), 920px); padding-block: 40px 72px; pointer-events: none; }
 .heroc__text { max-width: 760px; pointer-events: auto; }
-.heroc__title { font-weight: 500; color: var(--ink-strong); }
+.heroc__title { font-weight: 700; color: var(--ink-strong); }
 .heroc__title > span { display: block; }
 .heroc__lede { margin-top: 28px; font-size: 1.25rem; line-height: 1.4; color: var(--ink); max-width: 30em; text-wrap: balance; }
 .heroc__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -41,8 +41,8 @@
 .story__bar { display: none; }
 .scene { display: grid; gap: 28px; padding: 56px var(--margin) 0; border-bottom: 1px solid var(--line); }
 .scene:last-child { border-bottom: 0; }
-.scene__title { display: flex; align-items: baseline; gap: .3em; font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem); line-height: 1.04; letter-spacing: -.0125em; color: var(--ink-strong); }
-.scene__num { font-size: .3em; font-weight: 500; line-height: 1; padding: .5em .72em; border-radius: 999px; background: var(--pop); color: var(--ink-strong); letter-spacing: 0; align-self: center; }
+.scene__title { display: flex; align-items: baseline; gap: .3em; font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem); line-height: 1.04; letter-spacing: -.0125em; color: var(--ink-strong); }
+.scene__num { font-family: var(--font-sans); font-size: .3em; font-weight: 500; line-height: 1; padding: .5em .72em; border-radius: 999px; background: var(--pop); color: var(--ink-strong); letter-spacing: 0; align-self: center; }
 .scene__text p { margin-top: 20px; font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-2); max-width: 24em; text-wrap: pretty; }
 .scene__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .scene--sign .scene__art { margin-inline: calc(var(--margin) * -1); }
@@ -124,7 +124,7 @@
 .how__slot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .how__slot > img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .how__soon { padding: 24px; }
-.how__soon-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.1; color: var(--ink-strong); }
+.how__soon-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.1; color: var(--ink-strong); }
 .how__soon p + p { margin-top: 12px; color: var(--ink-2); line-height: 1.5; }
 .how__soon .btn { margin-top: 24px; }
 @media (min-width: 720px) {
@@ -140,3 +140,6 @@
 
 /* גלילה חלקה (Lenis) */
 html.lenis { scroll-behavior: auto; }
+
+/* הפתיחה בטלפון: כל משפט נכנס בשורה אחת */
+@media (max-width: 700px) { .heroc__title { font-size: min(var(--fs-hero), 10.3vw); } }
