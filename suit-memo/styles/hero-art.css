@@ -423,7 +423,7 @@ html.lenis { scroll-behavior: auto; }
 }
 
 /* ---------- מה כלול: סליידר נגרר (גלילה טבעית עם scroll-snap) ---------- */
-.kit { overflow: clip; padding-block: clamp(64px, 6.5vw, 112px) clamp(24px, 3vw, 48px); }
+.kit { overflow: clip; background: var(--white); padding-block: clamp(64px, 6.5vw, 112px) clamp(24px, 3vw, 48px); }
 .kit__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .kit__title { color: var(--ink-strong); }
 .kit__note { max-width: 39em; margin-top: 20px; font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
@@ -442,12 +442,12 @@ html.lenis { scroll-behavior: auto; }
 }
 .kit__track::-webkit-scrollbar { display: none; }
 .kit__track:focus-visible { outline-offset: -4px; }
-.slide { flex: none; width: min(400px, 82vw); padding: 12px 12px 28px; border-radius: var(--radius-l); background: var(--white); box-shadow: 0 1px 2px rgba(32, 36, 41, .04), 0 24px 40px -32px rgba(32, 36, 41, .28); scroll-snap-align: start; }
+.slide { flex: none; width: min(400px, 82vw); padding: 12px 12px 28px; border-radius: var(--radius-l); background: var(--ivory); scroll-snap-align: start; }
 .slide__name { margin: 24px 12px 0; font-size: var(--fs-h3); font-weight: 700; line-height: 1.25; color: var(--ink-strong); }
 .slide__desc { margin: 8px 12px 0; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 
 /* ההמחשות בתוך הכרטיסים */
-.slide__art { position: relative; display: grid; place-items: center; height: 248px; overflow: hidden; border-radius: 9px; background: #F4F1E9; color: var(--ink); font-size: 13px; line-height: 1.4; }
+.slide__art { position: relative; display: grid; place-items: center; height: 248px; overflow: hidden; border-radius: 9px; background: #EAE5D9; color: var(--ink); font-size: 13px; line-height: 1.4; }
 .slide__art svg { width: 18px; height: 18px; flex: none; }
 .slide__art i { display: block; height: 7px; border-radius: 4px; background: #E9E5DB; }
 .slide__art--1 { background: var(--white); }
